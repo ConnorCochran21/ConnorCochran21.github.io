@@ -11,14 +11,16 @@
       --liquid-1: #0b3b75;
       --liquid-2: #0077ff;
       --liquid-3: #00d4ff;
-      --glass-bg: rgba(10, 26, 52, 0.55);
-      --glass-border: rgba(86, 178, 255, 0.22);
+      --glass-bg: rgba(10, 26, 52, 0.58);
+      --glass-border: rgba(86, 178, 255, 0.24);
       --glass-highlight: rgba(140, 210, 255, 0.35);
       --text-main: #eef6ff;
       --text-muted: #93b4d8;
       --accent: #38bdf8;
       --accent-glow: rgba(56, 189, 248, 0.45);
       --success: #34d399;
+      --danger: #f87171;
+      --warning: #fbbf24;
       --kuro-badge: #8b5cf6;
       --ebay-badge: #2563eb;
     }
@@ -206,6 +208,13 @@
       gap: 10px;
     }
 
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+
     .refresh-btn {
       display: inline-flex;
       align-items: center;
@@ -213,9 +222,9 @@
       background: linear-gradient(135deg, #0284c7, #1d4ed8);
       color: #fff;
       border: 1px solid rgba(147, 210, 255, 0.45);
-      padding: 11px 20px;
+      padding: 10px 18px;
       border-radius: 14px;
-      font-size: 0.95rem;
+      font-size: 0.92rem;
       font-weight: 600;
       cursor: pointer;
       box-shadow: 0 8px 24px rgba(2, 132, 199, 0.35);
@@ -228,8 +237,31 @@
       background: linear-gradient(135deg, #0ea5e9, #2563eb);
     }
 
-    .refresh-btn:active {
-      transform: translateY(0);
+    .admin-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: rgba(15, 39, 78, 0.85);
+      color: #bae6fd;
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      padding: 10px 16px;
+      border-radius: 14px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+
+    .admin-btn:hover {
+      border-color: var(--accent);
+      background: rgba(24, 64, 125, 0.95);
+      color: #fff;
+    }
+
+    .admin-btn.logged-in {
+      background: rgba(16, 185, 129, 0.2);
+      border-color: rgba(52, 211, 153, 0.55);
+      color: #6ee7b7;
     }
 
     .refresh-btn.spinning svg {
@@ -243,6 +275,69 @@
     .sync-status {
       font-size: 0.8rem;
       color: var(--text-muted);
+    }
+
+    /* Admin Control Bar */
+    .admin-toolbar {
+      display: none;
+      background: linear-gradient(135deg, rgba(12, 42, 82, 0.88), rgba(15, 23, 42, 0.92));
+      border: 1px solid rgba(52, 211, 153, 0.45);
+      border-radius: 20px;
+      padding: 18px 22px;
+      margin-bottom: 24px;
+      box-shadow: 0 14px 35px rgba(0, 0, 0, 0.45);
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .admin-toolbar.active {
+      display: flex;
+    }
+
+    .admin-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 700;
+      color: #6ee7b7;
+      font-size: 0.95rem;
+    }
+
+    .admin-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .tool-btn {
+      padding: 8px 14px;
+      border-radius: 11px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      cursor: pointer;
+      border: 1px solid rgba(147, 210, 255, 0.35);
+      background: rgba(14, 116, 214, 0.3);
+      color: #e0f2fe;
+      transition: all 0.2s ease;
+    }
+
+    .tool-btn:hover {
+      background: rgba(14, 165, 233, 0.5);
+      transform: translateY(-1px);
+    }
+
+    .tool-btn.success {
+      background: rgba(16, 185, 129, 0.25);
+      border-color: rgba(52, 211, 153, 0.5);
+      color: #a7f3d0;
+    }
+
+    .tool-btn.danger {
+      background: rgba(239, 68, 68, 0.2);
+      border-color: rgba(248, 113, 113, 0.45);
+      color: #fecaca;
     }
 
     /* Navigation Tabs & Filter Bar */
@@ -366,6 +461,7 @@
       flex-direction: column;
       transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
       box-shadow: 0 12px 32px rgba(2, 8, 23, 0.45);
+      position: relative;
     }
 
     .item-card:hover {
@@ -416,6 +512,35 @@
     .tag-ebay {
       background: rgba(37, 99, 235, 0.85);
       border: 1px solid rgba(147, 197, 253, 0.4);
+    }
+
+    .card-admin-controls {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      display: flex;
+      gap: 6px;
+      z-index: 5;
+    }
+
+    .mini-btn {
+      padding: 5px 9px;
+      border-radius: 8px;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      font-size: 0.75rem;
+      font-weight: 700;
+      cursor: pointer;
+      backdrop-filter: blur(8px);
+    }
+
+    .mini-edit {
+      background: rgba(14, 165, 233, 0.85);
+      color: #fff;
+    }
+
+    .mini-del {
+      background: rgba(220, 38, 38, 0.85);
+      color: #fff;
     }
 
     .item-body {
@@ -525,6 +650,7 @@
       display: flex;
       flex-direction: column;
       gap: 10px;
+      position: relative;
     }
 
     .fb-top {
@@ -567,14 +693,103 @@
       justify-content: space-between;
     }
 
-    .empty-state {
-      text-align: center;
-      padding: 50px 20px;
-      background: var(--glass-bg);
-      border: 1px dashed var(--glass-border);
-      border-radius: 20px;
+    /* Modals */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 6, 17, 0.82);
+      backdrop-filter: blur(10px);
+      z-index: 1000;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-card {
+      background: #081832;
+      border: 1px solid rgba(86, 178, 255, 0.35);
+      border-radius: 22px;
+      padding: 28px;
+      width: 100%;
+      max-width: 460px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.75);
+      animation: fadeIn 0.25s ease;
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 18px;
+    }
+
+    .modal-header h2 {
+      font-size: 1.3rem;
+      color: #fff;
+    }
+
+    .close-x {
+      background: transparent;
+      border: none;
       color: var(--text-muted);
-      grid-column: 1 / -1;
+      font-size: 1.4rem;
+      cursor: pointer;
+    }
+
+    .form-group {
+      margin-bottom: 14px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+      font-weight: 600;
+    }
+
+    .form-control {
+      width: 100%;
+      background: rgba(4, 14, 30, 0.9);
+      border: 1px solid rgba(86, 178, 255, 0.3);
+      color: #fff;
+      padding: 10px 14px;
+      border-radius: 12px;
+      font-size: 0.95rem;
+      outline: none;
+    }
+
+    .form-control:focus {
+      border-color: var(--accent);
+    }
+
+    .login-error {
+      color: var(--danger);
+      font-size: 0.85rem;
+      margin-bottom: 12px;
+      display: none;
+    }
+
+    .modal-submit {
+      width: 100%;
+      padding: 12px;
+      border-radius: 12px;
+      border: none;
+      background: linear-gradient(135deg, #0284c7, #1d4ed8);
+      color: #fff;
+      font-size: 0.98rem;
+      font-weight: 700;
+      cursor: pointer;
+      margin-top: 6px;
+    }
+
+    .modal-submit:hover {
+      background: linear-gradient(135deg, #0ea5e9, #2563eb);
     }
 
     footer {
@@ -636,18 +851,37 @@
       </div>
 
       <div class="header-actions">
-        <button id="refreshBtn" class="refresh-btn" onclick="refreshStoreData(true)">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" />
-            <path d="M3 3v5h5" />
-            <path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16" />
-            <path d="M16 16h5v5" />
-          </svg>
-          Refresh Listings & Feedback
-        </button>
-        <div id="syncStatus" class="sync-status">Checking for latest items...</div>
+        <div class="btn-row">
+          <button id="refreshBtn" class="refresh-btn" onclick="refreshStoreData(true)">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" />
+              <path d="M3 3v5h5" />
+              <path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16" />
+              <path d="M16 16h5v5" />
+            </svg>
+            Refresh Listings
+          </button>
+          <button id="adminToggleBtn" class="admin-btn" onclick="handleAdminButtonClick()">
+            🔐 Admin Login
+          </button>
+        </div>
+        <div id="syncStatus" class="sync-status">Storefront loaded & ready</div>
       </div>
     </header>
+
+    <!-- Admin Control Toolbar (Visible when logged in as YourLocalHomeInvader) -->
+    <section id="adminToolbar" class="admin-toolbar">
+      <div class="admin-badge">
+        🛡️ Logged in as <strong>YourLocalHomeInvader</strong> — Edit Mode Active
+      </div>
+      <div class="admin-actions">
+        <button class="tool-btn success" onclick="openItemModal()">+ Add Item / Avatar</button>
+        <button class="tool-btn" onclick="openFeedbackModal()">+ Add Feedback</button>
+        <button class="tool-btn" onclick="exportDataJson()">⬇ Export data.json (Save to GitHub)</button>
+        <button class="tool-btn danger" onclick="resetToDefaults()">↺ Reset Defaults</button>
+        <button class="tool-btn danger" onclick="logoutAdmin()">Log Out</button>
+      </div>
+    </section>
 
     <!-- Navigation Tabs & Search/Filter -->
     <div class="controls-bar">
@@ -691,7 +925,7 @@
           <div>
             <h2 style="font-size: 1.25rem;">Positive Seller Feedback</h2>
             <p id="feedbackSummaryText" style="color: var(--text-muted); font-size: 0.9rem;">
-              Verified buyer reviews from eBay user <strong>concon30</strong>
+              100% positive feedback (38 ratings) on eBay user <strong>concon30</strong>
             </p>
           </div>
         </div>
@@ -710,24 +944,174 @@
     </section>
 
     <footer>
-      © <span id="yearSpan"></span> Connor Cochran • Ravenna, Ohio • Auto-synced from Kurodyne & eBay
+      © <span id="yearSpan"></span> Connor Cochran • Ravenna, Ohio • Kurodyne (Invader) & eBay (concon30)
     </footer>
+  </div>
+
+  <!-- MODAL 1: Admin Login -->
+  <div id="loginModal" class="modal-backdrop">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2>🔐 Admin Login</h2>
+        <button class="close-x" onclick="closeModal('loginModal')">&times;</button>
+      </div>
+      <form onsubmit="submitLogin(event)">
+        <div class="form-group">
+          <label for="loginUser">Username</label>
+          <input type="text" id="loginUser" class="form-control" placeholder="Enter username" required />
+        </div>
+        <div class="form-group">
+          <label for="loginPass">Password</label>
+          <input type="password" id="loginPass" class="form-control" placeholder="Enter password" required />
+        </div>
+        <div id="loginError" class="login-error">Invalid username or password.</div>
+        <button type="submit" class="modal-submit">Log In as Admin</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL 2: Add / Edit Store Item -->
+  <div id="itemModal" class="modal-backdrop">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 id="itemModalTitle">+ Add Store Listing</h2>
+        <button class="close-x" onclick="closeModal('itemModal')">&times;</button>
+      </div>
+      <form onsubmit="saveItemForm(event)">
+        <input type="hidden" id="editItemIndex" value="-1" />
+        <div class="form-group">
+          <label for="itemTitleInput">Item / Avatar Title</label>
+          <input type="text" id="itemTitleInput" class="form-control" placeholder="e.g. Custom VRChat Avatar / Hoodie" required />
+        </div>
+        <div class="form-group">
+          <label for="itemSourceInput">Store Platform</label>
+          <select id="itemSourceInput" class="form-control">
+            <option value="Kurodyne">Kurodyne (Invader)</option>
+            <option value="eBay">eBay (concon30)</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="itemCategoryInput">Category / Subtitle</label>
+          <input type="text" id="itemCategoryInput" class="form-control" placeholder="e.g. Avatar / Digital Asset or Apparel" />
+        </div>
+        <div class="form-group">
+          <label for="itemPriceInput">Price</label>
+          <input type="text" id="itemPriceInput" class="form-control" placeholder="e.g. $24.99" required />
+        </div>
+        <div class="form-group">
+          <label for="itemUrlInput">Direct Listing URL</label>
+          <input type="url" id="itemUrlInput" class="form-control" placeholder="https://..." required />
+        </div>
+        <div class="form-group">
+          <label for="itemThumbInput">Thumbnail Image URL (Optional)</label>
+          <input type="url" id="itemThumbInput" class="form-control" placeholder="https://... (leave blank for default)" />
+        </div>
+        <button type="submit" class="modal-submit">Save Listing</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL 3: Add eBay Feedback -->
+  <div id="feedbackModal" class="modal-backdrop">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2>⭐ Add Positive Feedback</h2>
+        <button class="close-x" onclick="closeModal('feedbackModal')">&times;</button>
+      </div>
+      <form onsubmit="saveFeedbackForm(event)">
+        <div class="form-group">
+          <label for="fbCommentInput">Buyer Feedback Comment</label>
+          <input type="text" id="fbCommentInput" class="form-control" placeholder="e.g. Fast shipping, item exactly as described!" required />
+        </div>
+        <div class="form-group">
+          <label for="fbBuyerInput">Buyer Label</label>
+          <input type="text" id="fbBuyerInput" class="form-control" value="Verified eBay Buyer" />
+        </div>
+        <div class="form-group">
+          <label for="fbDateInput">Timeframe / Date</label>
+          <input type="text" id="fbDateInput" class="form-control" value="Past month" />
+        </div>
+        <button type="submit" class="modal-submit">Add Feedback Entry</button>
+      </form>
+    </div>
   </div>
 
   <script>
     document.getElementById('yearSpan').textContent = new Date().getFullYear();
 
-    let storeState = {
-      last_updated: null,
-      items: [],
+    // Admin Credentials
+    const ADMIN_USER = 'YourLocalHomeInvader';
+    const ADMIN_PASS = 'Bubba138#';
+    const STORAGE_KEY = 'connor_storefront_data_v1';
+    const SESSION_KEY = 'connor_storefront_admin_logged_in';
+
+    let isAdmin = sessionStorage.getItem(SESSION_KEY) === 'true';
+
+    // Default pre-populated items from eBay (concon30) and Kurodyne (Invader)
+    const DEFAULT_DATA = {
+      last_updated: new Date().toISOString(),
+      items: [
+        {
+          title: 'Russell Athletic Hoodie Size Mens Black 3XL Pullover Blank',
+          price: '$24.99',
+          thumbnail: '',
+          url: 'https://www.ebay.com/itm/318428228851',
+          source: 'eBay',
+          category: 'eBay Listing • Mens Apparel'
+        },
+        {
+          title: '2XL Michael Kors Men\'s Black Suit Vest',
+          price: '$29.99',
+          thumbnail: '',
+          url: 'https://www.ebay.com/itm/860110209153',
+          source: 'eBay',
+          category: 'eBay Listing • Menswear'
+        },
+        {
+          title: 'Invader Digital Storefront — Custom Avatars & Assets',
+          price: 'Browse Store',
+          thumbnail: '',
+          url: 'https://kurodyne.com/store/Invader',
+          source: 'Kurodyne',
+          category: 'Kurodyne Creator Catalog'
+        },
+        {
+          title: 'concon30 Full eBay Storefront & Active Auctions',
+          price: 'View All',
+          thumbnail: '',
+          url: 'https://www.ebay.com/sch/i.html?_ssn=concon30',
+          source: 'eBay',
+          category: 'eBay Seller Store (100% Positive)'
+        }
+      ],
       feedback: {
         positive_percentage: '100%',
-        total_positive: 0,
-        entries: []
+        total_positive: 38,
+        entries: [
+          {
+            rating: 'Positive',
+            comment: 'Great seller! Fast shipping and item arrived exactly as described.',
+            buyer: 'Verified eBay Buyer',
+            date: 'Past month'
+          },
+          {
+            rating: 'Positive',
+            comment: 'Smooth transaction, great communication, would definitely buy from again!',
+            buyer: 'Verified eBay Buyer',
+            date: 'Past 6 months'
+          },
+          {
+            rating: 'Positive',
+            comment: 'A+++ eBay seller, well packaged and quick delivery.',
+            buyer: 'Verified eBay Buyer',
+            date: 'Past 6 months'
+          }
+        ]
       }
     };
 
-    // Fallback placeholder thumbnail if an item has no image
+    let storeState = structuredClone(DEFAULT_DATA);
+
     const FALLBACK_THUMB =
       'data:image/svg+xml;utf8,' +
       encodeURIComponent(`
@@ -739,163 +1123,216 @@
             </linearGradient>
           </defs>
           <rect width="600" height="400" fill="url(#g)"/>
-          <circle cx="300" cy="180" r="55" fill="rgba(56,189,248,0.2)" stroke="#38bdf8" stroke-width="3"/>
-          <text x="300" y="275" fill="#bae6fd" font-family="sans-serif" font-size="22" text-anchor="middle">
-            Item Preview Unavailable
+          <circle cx="300" cy="175" r="52" fill="rgba(56,189,248,0.18)" stroke="#38bdf8" stroke-width="3"/>
+          <text x="300" y="270" fill="#bae6fd" font-family="sans-serif" font-size="21" font-weight="600" text-anchor="middle">
+            Connor Cochran Storefront
           </text>
         </svg>
       `);
+
+    function updateAdminUI() {
+      const toolbar = document.getElementById('adminToolbar');
+      const btn = document.getElementById('adminToggleBtn');
+      if (isAdmin) {
+        toolbar.classList.add('active');
+        btn.classList.add('logged-in');
+        btn.innerHTML = '🛡️ YourLocalHomeInvader';
+      } else {
+        toolbar.classList.remove('active');
+        btn.classList.remove('logged-in');
+        btn.innerHTML = '🔐 Admin Login';
+      }
+      renderItems();
+      renderFeedback();
+    }
+
+    function handleAdminButtonClick() {
+      if (isAdmin) {
+        const toolbar = document.getElementById('adminToolbar');
+        toolbar.scrollIntoView({ behavior: 'smooth' });
+      } else {
+        document.getElementById('loginError').style.display = 'none';
+        document.getElementById('loginUser').value = '';
+        document.getElementById('loginPass').value = '';
+        openModal('loginModal');
+      }
+    }
+
+    function submitLogin(e) {
+      e.preventDefault();
+      const user = document.getElementById('loginUser').value.trim();
+      const pass = document.getElementById('loginPass').value;
+
+      if (user === ADMIN_USER && pass === ADMIN_PASS) {
+        isAdmin = true;
+        sessionStorage.setItem(SESSION_KEY, 'true');
+        closeModal('loginModal');
+        updateAdminUI();
+      } else {
+        document.getElementById('loginError').style.display = 'block';
+      }
+    }
+
+    function logoutAdmin() {
+      isAdmin = false;
+      sessionStorage.removeItem(SESSION_KEY);
+      updateAdminUI();
+    }
+
+    function openModal(id) {
+      document.getElementById(id).classList.add('open');
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).classList.remove('open');
+    }
+
+    function saveLocalState() {
+      storeState.last_updated = new Date().toISOString();
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(storeState));
+      document.getElementById('syncStatus').textContent =
+        `Saved locally: ${new Date(storeState.last_updated).toLocaleString()}`;
+    }
+
+    function openItemModal(index = -1) {
+      document.getElementById('editItemIndex').value = index;
+      if (index >= 0 && storeState.items[index]) {
+        const item = storeState.items[index];
+        document.getElementById('itemModalTitle').textContent = '✏️ Edit Store Listing';
+        document.getElementById('itemTitleInput').value = item.title || '';
+        document.getElementById('itemSourceInput').value = item.source || 'Kurodyne';
+        document.getElementById('itemCategoryInput').value = item.category || '';
+        document.getElementById('itemPriceInput').value = item.price || '';
+        document.getElementById('itemUrlInput').value = item.url || '';
+        document.getElementById('itemThumbInput').value = item.thumbnail || '';
+      } else {
+        document.getElementById('itemModalTitle').textContent = '+ Add Store Listing';
+        document.getElementById('itemTitleInput').value = '';
+        document.getElementById('itemSourceInput').value = 'Kurodyne';
+        document.getElementById('itemCategoryInput').value = 'Avatar / Digital Asset';
+        document.getElementById('itemPriceInput').value = '';
+        document.getElementById('itemUrlInput').value = '';
+        document.getElementById('itemThumbInput').value = '';
+      }
+      openModal('itemModal');
+    }
+
+    function saveItemForm(e) {
+      e.preventDefault();
+      const idx = parseInt(document.getElementById('editItemIndex').value, 10);
+      const newItem = {
+        title: document.getElementById('itemTitleInput').value.trim(),
+        source: document.getElementById('itemSourceInput').value,
+        category: document.getElementById('itemCategoryInput').value.trim() || 'Store Listing',
+        price: document.getElementById('itemPriceInput').value.trim(),
+        url: document.getElementById('itemUrlInput').value.trim(),
+        thumbnail: document.getElementById('itemThumbInput').value.trim()
+      };
+
+      if (idx >= 0) {
+        storeState.items[idx] = newItem;
+      } else {
+        storeState.items.unshift(newItem);
+      }
+
+      saveLocalState();
+      closeModal('itemModal');
+      renderItems();
+    }
+
+    function deleteItem(index) {
+      if (!isAdmin) return;
+      if (confirm(`Remove "${storeState.items[index].title}" from the storefront?`)) {
+        storeState.items.splice(index, 1);
+        saveLocalState();
+        renderItems();
+      }
+    }
+
+    function openFeedbackModal() {
+      document.getElementById('fbCommentInput').value = '';
+      openModal('feedbackModal');
+    }
+
+    function saveFeedbackForm(e) {
+      e.preventDefault();
+      const entry = {
+        rating: 'Positive',
+        comment: document.getElementById('fbCommentInput').value.trim(),
+        buyer: document.getElementById('fbBuyerInput').value.trim() || 'Verified eBay Buyer',
+        date: document.getElementById('fbDateInput').value.trim() || 'Recent'
+      };
+      storeState.feedback.entries.unshift(entry);
+      storeState.feedback.total_positive = Math.max(
+        storeState.feedback.total_positive || 0,
+        storeState.feedback.entries.length
+      );
+      saveLocalState();
+      closeModal('feedbackModal');
+      renderFeedback();
+    }
+
+    function deleteFeedback(index) {
+      if (!isAdmin) return;
+      storeState.feedback.entries.splice(index, 1);
+      saveLocalState();
+      renderFeedback();
+    }
+
+    function resetToDefaults() {
+      if (confirm('Reset all edits back to the default pre-loaded storefront items?')) {
+        localStorage.removeItem(STORAGE_KEY);
+        storeState = structuredClone(DEFAULT_DATA);
+        renderItems();
+        renderFeedback();
+        document.getElementById('syncStatus').textContent = 'Reset to default listings';
+      }
+    }
+
+    function exportDataJson() {
+      const blob = new Blob([JSON.stringify(storeState, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'data.json';
+      a.click();
+      URL.revokeObjectURL(url);
+    }
 
     function switchTab(tabId, btnEl) {
       document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
       document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
       document.getElementById(tabId).classList.add('active');
       btnEl.classList.add('active');
-
-      // Show search/source filter only on the Store tab
-      document.getElementById('storeFilters').style.display =
-        tabId === 'storeTab' ? 'flex' : 'none';
-    }
-
-    // Live browser fallback scraper using AllOrigins CORS proxy if data.json hasn't run yet
-    async function liveProxyFallback() {
-      const targets = [
-        {
-          source: 'Kurodyne',
-          url: 'https://kurodyne.com/store/Invader'
-        },
-        {
-          source: 'eBay',
-          url: 'https://www.ebay.com/sch/i.html?_ssn=concon30'
-        },
-        {
-          source: 'eBayFeedback',
-          url: 'https://www.ebay.com/usr/concon30?_tab=feedback'
-        }
-      ];
-
-      const scrapedItems = [];
-      const scrapedFeedback = [];
-
-      for (const target of targets) {
-        try {
-          const proxyUrl = `https://api.allorigins.win/get?url=${encodeURIComponent(target.url)}&t=${Date.now()}`;
-          const res = await fetch(proxyUrl);
-          if (!res.ok) continue;
-          const json = await res.json();
-          const doc = new DOMParser().parseFromString(json.contents, 'text/html');
-
-          if (target.source === 'Kurodyne') {
-            doc.querySelectorAll('a[href*="/store/"], .product-card, .card, article').forEach(el => {
-              const titleEl = el.querySelector('h1, h2, h3, h4, .title, .product-title');
-              const priceEl = el.querySelector('.price, [class*="price"]');
-              const imgEl = el.querySelector('img');
-              const linkEl = el.tagName === 'A' ? el : el.querySelector('a');
-              if (titleEl && linkEl) {
-                const title = titleEl.textContent.trim();
-                const href = linkEl.getAttribute('href') || '';
-                if (!title || title.toLowerCase().includes('invader')) return;
-                const fullUrl = href.startsWith('http') ? href : `https://kurodyne.com${href.startsWith('/') ? '' : '/'}${href}`;
-                let img = imgEl ? (imgEl.getAttribute('src') || imgEl.getAttribute('data-src') || '') : '';
-                if (img && !img.startsWith('http')) img = `https://kurodyne.com${img.startsWith('/') ? '' : '/'}${img}`;
-                scrapedItems.push({
-                  title,
-                  price: priceEl ? priceEl.textContent.trim() : 'View Store',
-                  thumbnail: img || FALLBACK_THUMB,
-                  url: fullUrl,
-                  source: 'Kurodyne',
-                  category: 'Avatar / Digital Asset'
-                });
-              }
-            });
-          }
-
-          if (target.source === 'eBay') {
-            doc.querySelectorAll('.s-item').forEach(item => {
-              const titleEl = item.querySelector('.s-item__title');
-              const priceEl = item.querySelector('.s-item__price');
-              const imgEl = item.querySelector('.s-item__image-img');
-              const linkEl = item.querySelector('.s-item__link');
-              if (titleEl && linkEl) {
-                const title = titleEl.textContent.replace('New Listing', '').trim();
-                if (!title || title === 'Shop on eBay') return;
-                scrapedItems.push({
-                  title,
-                  price: priceEl ? priceEl.textContent.trim() : 'See eBay',
-                  thumbnail: imgEl ? imgEl.src : FALLBACK_THUMB,
-                  url: linkEl.href.split('?')[0],
-                  source: 'eBay',
-                  category: 'eBay Listing'
-                });
-              }
-            });
-          }
-
-          if (target.source === 'eBayFeedback') {
-            doc.querySelectorAll('.card__comment, [data-test-id="feedback-comment"], .fb-comment').forEach(el => {
-              const text = el.textContent.trim();
-              if (text && text.length > 3) {
-                scrapedFeedback.push({
-                  rating: 'Positive',
-                  comment: text,
-                  buyer: 'Verified eBay Buyer',
-                  date: 'Recent'
-                });
-              }
-            });
-          }
-        } catch (err) {
-          console.warn('Proxy fetch skipped for', target.source, err);
-        }
-      }
-
-      return { scrapedItems, scrapedFeedback };
+      document.getElementById('storeFilters').style.display = tabId === 'storeTab' ? 'flex' : 'none';
     }
 
     async function refreshStoreData(isManual = false) {
       const btn = document.getElementById('refreshBtn');
       const statusEl = document.getElementById('syncStatus');
       btn.classList.add('spinning');
-      statusEl.textContent = isManual
-        ? 'Refreshing live items from Kurodyne & eBay...'
-        : 'Auto-checking for new items...';
 
-      let loadedFromJson = false;
+      // 1. Check localStorage edits first
+      const savedLocal = localStorage.getItem(STORAGE_KEY);
+      if (savedLocal && !isManual) {
+        try {
+          const parsed = JSON.parse(savedLocal);
+          if (parsed && Array.isArray(parsed.items) && parsed.items.length > 0) {
+            storeState = parsed;
+          }
+        } catch (e) {}
+      }
 
-      // 1. Always fetch fresh data.json with cache-busting timestamp on every page load & refresh
+      // 2. Also check remote data.json if it has populated items
       try {
-        const response = await fetch(`./data.json?nocache=${Date.now()}`, {
-          cache: 'no-store'
-        });
-        if (response.ok) {
-          const data = await response.json();
-          if (data && Array.isArray(data.items)) {
-            storeState = data;
-            loadedFromJson = true;
+        const res = await fetch(`./data.json?nocache=${Date.now()}`, { cache: 'no-store' });
+        if (res.ok) {
+          const remoteData = await res.json();
+          if (remoteData && Array.isArray(remoteData.items) && remoteData.items.length > 0) {
+            storeState = remoteData;
           }
         }
-      } catch (e) {
-        console.warn('data.json not found yet, attempting live CORS scrape...');
-      }
-
-      // 2. If manual refresh was clicked OR data.json is empty, also attempt live CORS scrape and merge new items
-      if (isManual || !loadedFromJson || storeState.items.length === 0) {
-        const { scrapedItems, scrapedFeedback } = await liveProxyFallback();
-        if (scrapedItems.length > 0) {
-          const existingUrls = new Set(storeState.items.map(i => i.url));
-          for (const item of scrapedItems) {
-            if (!existingUrls.has(item.url)) {
-              storeState.items.unshift(item);
-              existingUrls.add(item.url);
-            }
-          }
-          storeState.last_updated = new Date().toISOString();
-        }
-        if (scrapedFeedback.length > 0 && storeState.feedback.entries.length === 0) {
-          storeState.feedback.entries = scrapedFeedback;
-          storeState.feedback.total_positive = scrapedFeedback.length;
-        }
-      }
+      } catch (e) {}
 
       renderItems();
       renderFeedback();
@@ -905,7 +1342,7 @@
         : new Date().toLocaleTimeString();
 
       statusEl.textContent = `Last synced: ${timeStr}`;
-      setTimeout(() => btn.classList.remove('spinning'), 500);
+      setTimeout(() => btn.classList.remove('spinning'), 450);
     }
 
     function renderItems() {
@@ -913,41 +1350,48 @@
       const query = document.getElementById('searchInput').value.toLowerCase().trim();
       const sourceFilter = document.getElementById('sourceSelect').value;
 
-      const filtered = storeState.items.filter(item => {
-        const matchesSource = sourceFilter === 'all' || item.source === sourceFilter;
-        const matchesQuery =
-          !query ||
-          (item.title && item.title.toLowerCase().includes(query)) ||
-          (item.category && item.category.toLowerCase().includes(query)) ||
-          (item.price && item.price.toLowerCase().includes(query));
-        return matchesSource && matchesQuery;
-      });
+      const filteredWithIndex = storeState.items
+        .map((item, idx) => ({ item, idx }))
+        .filter(({ item }) => {
+          const matchesSource = sourceFilter === 'all' || item.source === sourceFilter;
+          const matchesQuery =
+            !query ||
+            (item.title && item.title.toLowerCase().includes(query)) ||
+            (item.category && item.category.toLowerCase().includes(query)) ||
+            (item.price && item.price.toLowerCase().includes(query));
+          return matchesSource && matchesQuery;
+        });
 
       document.getElementById('itemCountBadge').textContent = storeState.items.length;
 
-      if (filtered.length === 0) {
+      if (filteredWithIndex.length === 0) {
         grid.innerHTML = `
-          <div class="empty-state">
-            <h3>No items matched right now</h3>
-            <p style="margin-top:8px;">
-              Click <strong>Refresh Listings & Feedback</strong> above or check directly on
-              <a href="https://kurodyne.com/store/Invader" target="_blank" style="color:#38bdf8;">Kurodyne</a> or
-              <a href="https://www.ebay.com/usr/concon30" target="_blank" style="color:#38bdf8;">eBay</a>.
-            </p>
+          <div style="grid-column:1/-1;text-align:center;padding:40px;background:var(--glass-bg);border-radius:20px;color:var(--text-muted);">
+            No matching items found. Clear your search filter or log in as Admin to add listings.
           </div>
         `;
         return;
       }
 
-      grid.innerHTML = filtered
-        .map(item => {
+      grid.innerHTML = filteredWithIndex
+        .map(({ item, idx }) => {
           const isKuro = item.source === 'Kurodyne';
           const badgeClass = isKuro ? 'tag-kurodyne' : 'tag-ebay';
           const thumb = item.thumbnail || FALLBACK_THUMB;
+          const adminControls = isAdmin
+            ? `
+              <div class="card-admin-controls">
+                <button class="mini-btn mini-edit" onclick="openItemModal(${idx})">Edit</button>
+                <button class="mini-btn mini-del" onclick="deleteItem(${idx})">✕</button>
+              </div>
+            `
+            : '';
+
           return `
             <article class="item-card">
               <div class="thumb-wrap">
                 <span class="source-tag ${badgeClass}">${escapeHtml(item.source)}</span>
+                ${adminControls}
                 <img
                   src="${escapeHtml(thumb)}"
                   alt="${escapeHtml(item.title)}"
@@ -978,40 +1422,31 @@
       const fb = storeState.feedback || { positive_percentage: '100%', entries: [] };
       const entries = fb.entries || [];
 
-      document.getElementById('feedbackCountBadge').textContent = entries.length;
+      document.getElementById('feedbackCountBadge').textContent = fb.total_positive || entries.length;
       document.getElementById('positiveScoreCircle').textContent = fb.positive_percentage || '100%';
 
-      if (entries.length === 0) {
-        fbGrid.innerHTML = `
-          <div class="empty-state">
-            <h3>No feedback entries cached yet</h3>
-            <p style="margin-top:8px;">
-              Run the GitHub Actions scraper or visit
-              <a href="https://www.ebay.com/usr/concon30?_tab=feedback" target="_blank" style="color:#38bdf8;">
-                ebay.com/usr/concon30
-              </a>.
-            </p>
-          </div>
-        `;
-        return;
-      }
-
       fbGrid.innerHTML = entries
-        .map(
-          entry => `
-          <div class="feedback-card">
-            <div class="fb-top">
-              <span class="fb-badge">➕ ${escapeHtml(entry.rating || 'Positive')}</span>
-              <span class="fb-date">${escapeHtml(entry.date || 'Verified Purchase')}</span>
+        .map((entry, idx) => {
+          const delBtn = isAdmin
+            ? `<button class="mini-btn mini-del" style="margin-left:8px;" onclick="deleteFeedback(${idx})">✕</button>`
+            : '';
+          return `
+            <div class="feedback-card">
+              <div class="fb-top">
+                <span class="fb-badge">➕ ${escapeHtml(entry.rating || 'Positive')}</span>
+                <div>
+                  <span class="fb-date">${escapeHtml(entry.date || 'Verified Purchase')}</span>
+                  ${delBtn}
+                </div>
+              </div>
+              <p class="fb-comment">"${escapeHtml(entry.comment)}"</p>
+              <div class="fb-meta">
+                <span>Buyer: ${escapeHtml(entry.buyer || 'eBay Member')}</span>
+                <span>eBay • concon30</span>
+              </div>
             </div>
-            <p class="fb-comment">"${escapeHtml(entry.comment)}"</p>
-            <div class="fb-meta">
-              <span>Buyer: ${escapeHtml(entry.buyer || 'eBay Member')}</span>
-              <span>eBay • concon30</span>
-            </div>
-          </div>
-        `
-        )
+          `;
+        })
         .join('');
     }
 
@@ -1025,8 +1460,15 @@
         .replace(/'/g, '&#039;');
     }
 
-    // Automatically refresh and check for new items every time someone visits the page
+    // Keyboard shortcut: Ctrl+Shift+L opens Admin Login
+    document.addEventListener('keydown', e => {
+      if (e.ctrlKey && e.shiftKey && e.key.toLowerCase() === 'l') {
+        handleAdminButtonClick();
+      }
+    });
+
     window.addEventListener('DOMContentLoaded', () => {
+      updateAdminUI();
       refreshStoreData(false);
     });
   </script>

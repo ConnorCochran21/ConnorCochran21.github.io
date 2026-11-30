@@ -1,7 +1,7 @@
 Connor Cochran | Digital & Physical Storefront
 > **Looking for the store?** Please disregard the repository code files above and visit the live storefront page directly:
 >
-> ### 👉 **[https://connorcochran330.github.io](https://connorcochran330.github.io)**
+> ### 👉 **[https://connorcochran21.github.io](https://connorcochran21.github.io)**
 ---
 About This Site
 This is the official storefront hub for Connor Cochran (Ravenna, Ohio), bringing together digital assets, website templates, and physical items in one place:

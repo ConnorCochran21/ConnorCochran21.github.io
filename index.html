@@ -3,21 +3,19 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Connor Cochran | Digital & Physical Storefront</title>
+  <title>Connor Cochran | Storefront, About Me & Contacts</title>
   <style>
     :root {
-      --bg-deep: #030914;
-      --liquid-1: #0b3b75;
-      --liquid-2: #0077ff;
-      --liquid-3: #00d4ff;
-      --glass-bg: rgba(10, 26, 52, 0.58);
-      --glass-border: rgba(86, 178, 255, 0.24);
-      --glass-highlight: rgba(140, 210, 255, 0.35);
-      --text-main: #eef6ff;
-      --text-muted: #93b4d8;
-      --accent: #38bdf8;
-      --accent-glow: rgba(56, 189, 248, 0.45);
-      --success: #34d399;
+      --bg-deep: #000308;
+      --bg-abyss: #010712;
+      --glass-bg: rgba(3, 11, 25, 0.72);
+      --glass-border: rgba(48, 138, 235, 0.2);
+      --glass-highlight: rgba(95, 175, 255, 0.24);
+      --text-main: #e6f1ff;
+      --text-muted: #7599c2;
+      --accent: #279eff;
+      --accent-glow: rgba(39, 158, 255, 0.36);
+      --success: #2dd4bf;
     }
 
     * {
@@ -28,7 +26,7 @@
 
     body {
       font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
-      background: radial-gradient(circle at 20% 10%, #0b2447 0%, var(--bg-deep) 65%);
+      background: radial-gradient(circle at 22% 10%, #031126 0%, var(--bg-abyss) 55%, var(--bg-deep) 100%);
       color: var(--text-main);
       min-height: 100vh;
       overflow-x: hidden;
@@ -36,60 +34,154 @@
       line-height: 1.5;
     }
 
-    .liquid-canvas {
+    /* Darker, Crisper Deep Blue Lava Lamp Background */
+    .lava-lamp-canvas {
       position: fixed;
       inset: 0;
       z-index: -1;
       overflow: hidden;
       pointer-events: none;
+      background: linear-gradient(180deg, #00040b 0%, #010b1c 52%, #000308 100%);
     }
 
-    .blob {
+    .lava-lamp-canvas::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 50% 50%, transparent 32%, rgba(0, 2, 7, 0.76) 100%);
+      pointer-events: none;
+    }
+
+    .lava-blob {
       position: absolute;
       border-radius: 50%;
-      filter: blur(85px);
-      opacity: 0.45;
-      animation: morphFloat 18s ease-in-out infinite alternate;
+      filter: blur(22px);
+      mix-blend-mode: screen;
+      opacity: 0.34;
+      will-change: transform, border-radius;
     }
 
-    .blob-1 {
-      width: 520px;
-      height: 520px;
-      background: linear-gradient(135deg, var(--liquid-1), var(--liquid-2));
-      top: -120px;
-      left: -100px;
+    .lava-1 {
+      width: 260px;
+      height: 390px;
+      left: 9%;
+      bottom: -110px;
+      background: radial-gradient(circle at 38% 32%, #005bb5 0%, #021d42 68%, transparent 100%);
+      animation: lavaRiseA 22s ease-in-out infinite;
     }
 
-    .blob-2 {
-      width: 600px;
-      height: 600px;
-      background: linear-gradient(135deg, #062856, var(--liquid-3));
-      bottom: -180px;
-      right: -120px;
-      animation-delay: -6s;
+    .lava-2 {
+      width: 320px;
+      height: 250px;
+      right: 11%;
+      top: -90px;
+      background: radial-gradient(circle at 55% 45%, #013a7a 0%, #021430 74%, transparent 100%);
+      animation: lavaDriftB 26s ease-in-out infinite;
     }
 
-    .blob-3 {
-      width: 380px;
-      height: 380px;
-      background: radial-gradient(circle, rgba(0, 140, 255, 0.55), transparent 70%);
-      top: 40%;
-      left: 45%;
-      animation-delay: -11s;
+    .lava-3 {
+      width: 210px;
+      height: 310px;
+      left: 44%;
+      top: 24%;
+      background: radial-gradient(circle at 50% 38%, #004e9e 0%, #021838 70%, transparent 100%);
+      animation: lavaPlumeC 20s ease-in-out infinite;
     }
 
-    @keyframes morphFloat {
+    .lava-4 {
+      width: 280px;
+      height: 215px;
+      left: 19%;
+      top: 52%;
+      background: radial-gradient(circle at 45% 50%, #032c5c 0%, #010e22 76%, transparent 100%);
+      animation: lavaCycleD 28s ease-in-out infinite;
+    }
+
+    .lava-5 {
+      width: 200px;
+      height: 260px;
+      right: 18%;
+      bottom: -95px;
+      background: radial-gradient(circle at 50% 35%, #00458c 0%, #021530 74%, transparent 100%);
+      animation: lavaRiseE 24s ease-in-out infinite;
+    }
+
+    @keyframes lavaRiseA {
       0% {
-        transform: translate(0, 0) scale(1) rotate(0deg);
-        border-radius: 42% 58% 70% 30% / 45% 45% 55% 55%;
+        transform: translate(0, 0) scale(0.92, 1.15);
+        border-radius: 46% 54% 41% 59% / 56% 44% 56% 44%;
       }
-      50% {
-        transform: translate(45px, -35px) scale(1.08) rotate(90deg);
-        border-radius: 65% 35% 35% 65% / 55% 65% 35% 45%;
+      35% {
+        transform: translate(35px, -280px) scale(1.12, 0.9);
+        border-radius: 62% 38% 53% 47% / 43% 58% 42% 57%;
+      }
+      70% {
+        transform: translate(-20px, -110px) scale(0.88, 1.2);
+        border-radius: 38% 62% 45% 55% / 61% 39% 61% 39%;
       }
       100% {
-        transform: translate(-30px, 40px) scale(0.95) rotate(180deg);
-        border-radius: 35% 65% 55% 45% / 35% 45% 55% 65%;
+        transform: translate(0, 0) scale(0.92, 1.15);
+        border-radius: 46% 54% 41% 59% / 56% 44% 56% 44%;
+      }
+    }
+
+    @keyframes lavaDriftB {
+      0% {
+        transform: translate(0, 0) scale(1.05, 0.92);
+        border-radius: 54% 46% 60% 40% / 47% 53% 47% 53%;
+      }
+      50% {
+        transform: translate(-55px, 230px) scale(0.9, 1.18);
+        border-radius: 41% 59% 37% 63% / 58% 42% 58% 42%;
+      }
+      100% {
+        transform: translate(0, 0) scale(1.05, 0.92);
+        border-radius: 54% 46% 60% 40% / 47% 53% 47% 53%;
+      }
+    }
+
+    @keyframes lavaPlumeC {
+      0% {
+        transform: translate(0, 30px) scale(0.94, 1.12);
+        border-radius: 44% 56% 39% 61% / 52% 48% 52% 48%;
+      }
+      50% {
+        transform: translate(40px, -170px) scale(1.1, 0.92);
+        border-radius: 59% 41% 56% 44% / 45% 55% 45% 55%;
+      }
+      100% {
+        transform: translate(0, 30px) scale(0.94, 1.12);
+        border-radius: 44% 56% 39% 61% / 52% 48% 52% 48%;
+      }
+    }
+
+    @keyframes lavaCycleD {
+      0% {
+        transform: translate(0, 0) scale(1, 1);
+        border-radius: 50% 50% 44% 56% / 46% 54% 46% 54%;
+      }
+      50% {
+        transform: translate(50px, -160px) scale(0.86, 1.16);
+        border-radius: 36% 64% 58% 42% / 60% 40% 60% 40%;
+      }
+      100% {
+        transform: translate(0, 0) scale(1, 1);
+        border-radius: 50% 50% 44% 56% / 46% 54% 46% 54%;
+      }
+    }
+
+    @keyframes lavaRiseE {
+      0% {
+        transform: translate(0, 0) scale(0.95, 1.12);
+        border-radius: 48% 52% 42% 58% / 55% 45% 55% 45%;
+      }
+      50% {
+        transform: translate(-35px, -250px) scale(1.08, 0.94);
+        border-radius: 61% 39% 49% 51% / 44% 56% 44% 56%;
+      }
+      100% {
+        transform: translate(0, 0) scale(0.95, 1.12);
+        border-radius: 48% 52% 42% 58% / 55% 45% 55% 45%;
       }
     }
 
@@ -111,8 +203,8 @@
       align-items: center;
       justify-content: space-between;
       gap: 24px;
-      box-shadow: 0 20px 50px rgba(0, 5, 18, 0.6), inset 0 1px 0 var(--glass-highlight);
-      margin-bottom: 26px;
+      box-shadow: 0 22px 55px rgba(0, 2, 10, 0.85), inset 0 1px 0 var(--glass-highlight);
+      margin-bottom: 24px;
     }
 
     .profile-left {
@@ -128,8 +220,8 @@
       height: 96px;
       border-radius: 50%;
       padding: 4px;
-      background: linear-gradient(135deg, var(--liquid-3), var(--liquid-2), #1d4ed8);
-      box-shadow: 0 0 25px var(--accent-glow);
+      background: linear-gradient(135deg, #279eff, #02499c, #061b38);
+      box-shadow: 0 0 24px var(--accent-glow);
       flex-shrink: 0;
     }
 
@@ -139,7 +231,7 @@
       border-radius: 50%;
       object-fit: cover;
       display: block;
-      background: #061326;
+      background: #020813;
     }
 
     .status-dot {
@@ -149,18 +241,45 @@
       width: 16px;
       height: 16px;
       background: var(--success);
-      border: 3px solid #061326;
+      border: 3px solid #020813;
       border-radius: 50%;
       box-shadow: 0 0 10px var(--success);
+    }
+
+    .name-contact-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 14px;
     }
 
     .profile-info h1 {
       font-size: 1.85rem;
       font-weight: 700;
       letter-spacing: -0.02em;
-      background: linear-gradient(90deg, #ffffff, #9ad8ff);
+      background: linear-gradient(90deg, #ffffff, #72c0ff);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
+    }
+
+    .header-contact {
+      display: inline-flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.92rem;
+      color: #b2d4fa;
+    }
+
+    .header-contact a {
+      color: #72c0ff;
+      text-decoration: none;
+      transition: color 0.2s ease;
+    }
+
+    .header-contact a:hover {
+      color: #ffffff;
+      text-decoration: underline;
     }
 
     .meta-row {
@@ -168,7 +287,7 @@
       flex-wrap: wrap;
       align-items: center;
       gap: 12px;
-      margin-top: 6px;
+      margin-top: 8px;
       color: var(--text-muted);
       font-size: 0.94rem;
     }
@@ -177,20 +296,74 @@
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      background: rgba(14, 42, 82, 0.65);
-      border: 1px solid rgba(96, 175, 255, 0.25);
+      background: rgba(6, 22, 48, 0.85);
+      border: 1px solid rgba(56, 148, 245, 0.22);
       padding: 4px 12px;
       border-radius: 999px;
       font-size: 0.85rem;
-      color: #cfe8ff;
+      color: #c2dffd;
       text-decoration: none;
       transition: all 0.25s ease;
     }
 
     .pill:hover {
       border-color: var(--accent);
-      background: rgba(24, 68, 128, 0.8);
+      background: rgba(12, 44, 94, 0.92);
       transform: translateY(-1px);
+    }
+
+    /* Main Page Tabs */
+    .main-tabs {
+      display: inline-flex;
+      flex-wrap: wrap;
+      background: rgba(2, 9, 20, 0.88);
+      border: 1px solid var(--glass-border);
+      padding: 6px;
+      border-radius: 16px;
+      backdrop-filter: blur(14px);
+      gap: 6px;
+      margin-bottom: 24px;
+    }
+
+    .page-tab-btn {
+      background: transparent;
+      border: none;
+      color: var(--text-muted);
+      padding: 10px 20px;
+      border-radius: 12px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.25s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .page-tab-btn.active {
+      background: linear-gradient(135deg, rgba(6, 76, 162, 0.94), rgba(11, 40, 102, 0.98));
+      color: #ffffff;
+      box-shadow: 0 4px 18px rgba(10, 108, 218, 0.35);
+      border: 1px solid rgba(78, 168, 255, 0.36);
+    }
+
+    .page-tab-btn:hover:not(.active) {
+      color: #e6f1ff;
+      background: rgba(255, 255, 255, 0.04);
+    }
+
+    .tab-panel {
+      display: none;
+      animation: fadeIn 0.3s ease;
+    }
+
+    .tab-panel.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
     }
 
     .controls-bar {
@@ -212,12 +385,12 @@
     }
 
     .badge-count {
-      background: rgba(14, 116, 214, 0.45);
-      border: 1px solid rgba(56, 189, 248, 0.35);
+      background: rgba(6, 62, 132, 0.6);
+      border: 1px solid rgba(48, 154, 245, 0.35);
       padding: 2px 10px;
       border-radius: 999px;
       font-size: 0.82rem;
-      color: #bae6fd;
+      color: #a4d4ff;
     }
 
     .filter-group {
@@ -228,7 +401,7 @@
     }
 
     .search-input {
-      background: rgba(8, 23, 48, 0.75);
+      background: rgba(3, 12, 28, 0.86);
       border: 1px solid var(--glass-border);
       color: var(--text-main);
       padding: 10px 16px;
@@ -244,7 +417,7 @@
     }
 
     .source-filter {
-      background: rgba(8, 23, 48, 0.75);
+      background: rgba(3, 12, 28, 0.86);
       border: 1px solid var(--glass-border);
       color: var(--text-main);
       padding: 10px 14px;
@@ -270,20 +443,20 @@
       display: flex;
       flex-direction: column;
       transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
-      box-shadow: 0 12px 32px rgba(2, 8, 23, 0.45);
+      box-shadow: 0 14px 36px rgba(0, 2, 10, 0.72);
     }
 
     .item-card:hover {
       transform: translateY(-6px);
-      border-color: rgba(56, 189, 248, 0.55);
-      box-shadow: 0 18px 40px rgba(2, 132, 199, 0.25);
+      border-color: rgba(39, 158, 255, 0.55);
+      box-shadow: 0 18px 42px rgba(2, 82, 175, 0.28);
     }
 
     .thumb-wrap {
       position: relative;
       width: 100%;
       aspect-ratio: 16 / 10;
-      background: #051022;
+      background: #010610;
       overflow: hidden;
     }
 
@@ -313,7 +486,7 @@
       letter-spacing: 0.04em;
       text-transform: uppercase;
       color: #fff;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
     }
 
     .thumb-wrap .source-tag {
@@ -323,13 +496,13 @@
     }
 
     .tag-kurodyne {
-      background: rgba(124, 58, 237, 0.88);
-      border: 1px solid rgba(196, 181, 253, 0.4);
+      background: rgba(98, 34, 200, 0.92);
+      border: 1px solid rgba(196, 181, 253, 0.36);
     }
 
     .tag-ebay {
-      background: rgba(37, 99, 235, 0.88);
-      border: 1px solid rgba(147, 197, 253, 0.4);
+      background: rgba(24, 68, 196, 0.92);
+      border: 1px solid rgba(147, 197, 253, 0.36);
     }
 
     .item-body {
@@ -344,7 +517,7 @@
     .item-title {
       font-size: 1.08rem;
       font-weight: 600;
-      color: #f0f7ff;
+      color: #eef6ff;
     }
 
     .item-sub {
@@ -358,19 +531,19 @@
       align-items: center;
       justify-content: space-between;
       padding-top: 12px;
-      border-top: 1px solid rgba(96, 175, 255, 0.14);
+      border-top: 1px solid rgba(56, 148, 245, 0.14);
     }
 
     .price {
       font-size: 1.25rem;
       font-weight: 700;
-      color: #7dd3fc;
+      color: #62bcff;
     }
 
     .buy-btn {
-      background: rgba(14, 165, 233, 0.2);
-      border: 1px solid rgba(56, 189, 248, 0.45);
-      color: #e0f2fe;
+      background: rgba(6, 92, 185, 0.25);
+      border: 1px solid rgba(39, 158, 255, 0.45);
+      color: #dcefff;
       padding: 8px 15px;
       border-radius: 11px;
       font-size: 0.86rem;
@@ -381,7 +554,148 @@
 
     .buy-btn:hover {
       background: var(--accent);
-      color: #031124;
+      color: #010712;
+    }
+
+    /* About Me / Resume Tab Styles */
+    .resume-card {
+      background: var(--glass-bg);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid var(--glass-border);
+      border-radius: 24px;
+      padding: 32px;
+      box-shadow: 0 20px 50px rgba(0, 2, 10, 0.78), inset 0 1px 0 var(--glass-highlight);
+    }
+
+    .resume-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid rgba(56, 148, 245, 0.18);
+      margin-bottom: 26px;
+    }
+
+    .resume-top h2 {
+      font-size: 1.65rem;
+      color: #ffffff;
+    }
+
+    .resume-contact-line {
+      color: #96c2f2;
+      font-size: 0.95rem;
+      margin-top: 4px;
+    }
+
+    .resume-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 24px;
+    }
+
+    .resume-section {
+      background: rgba(2, 9, 22, 0.65);
+      border: 1px solid rgba(56, 148, 245, 0.16);
+      border-radius: 18px;
+      padding: 20px;
+    }
+
+    .resume-section h3 {
+      font-size: 0.92rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #54b2ff;
+      margin-bottom: 14px;
+    }
+
+    .resume-item {
+      margin-bottom: 14px;
+    }
+
+    .resume-item:last-child {
+      margin-bottom: 0;
+    }
+
+    .resume-item-title {
+      font-weight: 600;
+      color: #f0f7ff;
+      font-size: 1rem;
+    }
+
+    .resume-item-sub {
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+
+    .resume-item-date {
+      color: #72b2e8;
+      font-size: 0.84rem;
+      margin-top: 2px;
+    }
+
+    .resume-link {
+      display: inline-block;
+      color: #62bcff;
+      font-size: 0.86rem;
+      word-break: break-all;
+      margin-top: 4px;
+      text-decoration: none;
+    }
+
+    .resume-link:hover {
+      text-decoration: underline;
+    }
+
+    /* Contacts & Social Tab Styles */
+    .contacts-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 20px;
+    }
+
+    .contact-card {
+      background: var(--glass-bg);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid var(--glass-border);
+      border-radius: 20px;
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+      box-shadow: 0 14px 36px rgba(0, 2, 10, 0.72);
+      transition: transform 0.25s ease, border-color 0.25s ease;
+    }
+
+    .contact-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(39, 158, 255, 0.52);
+    }
+
+    .contact-label {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #54b2ff;
+      font-weight: 700;
+    }
+
+    .contact-title {
+      font-size: 1.12rem;
+      font-weight: 600;
+      color: #f0f7ff;
+      margin-top: 4px;
+    }
+
+    .contact-value {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      margin-top: 4px;
+      word-break: break-word;
     }
 
     footer {
@@ -392,7 +706,7 @@
     }
 
     @media (max-width: 720px) {
-      .profile-header {
+      .profile-header, .resume-card {
         padding: 20px;
       }
     }
@@ -400,10 +714,12 @@
 </head>
 <body>
 
-  <div class="liquid-canvas">
-    <div class="blob blob-1"></div>
-    <div class="blob blob-2"></div>
-    <div class="blob blob-3"></div>
+  <div class="lava-lamp-canvas">
+    <div class="lava-blob lava-1"></div>
+    <div class="lava-blob lava-2"></div>
+    <div class="lava-blob lava-3"></div>
+    <div class="lava-blob lava-4"></div>
+    <div class="lava-blob lava-5"></div>
   </div>
 
   <div class="container">
@@ -418,7 +734,15 @@
           <span class="status-dot" title="Storefront Active"></span>
         </div>
         <div class="profile-info">
-          <h1>Connor Cochran</h1>
+          <div class="name-contact-row">
+            <h1>Connor Cochran</h1>
+            <div class="header-contact">
+              <span>•</span>
+              <a href="tel:3305931799">(330) 593-1799</a>
+              <span>•</span>
+              <a href="mailto:connor.cochran@usa.com">connor.cochran@usa.com</a>
+            </div>
+          </div>
           <div class="meta-row">
             <span>Ravenna, Ohio</span>
             <span>•</span>
@@ -433,36 +757,115 @@
       </div>
     </header>
 
-    <!-- Store Header & Search/Filter -->
-    <div class="controls-bar">
-      <div class="section-heading">
-        Items & Avatars For Sale
-        <span id="itemCountBadge" class="badge-count">0</span>
+    <!-- Main Page Navigation Tabs -->
+    <nav class="main-tabs" aria-label="Main sections">
+      <button class="page-tab-btn active" data-target="storeTab" onclick="switchPageTab('storeTab', this)">
+        Store
+      </button>
+      <button class="page-tab-btn" data-target="aboutTab" onclick="switchPageTab('aboutTab', this)">
+        About me
+      </button>
+      <button class="page-tab-btn" data-target="contactsTab" onclick="switchPageTab('contactsTab', this)">
+        Contacts &amp; Social
+      </button>
+    </nav>
+
+    <!-- TAB 1: STORE -->
+    <section id="storeTab" class="tab-panel active">
+      <div class="controls-bar">
+        <div class="section-heading">
+          Items &amp; Avatars For Sale
+          <span id="itemCountBadge" class="badge-count">0</span>
+        </div>
+
+        <div class="filter-group">
+          <input
+            type="text"
+            id="searchInput"
+            class="search-input"
+            placeholder="Search avatars, items, prices..."
+            oninput="renderItems()"
+          />
+          <select id="sourceSelect" class="source-filter" onchange="renderItems()">
+            <option value="all">All Stores</option>
+            <option value="Kurodyne">Kurodyne (Invader)</option>
+            <option value="eBay">eBay (concon30)</option>
+          </select>
+        </div>
       </div>
 
-      <div class="filter-group">
-        <input
-          type="text"
-          id="searchInput"
-          class="search-input"
-          placeholder="Search avatars, items, prices..."
-          oninput="renderItems()"
-        />
-        <select id="sourceSelect" class="source-filter" onchange="renderItems()">
-          <option value="all">All Stores</option>
-          <option value="Kurodyne">Kurodyne (Invader)</option>
-          <option value="eBay">eBay (concon30)</option>
-        </select>
-      </div>
-    </div>
-
-    <!-- Items Grid -->
-    <section>
       <div id="itemsGrid" class="items-grid"></div>
     </section>
 
+    <!-- TAB 2: ABOUT ME (RESUME) -->
+    <section id="aboutTab" class="tab-panel">
+      <div class="resume-card">
+        <div class="resume-top">
+          <div>
+            <h2>Connor Cochran</h2>
+            <div class="resume-contact-line">
+              (330) 593-1799 • connor.cochran@usa.com • Ravenna, OH
+            </div>
+          </div>
+          <span class="pill">Resume &amp; Background</span>
+        </div>
+
+        <div class="resume-grid">
+          <div class="resume-section">
+            <h3>Education</h3>
+            <div class="resume-item">
+              <div class="resume-item-title">Ravenna High School, Ravenna, OH</div>
+              <div class="resume-item-sub">HS Diploma</div>
+              <div class="resume-item-date">May 2024</div>
+            </div>
+            <div class="resume-item">
+              <div class="resume-item-title">Maplewood Career Center, Ravenna, OH</div>
+              <div class="resume-item-sub">Robotic &amp; Computer Technology</div>
+              <div class="resume-item-date">May 2024</div>
+            </div>
+          </div>
+
+          <div class="resume-section">
+            <h3>Certification</h3>
+            <div class="resume-item">
+              <div class="resume-item-title">OSHA 10-Hour General Industry</div>
+              <div class="resume-item-sub">Card No. 14-702669521</div>
+              <a
+                class="resume-link"
+                href="https://www.oshacardportal.com/portalapp/verify/"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                https://www.oshacardportal.com/portalapp/verify/
+              </a>
+              <div class="resume-item-date">December 2023</div>
+            </div>
+          </div>
+
+          <div class="resume-section">
+            <h3>Languages</h3>
+            <div class="resume-item">
+              <div class="resume-item-title">English</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: CONTACTS & SOCIAL -->
+    <section id="contactsTab" class="tab-panel">
+      <div class="controls-bar">
+        <div class="section-heading">
+          Contacts &amp; Social Links
+          <span id="contactCountBadge" class="badge-count">0</span>
+        </div>
+      </div>
+
+      <div id="contactsGrid" class="contacts-grid"></div>
+    </section>
+
     <footer>
-      © <span id="yearSpan"></span> Connor Cochran • Ravenna, Ohio • Kurodyne (Invader) & eBay (concon30)
+      © <span id="yearSpan"></span> Connor Cochran • Ravenna, Ohio • Kurodyne (Invader) &amp; eBay (concon30)
     </footer>
   </div>
 
@@ -516,7 +919,69 @@
         thumbnail: "https://kurodyne.com/image-transforms/preview-detail-contain-w828/previews/39f6b9f6-6eb7-440b-ad74-f38551746672/30574e2e-e6ef-419f-894b-67be9a969882/fe120ec3-21fa-4ca7-abe5-4b9f7f5d89d6/62d966d5-aff4-43ad-8e4f-a5910b081fca.png"
       }
     ];
-    
+
+    // =========================================================================
+    // ADD OR EDIT YOUR CONTACTS & SOCIAL LINKS RIGHT HERE
+    // =========================================================================
+    const CONTACTS_AND_SOCIALS = [
+      {
+        label: "Phone",
+        title: "Call or Text",
+        value: "(330) 593-1799",
+        url: "tel:3305931799",
+        buttonText: "Call Now"
+      },
+      {
+        label: "Email",
+        title: "Direct Email",
+        value: "connor.cochran@usa.com",
+        url: "mailto:connor.cochran@usa.com",
+        buttonText: "Send Email"
+      },
+      {
+        label: "Social",
+        title: "Telegram",
+        value: "@YourLocalHomeInvader",
+        url: "https://t.me/@YourLocalHomeInvader",
+        buttonText: "Visit Link ↗"
+      },
+      {
+        label: "Social",
+        title: "Discord",
+        value: "YourLocalHomeInvader",
+        url: "https://discord.com",
+        buttonText: "Visit Link ↗"
+      },
+      {
+        label: "Social",
+        title: "Instagram",
+        value: "YourLocalHomeInvader",
+        url: "https://www.instagram.com/connor_cochran2005/",
+        buttonText: "Visit Link ↗"
+      },
+      {
+        label: "Marketplace",
+        title: "Kurodyne Store (Invader)",
+        value: "kurodyne.com/store/Invader",
+        url: "https://kurodyne.com/store/Invader",
+        buttonText: "Open Store ↗"
+      },
+      {
+        label: "Marketplace",
+        title: "eBay Profile (concon30)",
+        value: "ebay.com/usr/concon30",
+        url: "https://www.ebay.com/usr/concon30",
+        buttonText: "View eBay ↗"
+      }
+    ];
+
+    function switchPageTab(tabId, btnEl) {
+      document.querySelectorAll('.tab-panel').forEach(panel => panel.classList.remove('active'));
+      document.querySelectorAll('.page-tab-btn').forEach(btn => btn.classList.remove('active'));
+      document.getElementById(tabId).classList.add('active');
+      btnEl.classList.add('active');
+    }
+
     function renderItems() {
       const grid = document.getElementById('itemsGrid');
       const query = document.getElementById('searchInput').value.toLowerCase().trim();
@@ -588,6 +1053,31 @@
         .join('');
     }
 
+    function renderContacts() {
+      const grid = document.getElementById('contactsGrid');
+      document.getElementById('contactCountBadge').textContent = CONTACTS_AND_SOCIALS.length;
+
+      grid.innerHTML = CONTACTS_AND_SOCIALS.map(entry => {
+        const isExternal = entry.url.startsWith('http');
+        const targetAttr = isExternal ? ' target="_blank" rel="noopener noreferrer"' : '';
+        return `
+          <article class="contact-card">
+            <div>
+              <div class="contact-label">${escapeHtml(entry.label)}</div>
+              <h3 class="contact-title">${escapeHtml(entry.title)}</h3>
+              <div class="contact-value">${escapeHtml(entry.value)}</div>
+            </div>
+            <div class="item-footer">
+              <span class="item-sub" style="margin-top:0;">Direct Contact</span>
+              <a class="buy-btn" href="${escapeHtml(entry.url)}"${targetAttr}>
+                ${escapeHtml(entry.buttonText || 'Open')}
+              </a>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
     function escapeHtml(str) {
       if (!str) return '';
       return String(str)
@@ -598,7 +1088,10 @@
         .replace(/'/g, '&#039;');
     }
 
-    window.addEventListener('DOMContentLoaded', renderItems);
+    window.addEventListener('DOMContentLoaded', () => {
+      renderItems();
+      renderContacts();
+    });
   </script>
 </body>
 </html>

@@ -7,7 +7,6 @@
   <style>
     :root {
       --bg-deep: #030914;
-      --bg-mid: #07162c;
       --liquid-1: #0b3b75;
       --liquid-2: #0077ff;
       --liquid-3: #00d4ff;
@@ -19,9 +18,6 @@
       --accent: #38bdf8;
       --accent-glow: rgba(56, 189, 248, 0.45);
       --success: #34d399;
-      --danger: #f87171;
-      --kuro-badge: #8b5cf6;
-      --ebay-badge: #2563eb;
     }
 
     * {
@@ -197,116 +193,6 @@
       transform: translateY(-1px);
     }
 
-    .header-actions {
-      display: flex;
-      flex-direction: column;
-      align-items: flex-end;
-      gap: 10px;
-    }
-
-    .btn-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      align-items: center;
-    }
-
-    .admin-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-      background: rgba(15, 39, 78, 0.85);
-      color: #bae6fd;
-      border: 1px solid rgba(56, 189, 248, 0.35);
-      padding: 10px 18px;
-      border-radius: 14px;
-      font-size: 0.92rem;
-      font-weight: 600;
-      cursor: pointer;
-      transition: all 0.25s ease;
-    }
-
-    .admin-btn:hover {
-      border-color: var(--accent);
-      background: rgba(24, 64, 125, 0.95);
-      color: #fff;
-    }
-
-    .admin-btn.logged-in {
-      background: rgba(16, 185, 129, 0.2);
-      border-color: rgba(52, 211, 153, 0.55);
-      color: #6ee7b7;
-    }
-
-    .sync-status {
-      font-size: 0.8rem;
-      color: var(--text-muted);
-    }
-
-    /* Admin Control Bar */
-    .admin-toolbar {
-      display: none;
-      background: linear-gradient(135deg, rgba(12, 42, 82, 0.88), rgba(15, 23, 42, 0.92));
-      border: 1px solid rgba(52, 211, 153, 0.45);
-      border-radius: 20px;
-      padding: 18px 22px;
-      margin-bottom: 24px;
-      box-shadow: 0 14px 35px rgba(0, 0, 0, 0.45);
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-    }
-
-    .admin-toolbar.active {
-      display: flex;
-    }
-
-    .admin-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      font-weight: 700;
-      color: #6ee7b7;
-      font-size: 0.95rem;
-    }
-
-    .admin-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-    }
-
-    .tool-btn {
-      padding: 8px 14px;
-      border-radius: 11px;
-      font-size: 0.86rem;
-      font-weight: 600;
-      cursor: pointer;
-      border: 1px solid rgba(147, 210, 255, 0.35);
-      background: rgba(14, 116, 214, 0.3);
-      color: #e0f2fe;
-      transition: all 0.2s ease;
-    }
-
-    .tool-btn:hover {
-      background: rgba(14, 165, 233, 0.5);
-      transform: translateY(-1px);
-    }
-
-    .tool-btn.success {
-      background: rgba(16, 185, 129, 0.25);
-      border-color: rgba(52, 211, 153, 0.5);
-      color: #a7f3d0;
-    }
-
-    .tool-btn.danger {
-      background: rgba(239, 68, 68, 0.2);
-      border-color: rgba(248, 113, 113, 0.45);
-      color: #fecaca;
-    }
-
-    /* Filter Bar */
     .controls-bar {
       display: flex;
       flex-wrap: wrap;
@@ -368,7 +254,6 @@
       cursor: pointer;
     }
 
-    /* Balanced Store Grid */
     .items-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
@@ -386,7 +271,6 @@
       flex-direction: column;
       transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
       box-shadow: 0 12px 32px rgba(2, 8, 23, 0.45);
-      position: relative;
     }
 
     .item-card:hover {
@@ -448,38 +332,6 @@
       border: 1px solid rgba(147, 197, 253, 0.4);
     }
 
-    .card-admin-controls {
-      display: flex;
-      gap: 6px;
-      z-index: 5;
-    }
-
-    .thumb-wrap .card-admin-controls {
-      position: absolute;
-      top: 10px;
-      right: 10px;
-    }
-
-    .mini-btn {
-      padding: 5px 9px;
-      border-radius: 8px;
-      border: 1px solid rgba(255, 255, 255, 0.25);
-      font-size: 0.75rem;
-      font-weight: 700;
-      cursor: pointer;
-      backdrop-filter: blur(8px);
-    }
-
-    .mini-edit {
-      background: rgba(14, 165, 233, 0.85);
-      color: #fff;
-    }
-
-    .mini-del {
-      background: rgba(220, 38, 38, 0.85);
-      color: #fff;
-    }
-
     .item-body {
       padding: 18px;
       display: flex;
@@ -532,104 +384,6 @@
       color: #031124;
     }
 
-    /* Modals */
-    .modal-backdrop {
-      display: none;
-      position: fixed;
-      inset: 0;
-      background: rgba(2, 6, 17, 0.82);
-      backdrop-filter: blur(10px);
-      z-index: 1000;
-      align-items: center;
-      justify-content: center;
-      padding: 20px;
-    }
-
-    .modal-backdrop.open {
-      display: flex;
-    }
-
-    .modal-card {
-      background: #081832;
-      border: 1px solid rgba(86, 178, 255, 0.35);
-      border-radius: 22px;
-      padding: 28px;
-      width: 100%;
-      max-width: 460px;
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.75);
-    }
-
-    .modal-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 18px;
-    }
-
-    .modal-header h2 {
-      font-size: 1.3rem;
-      color: #fff;
-    }
-
-    .close-x {
-      background: transparent;
-      border: none;
-      color: var(--text-muted);
-      font-size: 1.4rem;
-      cursor: pointer;
-    }
-
-    .form-group {
-      margin-bottom: 14px;
-    }
-
-    .form-group label {
-      display: block;
-      font-size: 0.85rem;
-      color: var(--text-muted);
-      margin-bottom: 6px;
-      font-weight: 600;
-    }
-
-    .form-control {
-      width: 100%;
-      background: rgba(4, 14, 30, 0.9);
-      border: 1px solid rgba(86, 178, 255, 0.3);
-      color: #fff;
-      padding: 10px 14px;
-      border-radius: 12px;
-      font-size: 0.95rem;
-      outline: none;
-    }
-
-    .form-control:focus {
-      border-color: var(--accent);
-    }
-
-    .login-error {
-      color: var(--danger);
-      font-size: 0.85rem;
-      margin-bottom: 12px;
-      display: none;
-    }
-
-    .modal-submit {
-      width: 100%;
-      padding: 12px;
-      border-radius: 12px;
-      border: none;
-      background: linear-gradient(135deg, #0284c7, #1d4ed8);
-      color: #fff;
-      font-size: 0.98rem;
-      font-weight: 700;
-      cursor: pointer;
-      margin-top: 6px;
-    }
-
-    .modal-submit:hover {
-      background: linear-gradient(135deg, #0ea5e9, #2563eb);
-    }
-
     footer {
       text-align: center;
       margin-top: 48px;
@@ -638,10 +392,6 @@
     }
 
     @media (max-width: 720px) {
-      .header-actions {
-        align-items: flex-start;
-        width: 100%;
-      }
       .profile-header {
         padding: 20px;
       }
@@ -670,45 +420,23 @@
         <div class="profile-info">
           <h1>Connor Cochran</h1>
           <div class="meta-row">
-            <span>📍 Ravenna, Ohio</span>
+            <span>Ravenna, Ohio</span>
             <span>•</span>
             <a class="pill" href="https://kurodyne.com/store/Invader" target="_blank" rel="noopener noreferrer">
-              🌀 Kurodyne Store (Invader)
+              Kurodyne Store (Invader)
             </a>
             <a class="pill" href="https://www.ebay.com/usr/concon30" target="_blank" rel="noopener noreferrer">
-              🏷️ eBay Store (concon30)
+              eBay Store (concon30)
             </a>
           </div>
         </div>
       </div>
-
-      <div class="header-actions">
-        <div class="btn-row">
-          <button id="adminToggleBtn" class="admin-btn" onclick="handleAdminButtonClick()">
-            🔐 Admin Login
-          </button>
-        </div>
-        <div id="syncStatus" class="sync-status">Standalone HTML Storefront</div>
-      </div>
     </header>
-
-    <!-- Admin Control Toolbar -->
-    <section id="adminToolbar" class="admin-toolbar">
-      <div class="admin-badge">
-        🛡️ Logged in as <strong>YourLocalHomeInvader</strong> — Edit Mode Active
-      </div>
-      <div class="admin-actions">
-        <button class="tool-btn success" onclick="openItemModal()">+ Add Item / Avatar</button>
-        <button class="tool-btn success" onclick="exportSelfContainedHtml()">⬇ Export index.html (Save to GitHub)</button>
-        <button class="tool-btn" onclick="openGithubPublishModal()">⚡ Publish Directly to GitHub</button>
-        <button class="tool-btn danger" onclick="logoutAdmin()">Log Out</button>
-      </div>
-    </section>
 
     <!-- Store Header & Search/Filter -->
     <div class="controls-bar">
       <div class="section-heading">
-        🛍️ Items & Avatars For Sale
+        Items & Avatars For Sale
         <span id="itemCountBadge" class="badge-count">0</span>
       </div>
 
@@ -738,376 +466,67 @@
     </footer>
   </div>
 
-  <!-- MODAL 1: Admin Login -->
-  <div id="loginModal" class="modal-backdrop">
-    <div class="modal-card">
-      <div class="modal-header">
-        <h2>🔐 Admin Login</h2>
-        <button class="close-x" onclick="closeModal('loginModal')">&times;</button>
-      </div>
-      <form onsubmit="submitLogin(event)">
-        <div class="form-group">
-          <label for="loginUser">Username</label>
-          <input type="text" id="loginUser" class="form-control" placeholder="Enter username" required />
-        </div>
-        <div class="form-group">
-          <label for="loginPass">Password</label>
-          <input type="password" id="loginPass" class="form-control" placeholder="Enter password" required />
-        </div>
-        <div id="loginError" class="login-error">Invalid username or password.</div>
-        <button type="submit" class="modal-submit">Log In as Admin</button>
-      </form>
-    </div>
-  </div>
-
-  <!-- MODAL 2: Add / Edit Store Item -->
-  <div id="itemModal" class="modal-backdrop">
-    <div class="modal-card">
-      <div class="modal-header">
-        <h2 id="itemModalTitle">+ Add Store Listing</h2>
-        <button class="close-x" onclick="closeModal('itemModal')">&times;</button>
-      </div>
-      <form onsubmit="saveItemForm(event)">
-        <input type="hidden" id="editItemIndex" value="-1" />
-        <div class="form-group">
-          <label for="itemTitleInput">Item / Avatar Title</label>
-          <input type="text" id="itemTitleInput" class="form-control" placeholder="e.g. Custom VRChat Avatar / Hoodie" required />
-        </div>
-        <div class="form-group">
-          <label for="itemSourceInput">Store Platform</label>
-          <select id="itemSourceInput" class="form-control">
-            <option value="Kurodyne">Kurodyne (Invader)</option>
-            <option value="eBay">eBay (concon30)</option>
-          </select>
-        </div>
-        <div class="form-group">
-          <label for="itemCategoryInput">Category / Subtitle</label>
-          <input type="text" id="itemCategoryInput" class="form-control" placeholder="e.g. Avatar / Digital Asset or Apparel" />
-        </div>
-        <div class="form-group">
-          <label for="itemPriceInput">Price</label>
-          <input type="text" id="itemPriceInput" class="form-control" placeholder="e.g. $24.99" required />
-        </div>
-        <div class="form-group">
-          <label for="itemUrlInput">Direct Listing URL</label>
-          <input type="url" id="itemUrlInput" class="form-control" placeholder="https://..." required />
-        </div>
-        <div class="form-group">
-          <label for="itemThumbInput">Thumbnail Image URL (Optional)</label>
-          <input type="url" id="itemThumbInput" class="form-control" placeholder="https://... (leave blank for clean text card)" />
-        </div>
-        <button type="submit" class="modal-submit">Save Listing</button>
-      </form>
-    </div>
-  </div>
-
-  <!-- MODAL 3: Direct GitHub API Publish (Optional One-Click Save) -->
-  <div id="ghModal" class="modal-backdrop">
-    <div class="modal-card">
-      <div class="modal-header">
-        <h2>⚡ Publish Live to GitHub</h2>
-        <button class="close-x" onclick="closeModal('ghModal')">&times;</button>
-      </div>
-      <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 14px;">
-        Paste a GitHub Personal Access Token (with <code>repo</code> scope) to push your updated <code>index.html</code> straight to <strong>ConnorCochran330/ConnorCochran330.github.io</strong> without downloading files. Your token stays only in your browser's local storage.
-      </p>
-      <form onsubmit="publishToGitHub(event)">
-        <div class="form-group">
-          <label for="ghTokenInput">GitHub Personal Access Token</label>
-          <input type="password" id="ghTokenInput" class="form-control" placeholder="github_pat_..." required />
-        </div>
-        <div id="ghPublishStatus" style="font-size: 0.85rem; margin-bottom: 10px; color: #7dd3fc;"></div>
-        <button type="submit" class="modal-submit">Push Updated index.html Now</button>
-      </form>
-    </div>
-  </div>
-
-  <!-- EMBEDDED STORE DATA (Updated automatically when exporting index.html) -->
-  <script id="store-data" type="application/json">
-{
-  "last_updated": "2026-11-30T20:45:00Z",
-  "items": [
-    {
-      "title": "Russell Athletic Hoodie Size Mens Black 3XL Pullover Blank",
-      "price": "$24.99",
-      "thumbnail": "",
-      "url": "https://www.ebay.com/itm/318428228851",
-      "source": "eBay",
-      "category": "eBay Listing • Mens Apparel"
-    },
-    {
-      "title": "2XL Michael Kors Men's Black Suit Vest",
-      "price": "$29.99",
-      "thumbnail": "",
-      "url": "https://www.ebay.com/itm/860110209153",
-      "source": "eBay",
-      "category": "eBay Listing • Menswear"
-    },
-    {
-      "title": "Invader Digital Storefront — Custom Avatars & Assets",
-      "price": "Browse Store",
-      "thumbnail": "",
-      "url": "https://kurodyne.com/store/Invader",
-      "source": "Kurodyne",
-      "category": "Kurodyne Creator Catalog"
-    },
-    {
-      "title": "concon30 Full eBay Storefront & Active Auctions",
-      "price": "View All",
-      "thumbnail": "",
-      "url": "https://www.ebay.com/sch/i.html?_ssn=concon30",
-      "source": "eBay",
-      "category": "eBay Seller Store"
-    }
-  ]
-}
-  </script>
-
   <script>
     document.getElementById('yearSpan').textContent = new Date().getFullYear();
 
-    // Cryptographic SHA-256 credentials (Plain-text password is NOT stored in source code)
-    const AUTH_SALT = 'BIN_STORE_2026_SALT_';
-    const EXPECTED_USER_HASH = 'c3c8c028a212650b9e9d3835a9c0e65c29d6a3301c78e34f344d5b6d887f826c';
-    const EXPECTED_PASS_HASH = '69f2e17183440d0a1a5256f715d01b2c7c5723295d624d6475832c2d6528f79c';
-    const SESSION_KEY = 'connor_storefront_admin_auth';
-    const GH_TOKEN_KEY = 'connor_gh_pat';
-
-    let isAdmin = sessionStorage.getItem(SESSION_KEY) === 'true';
-
-    // Load items directly from the embedded <script id="store-data"> inside this HTML file
-    let storeState = JSON.parse(document.getElementById('store-data').textContent);
-
-    async function sha256Hex(text) {
-      const encoder = new TextEncoder();
-      const data = encoder.encode(AUTH_SALT + text);
-      const hashBuffer = await crypto.subtle.digest('SHA-256', data);
-      return Array.from(new Uint8Array(hashBuffer))
-        .map(b => b.toString(16).padStart(2, '0'))
-        .join('');
-    }
-
-    function updateAdminUI() {
-      const toolbar = document.getElementById('adminToolbar');
-      const btn = document.getElementById('adminToggleBtn');
-      if (isAdmin) {
-        toolbar.classList.add('active');
-        btn.classList.add('logged-in');
-        btn.innerHTML = '🛡️ YourLocalHomeInvader';
-      } else {
-        toolbar.classList.remove('active');
-        btn.classList.remove('logged-in');
-        btn.innerHTML = '🔐 Admin Login';
+    // =========================================================================
+    // ADD OR EDIT YOUR ITEMS RIGHT HERE
+    // Copy one { ... } block, paste it inside STORE_ITEMS, and save index.html.
+    // Leave thumbnail as "" for a clean text card, or put an image URL inside "".
+    // =========================================================================
+    const STORE_ITEMS = [
+      {
+        title: "Russell Athletic Hoodie Size Mens Black 3XL Pullover Blank",
+        price: "$24.99",
+        category: "eBay Listing • Mens Apparel",
+        source: "eBay",
+        url: "https://www.ebay.com/itm/318428228851",
+        thumbnail: ""
+      },
+      {
+        title: "2XL Michael Kors Men's Black Suit Vest",
+        price: "$29.99",
+        category: "eBay Listing • Menswear",
+        source: "eBay",
+        url: "https://www.ebay.com/itm/860110209153",
+        thumbnail: ""
+      },
+      {
+        title: "Invader Digital Storefront — Custom Avatars & Assets",
+        price: "Browse Store",
+        category: "Kurodyne Creator Catalog",
+        source: "Kurodyne",
+        url: "https://kurodyne.com/store/Invader",
+        thumbnail: ""
+      },
+      {
+        title: "concon30 Full eBay Storefront & Active Auctions",
+        price: "View All",
+        category: "eBay Seller Store",
+        source: "eBay",
+        url: "https://www.ebay.com/sch/i.html?_ssn=concon30",
+        thumbnail: ""
       }
-      renderItems();
-    }
-
-    function handleAdminButtonClick() {
-      if (isAdmin) {
-        document.getElementById('adminToolbar').scrollIntoView({ behavior: 'smooth' });
-      } else {
-        document.getElementById('loginError').style.display = 'none';
-        document.getElementById('loginUser').value = '';
-        document.getElementById('loginPass').value = '';
-        openModal('loginModal');
-      }
-    }
-
-    async function submitLogin(e) {
-      e.preventDefault();
-      const user = document.getElementById('loginUser').value.trim();
-      const pass = document.getElementById('loginPass').value;
-
-      const [uHash, pHash] = await Promise.all([sha256Hex(user), sha256Hex(pass)]);
-
-      if (uHash === EXPECTED_USER_HASH && pHash === EXPECTED_PASS_HASH) {
-        isAdmin = true;
-        sessionStorage.setItem(SESSION_KEY, 'true');
-        closeModal('loginModal');
-        updateAdminUI();
-      } else {
-        document.getElementById('loginError').style.display = 'block';
-      }
-    }
-
-    function logoutAdmin() {
-      isAdmin = false;
-      sessionStorage.removeItem(SESSION_KEY);
-      updateAdminUI();
-    }
-
-    function openModal(id) {
-      document.getElementById(id).classList.add('open');
-    }
-
-    function closeModal(id) {
-      document.getElementById(id).classList.remove('open');
-    }
-
-    function syncEmbeddedDataTag() {
-      storeState.last_updated = new Date().toISOString();
-      document.getElementById('store-data').textContent = '\n' + JSON.stringify(storeState, null, 2) + '\n  ';
-      document.getElementById('syncStatus').textContent =
-        `Edited in memory (${new Date(storeState.last_updated).toLocaleTimeString()}) — Export or Publish to save`;
-    }
-
-    function buildCleanHtmlSource() {
-      syncEmbeddedDataTag();
-      // Clone document and reset transient admin/modal states before serializing
-      const clone = document.documentElement.cloneNode(true);
-      clone.querySelector('#adminToolbar').classList.remove('active');
-      const toggleBtn = clone.querySelector('#adminToggleBtn');
-      toggleBtn.classList.remove('logged-in');
-      toggleBtn.innerHTML = '🔐 Admin Login';
-      clone.querySelectorAll('.modal-backdrop').forEach(m => m.classList.remove('open'));
-      clone.querySelector('#searchInput').setAttribute('value', '');
-      clone.querySelector('#syncStatus').textContent =
-        `Last updated: ${new Date().toLocaleDateString()}`;
-      return '<!DOCTYPE html>\n' + clone.outerHTML;
-    }
-
-    function exportSelfContainedHtml() {
-      const htmlContent = buildCleanHtmlSource();
-      const blob = new Blob([htmlContent], { type: 'text/html;charset=utf-8' });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = 'index.html';
-      a.click();
-      URL.revokeObjectURL(url);
-    }
-
-    function openGithubPublishModal() {
-      document.getElementById('ghTokenInput').value = localStorage.getItem(GH_TOKEN_KEY) || '';
-      document.getElementById('ghPublishStatus').textContent = '';
-      openModal('ghModal');
-    }
-
-    async function publishToGitHub(e) {
-      e.preventDefault();
-      const token = document.getElementById('ghTokenInput').value.trim();
-      const statusEl = document.getElementById('ghPublishStatus');
-      localStorage.setItem(GH_TOKEN_KEY, token);
-
-      const owner = 'ConnorCochran330';
-      const repo = 'ConnorCochran330.github.io';
-      const path = 'index.html';
-      const apiUrl = `https://api.github.com/repos/${owner}/${repo}/contents/${path}`;
-
-      statusEl.textContent = 'Fetching current file SHA from GitHub...';
-
-      try {
-        const getRes = await fetch(apiUrl, {
-          headers: {
-            Authorization: `Bearer ${token}`,
-            Accept: 'application/vnd.github+json'
-          }
-        });
-        if (!getRes.ok) throw new Error(`GitHub lookup failed (${getRes.status})`);
-        const fileMeta = await getRes.json();
-
-        statusEl.textContent = 'Pushing updated index.html...';
-        const htmlContent = buildCleanHtmlSource();
-        const encodedContent = btoa(unescape(encodeURIComponent(htmlContent)));
-
-        const putRes = await fetch(apiUrl, {
-          method: 'PUT',
-          headers: {
-            Authorization: `Bearer ${token}`,
-            Accept: 'application/vnd.github+json',
-            'Content-Type': 'application/json'
-          },
-          body: JSON.stringify({
-            message: 'Update storefront items via Admin Editor',
-            content: encodedContent,
-            sha: fileMeta.sha
-          })
-        });
-
-        if (!putRes.ok) throw new Error(`GitHub commit failed (${putRes.status})`);
-        statusEl.style.color = '#34d399';
-        statusEl.textContent = 'Published! GitHub Pages will update live in ~60 seconds.';
-      } catch (err) {
-        statusEl.style.color = '#f87171';
-        statusEl.textContent = `Error: ${err.message}`;
-      }
-    }
-
-    function openItemModal(index = -1) {
-      document.getElementById('editItemIndex').value = index;
-      if (index >= 0 && storeState.items[index]) {
-        const item = storeState.items[index];
-        document.getElementById('itemModalTitle').textContent = '✏️ Edit Store Listing';
-        document.getElementById('itemTitleInput').value = item.title || '';
-        document.getElementById('itemSourceInput').value = item.source || 'Kurodyne';
-        document.getElementById('itemCategoryInput').value = item.category || '';
-        document.getElementById('itemPriceInput').value = item.price || '';
-        document.getElementById('itemUrlInput').value = item.url || '';
-        document.getElementById('itemThumbInput').value = item.thumbnail || '';
-      } else {
-        document.getElementById('itemModalTitle').textContent = '+ Add Store Listing';
-        document.getElementById('itemTitleInput').value = '';
-        document.getElementById('itemSourceInput').value = 'Kurodyne';
-        document.getElementById('itemCategoryInput').value = 'Avatar / Digital Asset';
-        document.getElementById('itemPriceInput').value = '';
-        document.getElementById('itemUrlInput').value = '';
-        document.getElementById('itemThumbInput').value = '';
-      }
-      openModal('itemModal');
-    }
-
-    function saveItemForm(e) {
-      e.preventDefault();
-      const idx = parseInt(document.getElementById('editItemIndex').value, 10);
-      const newItem = {
-        title: document.getElementById('itemTitleInput').value.trim(),
-        source: document.getElementById('itemSourceInput').value,
-        category: document.getElementById('itemCategoryInput').value.trim() || 'Store Listing',
-        price: document.getElementById('itemPriceInput').value.trim(),
-        url: document.getElementById('itemUrlInput').value.trim(),
-        thumbnail: document.getElementById('itemThumbInput').value.trim()
-      };
-
-      if (idx >= 0) {
-        storeState.items[idx] = newItem;
-      } else {
-        storeState.items.unshift(newItem);
-      }
-
-      syncEmbeddedDataTag();
-      closeModal('itemModal');
-      renderItems();
-    }
-
-    function deleteItem(index) {
-      if (!isAdmin) return;
-      if (confirm(`Remove "${storeState.items[index].title}" from the storefront?`)) {
-        storeState.items.splice(index, 1);
-        syncEmbeddedDataTag();
-        renderItems();
-      }
-    }
+    ];
 
     function renderItems() {
       const grid = document.getElementById('itemsGrid');
       const query = document.getElementById('searchInput').value.toLowerCase().trim();
       const sourceFilter = document.getElementById('sourceSelect').value;
 
-      const filteredWithIndex = storeState.items
-        .map((item, idx) => ({ item, idx }))
-        .filter(({ item }) => {
-          const matchesSource = sourceFilter === 'all' || item.source === sourceFilter;
-          const matchesQuery =
-            !query ||
-            (item.title && item.title.toLowerCase().includes(query)) ||
-            (item.category && item.category.toLowerCase().includes(query)) ||
-            (item.price && item.price.toLowerCase().includes(query));
-          return matchesSource && matchesQuery;
-        });
+      const filtered = STORE_ITEMS.filter(item => {
+        const matchesSource = sourceFilter === 'all' || item.source === sourceFilter;
+        const matchesQuery =
+          !query ||
+          (item.title && item.title.toLowerCase().includes(query)) ||
+          (item.category && item.category.toLowerCase().includes(query)) ||
+          (item.price && item.price.toLowerCase().includes(query));
+        return matchesSource && matchesQuery;
+      });
 
-      document.getElementById('itemCountBadge').textContent = storeState.items.length;
+      document.getElementById('itemCountBadge').textContent = STORE_ITEMS.length;
 
-      if (filteredWithIndex.length === 0) {
+      if (filtered.length === 0) {
         grid.innerHTML = `
           <div style="grid-column:1/-1;text-align:center;padding:40px;background:var(--glass-bg);border-radius:20px;color:var(--text-muted);">
             No matching items found.
@@ -1116,26 +535,16 @@
         return;
       }
 
-      grid.innerHTML = filteredWithIndex
-        .map(({ item, idx }) => {
+      grid.innerHTML = filtered
+        .map(item => {
           const isKuro = item.source === 'Kurodyne';
           const badgeClass = isKuro ? 'tag-kurodyne' : 'tag-ebay';
           const hasThumb = item.thumbnail && item.thumbnail.trim().length > 0;
-
-          const adminControls = isAdmin
-            ? `
-              <div class="card-admin-controls">
-                <button class="mini-btn mini-edit" onclick="openItemModal(${idx})">Edit</button>
-                <button class="mini-btn mini-del" onclick="deleteItem(${idx})">✕</button>
-              </div>
-            `
-            : '';
 
           const mediaSection = hasThumb
             ? `
               <div class="thumb-wrap">
                 <span class="source-tag ${badgeClass}">${escapeHtml(item.source)}</span>
-                ${adminControls}
                 <img
                   src="${escapeHtml(item.thumbnail)}"
                   alt="${escapeHtml(item.title)}"
@@ -1147,7 +556,6 @@
             : `
               <div class="card-top-bar">
                 <span class="source-tag ${badgeClass}">${escapeHtml(item.source)}</span>
-                ${adminControls}
               </div>
             `;
 
@@ -1182,15 +590,7 @@
         .replace(/'/g, '&#039;');
     }
 
-    document.addEventListener('keydown', e => {
-      if (e.ctrlKey && e.shiftKey && e.key.toLowerCase() === 'l') {
-        handleAdminButtonClick();
-      }
-    });
-
-    window.addEventListener('DOMContentLoaded', () => {
-      updateAdminUI();
-    });
+    window.addEventListener('DOMContentLoaded', renderItems);
   </script>
 </body>
 </html>

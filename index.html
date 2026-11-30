@@ -1,0 +1,1034 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Connor Cochran | Digital & Physical Storefront</title>
+  <style>
+    :root {
+      --bg-deep: #030914;
+      --bg-mid: #07162c;
+      --liquid-1: #0b3b75;
+      --liquid-2: #0077ff;
+      --liquid-3: #00d4ff;
+      --glass-bg: rgba(10, 26, 52, 0.55);
+      --glass-border: rgba(86, 178, 255, 0.22);
+      --glass-highlight: rgba(140, 210, 255, 0.35);
+      --text-main: #eef6ff;
+      --text-muted: #93b4d8;
+      --accent: #38bdf8;
+      --accent-glow: rgba(56, 189, 248, 0.45);
+      --success: #34d399;
+      --kuro-badge: #8b5cf6;
+      --ebay-badge: #2563eb;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      background: radial-gradient(circle at 20% 10%, #0b2447 0%, var(--bg-deep) 65%);
+      color: var(--text-main);
+      min-height: 100vh;
+      overflow-x: hidden;
+      position: relative;
+      line-height: 1.5;
+    }
+
+    /* Animated Liquid Dark Blue Background Blobs */
+    .liquid-canvas {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      overflow: hidden;
+      pointer-events: none;
+    }
+
+    .blob {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(85px);
+      opacity: 0.45;
+      animation: morphFloat 18s ease-in-out infinite alternate;
+    }
+
+    .blob-1 {
+      width: 520px;
+      height: 520px;
+      background: linear-gradient(135deg, var(--liquid-1), var(--liquid-2));
+      top: -120px;
+      left: -100px;
+    }
+
+    .blob-2 {
+      width: 600px;
+      height: 600px;
+      background: linear-gradient(135deg, #062856, var(--liquid-3));
+      bottom: -180px;
+      right: -120px;
+      animation-delay: -6s;
+    }
+
+    .blob-3 {
+      width: 380px;
+      height: 380px;
+      background: radial-gradient(circle, rgba(0, 140, 255, 0.55), transparent 70%);
+      top: 40%;
+      left: 45%;
+      animation-delay: -11s;
+    }
+
+    @keyframes morphFloat {
+      0% {
+        transform: translate(0, 0) scale(1) rotate(0deg);
+        border-radius: 42% 58% 70% 30% / 45% 45% 55% 55%;
+      }
+      50% {
+        transform: translate(45px, -35px) scale(1.08) rotate(90deg);
+        border-radius: 65% 35% 35% 65% / 55% 65% 35% 45%;
+      }
+      100% {
+        transform: translate(-30px, 40px) scale(0.95) rotate(180deg);
+        border-radius: 35% 65% 55% 45% / 35% 45% 55% 65%;
+      }
+    }
+
+    /* Layout Container */
+    .container {
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 28px 20px 60px;
+    }
+
+    /* Liquid Glass Header Card */
+    .profile-header {
+      background: var(--glass-bg);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid var(--glass-border);
+      border-radius: 26px;
+      padding: 28px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      box-shadow: 0 20px 50px rgba(0, 5, 18, 0.6), inset 0 1px 0 var(--glass-highlight);
+      margin-bottom: 26px;
+    }
+
+    .profile-left {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      flex-wrap: wrap;
+    }
+
+    .pfp-ring {
+      position: relative;
+      width: 96px;
+      height: 96px;
+      border-radius: 50%;
+      padding: 4px;
+      background: linear-gradient(135deg, var(--liquid-3), var(--liquid-2), #1d4ed8);
+      box-shadow: 0 0 25px var(--accent-glow);
+      flex-shrink: 0;
+    }
+
+    .pfp-ring img {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      object-fit: cover;
+      display: block;
+      background: #061326;
+    }
+
+    .status-dot {
+      position: absolute;
+      bottom: 4px;
+      right: 4px;
+      width: 16px;
+      height: 16px;
+      background: var(--success);
+      border: 3px solid #061326;
+      border-radius: 50%;
+      box-shadow: 0 0 10px var(--success);
+    }
+
+    .profile-info h1 {
+      font-size: 1.85rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      background: linear-gradient(90deg, #ffffff, #9ad8ff);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+      margin-top: 6px;
+      color: var(--text-muted);
+      font-size: 0.94rem;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(14, 42, 82, 0.65);
+      border: 1px solid rgba(96, 175, 255, 0.25);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      color: #cfe8ff;
+      text-decoration: none;
+      transition: all 0.25s ease;
+    }
+
+    .pill:hover {
+      border-color: var(--accent);
+      background: rgba(24, 68, 128, 0.8);
+      transform: translateY(-1px);
+    }
+
+    .header-actions {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 10px;
+    }
+
+    .refresh-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      background: linear-gradient(135deg, #0284c7, #1d4ed8);
+      color: #fff;
+      border: 1px solid rgba(147, 210, 255, 0.45);
+      padding: 11px 20px;
+      border-radius: 14px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 8px 24px rgba(2, 132, 199, 0.35);
+      transition: all 0.25s ease;
+    }
+
+    .refresh-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 28px rgba(56, 189, 248, 0.5);
+      background: linear-gradient(135deg, #0ea5e9, #2563eb);
+    }
+
+    .refresh-btn:active {
+      transform: translateY(0);
+    }
+
+    .refresh-btn.spinning svg {
+      animation: spin 0.9s linear infinite;
+    }
+
+    @keyframes spin {
+      100% { transform: rotate(360deg); }
+    }
+
+    .sync-status {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    /* Navigation Tabs & Filter Bar */
+    .controls-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+
+    .tabs {
+      display: inline-flex;
+      background: rgba(7, 20, 42, 0.75);
+      border: 1px solid var(--glass-border);
+      padding: 6px;
+      border-radius: 16px;
+      backdrop-filter: blur(12px);
+      gap: 6px;
+    }
+
+    .tab-btn {
+      background: transparent;
+      border: none;
+      color: var(--text-muted);
+      padding: 10px 20px;
+      border-radius: 12px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.25s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .tab-btn.active {
+      background: linear-gradient(135deg, rgba(14, 116, 214, 0.85), rgba(30, 64, 175, 0.9));
+      color: #fff;
+      box-shadow: 0 4px 15px rgba(14, 165, 233, 0.3);
+      border: 1px solid rgba(125, 211, 252, 0.35);
+    }
+
+    .tab-btn:hover:not(.active) {
+      color: #fff;
+      background: rgba(255, 255, 255, 0.05);
+    }
+
+    .badge-count {
+      background: rgba(0, 0, 0, 0.35);
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+    }
+
+    .filter-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .search-input {
+      background: rgba(8, 23, 48, 0.75);
+      border: 1px solid var(--glass-border);
+      color: var(--text-main);
+      padding: 10px 16px;
+      border-radius: 12px;
+      font-size: 0.92rem;
+      min-width: 230px;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    .search-input:focus {
+      border-color: var(--accent);
+    }
+
+    .source-filter {
+      background: rgba(8, 23, 48, 0.75);
+      border: 1px solid var(--glass-border);
+      color: var(--text-main);
+      padding: 10px 14px;
+      border-radius: 12px;
+      font-size: 0.92rem;
+      outline: none;
+      cursor: pointer;
+    }
+
+    /* Tab Panels */
+    .tab-panel {
+      display: none;
+      animation: fadeIn 0.35s ease;
+    }
+
+    .tab-panel.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Store Grid */
+    .items-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(275px, 1fr));
+      gap: 22px;
+    }
+
+    .item-card {
+      background: var(--glass-bg);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid var(--glass-border);
+      border-radius: 22px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+      box-shadow: 0 12px 32px rgba(2, 8, 23, 0.45);
+    }
+
+    .item-card:hover {
+      transform: translateY(-6px);
+      border-color: rgba(56, 189, 248, 0.55);
+      box-shadow: 0 18px 40px rgba(2, 132, 199, 0.25);
+    }
+
+    .thumb-wrap {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 11;
+      background: #051022;
+      overflow: hidden;
+    }
+
+    .thumb-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.4s ease;
+    }
+
+    .item-card:hover .thumb-wrap img {
+      transform: scale(1.06);
+    }
+
+    .source-tag {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      padding: 4px 11px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: #fff;
+      backdrop-filter: blur(8px);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+    }
+
+    .tag-kurodyne {
+      background: rgba(124, 58, 237, 0.85);
+      border: 1px solid rgba(196, 181, 253, 0.4);
+    }
+
+    .tag-ebay {
+      background: rgba(37, 99, 235, 0.85);
+      border: 1px solid rgba(147, 197, 253, 0.4);
+    }
+
+    .item-body {
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      flex-grow: 1;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .item-title {
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: #f0f7ff;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .item-sub {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    .item-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 12px;
+      border-top: 1px solid rgba(96, 175, 255, 0.14);
+    }
+
+    .price {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: #7dd3fc;
+    }
+
+    .buy-btn {
+      background: rgba(14, 165, 233, 0.2);
+      border: 1px solid rgba(56, 189, 248, 0.45);
+      color: #e0f2fe;
+      padding: 8px 15px;
+      border-radius: 11px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      text-decoration: none;
+      transition: all 0.2s ease;
+    }
+
+    .buy-btn:hover {
+      background: var(--accent);
+      color: #031124;
+    }
+
+    /* Feedback Tab Styling */
+    .feedback-summary {
+      background: var(--glass-bg);
+      backdrop-filter: blur(16px);
+      border: 1px solid var(--glass-border);
+      border-radius: 22px;
+      padding: 24px;
+      margin-bottom: 22px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .score-box {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+    }
+
+    .score-circle {
+      width: 72px;
+      height: 72px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.25), rgba(5, 150, 105, 0.45));
+      border: 2px solid var(--success);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: #6ee7b7;
+      box-shadow: 0 0 20px rgba(52, 211, 153, 0.25);
+    }
+
+    .feedback-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+      gap: 18px;
+    }
+
+    .feedback-card {
+      background: var(--glass-bg);
+      backdrop-filter: blur(14px);
+      border: 1px solid var(--glass-border);
+      border-radius: 18px;
+      padding: 18px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .fb-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .fb-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(16, 185, 129, 0.16);
+      border: 1px solid rgba(52, 211, 153, 0.4);
+      color: #6ee7b7;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+    }
+
+    .fb-date {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .fb-comment {
+      font-size: 0.96rem;
+      color: #f1f5f9;
+      font-style: italic;
+    }
+
+    .fb-meta {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      border-top: 1px solid rgba(96, 175, 255, 0.12);
+      padding-top: 8px;
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 50px 20px;
+      background: var(--glass-bg);
+      border: 1px dashed var(--glass-border);
+      border-radius: 20px;
+      color: var(--text-muted);
+      grid-column: 1 / -1;
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 48px;
+      color: var(--text-muted);
+      font-size: 0.85rem;
+    }
+
+    footer a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    @media (max-width: 720px) {
+      .header-actions {
+        align-items: flex-start;
+        width: 100%;
+      }
+      .profile-header {
+        padding: 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Smooth Liquid Dark Blue Background -->
+  <div class="liquid-canvas">
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+    <div class="blob blob-3"></div>
+  </div>
+
+  <div class="container">
+    <!-- Profile Header -->
+    <header class="profile-header">
+      <div class="profile-left">
+        <div class="pfp-ring">
+          <img
+            src="https://yt3.ggpht.com/nxjqVZKx-NkRe1n_SjYB-LqGCCvQ-iK1bjZEmekeqaIdlR-G7GTLxdDN3nY2d8z2_e0ukuMAWg4=s600-c-k-c0x00ffffff-no-rj-rp-mo"
+            alt="Connor Cochran"
+          />
+          <span class="status-dot" title="Storefront Active"></span>
+        </div>
+        <div class="profile-info">
+          <h1>Connor Cochran</h1>
+          <div class="meta-row">
+            <span>📍 Ravenna, Ohio</span>
+            <span>•</span>
+            <a class="pill" href="https://kurodyne.com/store/Invader" target="_blank" rel="noopener noreferrer">
+              🌀 Kurodyne Store (Invader)
+            </a>
+            <a class="pill" href="https://www.ebay.com/usr/concon30" target="_blank" rel="noopener noreferrer">
+              🏷️ eBay Store (concon30)
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <button id="refreshBtn" class="refresh-btn" onclick="refreshStoreData(true)">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" />
+            <path d="M3 3v5h5" />
+            <path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16" />
+            <path d="M16 16h5v5" />
+          </svg>
+          Refresh Listings & Feedback
+        </button>
+        <div id="syncStatus" class="sync-status">Checking for latest items...</div>
+      </div>
+    </header>
+
+    <!-- Navigation Tabs & Search/Filter -->
+    <div class="controls-bar">
+      <div class="tabs">
+        <button class="tab-btn active" data-tab="storeTab" onclick="switchTab('storeTab', this)">
+          🛍️ Items & Avatars For Sale
+          <span id="itemCountBadge" class="badge-count">0</span>
+        </button>
+        <button class="tab-btn" data-tab="feedbackTab" onclick="switchTab('feedbackTab', this)">
+          ⭐ eBay Positive Feedback
+          <span id="feedbackCountBadge" class="badge-count">0</span>
+        </button>
+      </div>
+
+      <div id="storeFilters" class="filter-group">
+        <input
+          type="text"
+          id="searchInput"
+          class="search-input"
+          placeholder="Search avatars, items, prices..."
+          oninput="renderItems()"
+        />
+        <select id="sourceSelect" class="source-filter" onchange="renderItems()">
+          <option value="all">All Stores</option>
+          <option value="Kurodyne">Kurodyne (Invader)</option>
+          <option value="eBay">eBay (concon30)</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- TAB 1: Items & Avatars For Sale -->
+    <section id="storeTab" class="tab-panel active">
+      <div id="itemsGrid" class="items-grid"></div>
+    </section>
+
+    <!-- TAB 2: eBay Positive Feedback -->
+    <section id="feedbackTab" class="tab-panel">
+      <div class="feedback-summary">
+        <div class="score-box">
+          <div id="positiveScoreCircle" class="score-circle">100%</div>
+          <div>
+            <h2 style="font-size: 1.25rem;">Positive Seller Feedback</h2>
+            <p id="feedbackSummaryText" style="color: var(--text-muted); font-size: 0.9rem;">
+              Verified buyer reviews from eBay user <strong>concon30</strong>
+            </p>
+          </div>
+        </div>
+        <a
+          class="pill"
+          href="https://www.ebay.com/usr/concon30?_tab=feedback"
+          target="_blank"
+          rel="noopener noreferrer"
+          style="padding: 10px 18px; font-weight: 600;"
+        >
+          View Full Feedback Profile on eBay ↗
+        </a>
+      </div>
+
+      <div id="feedbackGrid" class="feedback-list"></div>
+    </section>
+
+    <footer>
+      © <span id="yearSpan"></span> Connor Cochran • Ravenna, Ohio • Auto-synced from Kurodyne & eBay
+    </footer>
+  </div>
+
+  <script>
+    document.getElementById('yearSpan').textContent = new Date().getFullYear();
+
+    let storeState = {
+      last_updated: null,
+      items: [],
+      feedback: {
+        positive_percentage: '100%',
+        total_positive: 0,
+        entries: []
+      }
+    };
+
+    // Fallback placeholder thumbnail if an item has no image
+    const FALLBACK_THUMB =
+      'data:image/svg+xml;utf8,' +
+      encodeURIComponent(`
+        <svg xmlns="http://www.w3.org/2000/svg" width="600" height="400" viewBox="0 0 600 400">
+          <defs>
+            <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#071b36"/>
+              <stop offset="100%" stop-color="#0d3b7a"/>
+            </linearGradient>
+          </defs>
+          <rect width="600" height="400" fill="url(#g)"/>
+          <circle cx="300" cy="180" r="55" fill="rgba(56,189,248,0.2)" stroke="#38bdf8" stroke-width="3"/>
+          <text x="300" y="275" fill="#bae6fd" font-family="sans-serif" font-size="22" text-anchor="middle">
+            Item Preview Unavailable
+          </text>
+        </svg>
+      `);
+
+    function switchTab(tabId, btnEl) {
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      document.getElementById(tabId).classList.add('active');
+      btnEl.classList.add('active');
+
+      // Show search/source filter only on the Store tab
+      document.getElementById('storeFilters').style.display =
+        tabId === 'storeTab' ? 'flex' : 'none';
+    }
+
+    // Live browser fallback scraper using AllOrigins CORS proxy if data.json hasn't run yet
+    async function liveProxyFallback() {
+      const targets = [
+        {
+          source: 'Kurodyne',
+          url: 'https://kurodyne.com/store/Invader'
+        },
+        {
+          source: 'eBay',
+          url: 'https://www.ebay.com/sch/i.html?_ssn=concon30'
+        },
+        {
+          source: 'eBayFeedback',
+          url: 'https://www.ebay.com/usr/concon30?_tab=feedback'
+        }
+      ];
+
+      const scrapedItems = [];
+      const scrapedFeedback = [];
+
+      for (const target of targets) {
+        try {
+          const proxyUrl = `https://api.allorigins.win/get?url=${encodeURIComponent(target.url)}&t=${Date.now()}`;
+          const res = await fetch(proxyUrl);
+          if (!res.ok) continue;
+          const json = await res.json();
+          const doc = new DOMParser().parseFromString(json.contents, 'text/html');
+
+          if (target.source === 'Kurodyne') {
+            doc.querySelectorAll('a[href*="/store/"], .product-card, .card, article').forEach(el => {
+              const titleEl = el.querySelector('h1, h2, h3, h4, .title, .product-title');
+              const priceEl = el.querySelector('.price, [class*="price"]');
+              const imgEl = el.querySelector('img');
+              const linkEl = el.tagName === 'A' ? el : el.querySelector('a');
+              if (titleEl && linkEl) {
+                const title = titleEl.textContent.trim();
+                const href = linkEl.getAttribute('href') || '';
+                if (!title || title.toLowerCase().includes('invader')) return;
+                const fullUrl = href.startsWith('http') ? href : `https://kurodyne.com${href.startsWith('/') ? '' : '/'}${href}`;
+                let img = imgEl ? (imgEl.getAttribute('src') || imgEl.getAttribute('data-src') || '') : '';
+                if (img && !img.startsWith('http')) img = `https://kurodyne.com${img.startsWith('/') ? '' : '/'}${img}`;
+                scrapedItems.push({
+                  title,
+                  price: priceEl ? priceEl.textContent.trim() : 'View Store',
+                  thumbnail: img || FALLBACK_THUMB,
+                  url: fullUrl,
+                  source: 'Kurodyne',
+                  category: 'Avatar / Digital Asset'
+                });
+              }
+            });
+          }
+
+          if (target.source === 'eBay') {
+            doc.querySelectorAll('.s-item').forEach(item => {
+              const titleEl = item.querySelector('.s-item__title');
+              const priceEl = item.querySelector('.s-item__price');
+              const imgEl = item.querySelector('.s-item__image-img');
+              const linkEl = item.querySelector('.s-item__link');
+              if (titleEl && linkEl) {
+                const title = titleEl.textContent.replace('New Listing', '').trim();
+                if (!title || title === 'Shop on eBay') return;
+                scrapedItems.push({
+                  title,
+                  price: priceEl ? priceEl.textContent.trim() : 'See eBay',
+                  thumbnail: imgEl ? imgEl.src : FALLBACK_THUMB,
+                  url: linkEl.href.split('?')[0],
+                  source: 'eBay',
+                  category: 'eBay Listing'
+                });
+              }
+            });
+          }
+
+          if (target.source === 'eBayFeedback') {
+            doc.querySelectorAll('.card__comment, [data-test-id="feedback-comment"], .fb-comment').forEach(el => {
+              const text = el.textContent.trim();
+              if (text && text.length > 3) {
+                scrapedFeedback.push({
+                  rating: 'Positive',
+                  comment: text,
+                  buyer: 'Verified eBay Buyer',
+                  date: 'Recent'
+                });
+              }
+            });
+          }
+        } catch (err) {
+          console.warn('Proxy fetch skipped for', target.source, err);
+        }
+      }
+
+      return { scrapedItems, scrapedFeedback };
+    }
+
+    async function refreshStoreData(isManual = false) {
+      const btn = document.getElementById('refreshBtn');
+      const statusEl = document.getElementById('syncStatus');
+      btn.classList.add('spinning');
+      statusEl.textContent = isManual
+        ? 'Refreshing live items from Kurodyne & eBay...'
+        : 'Auto-checking for new items...';
+
+      let loadedFromJson = false;
+
+      // 1. Always fetch fresh data.json with cache-busting timestamp on every page load & refresh
+      try {
+        const response = await fetch(`./data.json?nocache=${Date.now()}`, {
+          cache: 'no-store'
+        });
+        if (response.ok) {
+          const data = await response.json();
+          if (data && Array.isArray(data.items)) {
+            storeState = data;
+            loadedFromJson = true;
+          }
+        }
+      } catch (e) {
+        console.warn('data.json not found yet, attempting live CORS scrape...');
+      }
+
+      // 2. If manual refresh was clicked OR data.json is empty, also attempt live CORS scrape and merge new items
+      if (isManual || !loadedFromJson || storeState.items.length === 0) {
+        const { scrapedItems, scrapedFeedback } = await liveProxyFallback();
+        if (scrapedItems.length > 0) {
+          const existingUrls = new Set(storeState.items.map(i => i.url));
+          for (const item of scrapedItems) {
+            if (!existingUrls.has(item.url)) {
+              storeState.items.unshift(item);
+              existingUrls.add(item.url);
+            }
+          }
+          storeState.last_updated = new Date().toISOString();
+        }
+        if (scrapedFeedback.length > 0 && storeState.feedback.entries.length === 0) {
+          storeState.feedback.entries = scrapedFeedback;
+          storeState.feedback.total_positive = scrapedFeedback.length;
+        }
+      }
+
+      renderItems();
+      renderFeedback();
+
+      const timeStr = storeState.last_updated
+        ? new Date(storeState.last_updated).toLocaleString()
+        : new Date().toLocaleTimeString();
+
+      statusEl.textContent = `Last synced: ${timeStr}`;
+      setTimeout(() => btn.classList.remove('spinning'), 500);
+    }
+
+    function renderItems() {
+      const grid = document.getElementById('itemsGrid');
+      const query = document.getElementById('searchInput').value.toLowerCase().trim();
+      const sourceFilter = document.getElementById('sourceSelect').value;
+
+      const filtered = storeState.items.filter(item => {
+        const matchesSource = sourceFilter === 'all' || item.source === sourceFilter;
+        const matchesQuery =
+          !query ||
+          (item.title && item.title.toLowerCase().includes(query)) ||
+          (item.category && item.category.toLowerCase().includes(query)) ||
+          (item.price && item.price.toLowerCase().includes(query));
+        return matchesSource && matchesQuery;
+      });
+
+      document.getElementById('itemCountBadge').textContent = storeState.items.length;
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `
+          <div class="empty-state">
+            <h3>No items matched right now</h3>
+            <p style="margin-top:8px;">
+              Click <strong>Refresh Listings & Feedback</strong> above or check directly on
+              <a href="https://kurodyne.com/store/Invader" target="_blank" style="color:#38bdf8;">Kurodyne</a> or
+              <a href="https://www.ebay.com/usr/concon30" target="_blank" style="color:#38bdf8;">eBay</a>.
+            </p>
+          </div>
+        `;
+        return;
+      }
+
+      grid.innerHTML = filtered
+        .map(item => {
+          const isKuro = item.source === 'Kurodyne';
+          const badgeClass = isKuro ? 'tag-kurodyne' : 'tag-ebay';
+          const thumb = item.thumbnail || FALLBACK_THUMB;
+          return `
+            <article class="item-card">
+              <div class="thumb-wrap">
+                <span class="source-tag ${badgeClass}">${escapeHtml(item.source)}</span>
+                <img
+                  src="${escapeHtml(thumb)}"
+                  alt="${escapeHtml(item.title)}"
+                  loading="lazy"
+                  onerror="this.onerror=null;this.src='${FALLBACK_THUMB}';"
+                />
+              </div>
+              <div class="item-body">
+                <div>
+                  <h3 class="item-title" title="${escapeHtml(item.title)}">${escapeHtml(item.title)}</h3>
+                  <div class="item-sub">${escapeHtml(item.category || (isKuro ? 'Avatar / Digital Item' : 'eBay Listing'))}</div>
+                </div>
+                <div class="item-footer">
+                  <span class="price">${escapeHtml(item.price || 'View Price')}</span>
+                  <a class="buy-btn" href="${escapeHtml(item.url)}" target="_blank" rel="noopener noreferrer">
+                    View Item ↗
+                  </a>
+                </div>
+              </div>
+            </article>
+          `;
+        })
+        .join('');
+    }
+
+    function renderFeedback() {
+      const fbGrid = document.getElementById('feedbackGrid');
+      const fb = storeState.feedback || { positive_percentage: '100%', entries: [] };
+      const entries = fb.entries || [];
+
+      document.getElementById('feedbackCountBadge').textContent = entries.length;
+      document.getElementById('positiveScoreCircle').textContent = fb.positive_percentage || '100%';
+
+      if (entries.length === 0) {
+        fbGrid.innerHTML = `
+          <div class="empty-state">
+            <h3>No feedback entries cached yet</h3>
+            <p style="margin-top:8px;">
+              Run the GitHub Actions scraper or visit
+              <a href="https://www.ebay.com/usr/concon30?_tab=feedback" target="_blank" style="color:#38bdf8;">
+                ebay.com/usr/concon30
+              </a>.
+            </p>
+          </div>
+        `;
+        return;
+      }
+
+      fbGrid.innerHTML = entries
+        .map(
+          entry => `
+          <div class="feedback-card">
+            <div class="fb-top">
+              <span class="fb-badge">➕ ${escapeHtml(entry.rating || 'Positive')}</span>
+              <span class="fb-date">${escapeHtml(entry.date || 'Verified Purchase')}</span>
+            </div>
+            <p class="fb-comment">"${escapeHtml(entry.comment)}"</p>
+            <div class="fb-meta">
+              <span>Buyer: ${escapeHtml(entry.buyer || 'eBay Member')}</span>
+              <span>eBay • concon30</span>
+            </div>
+          </div>
+        `
+        )
+        .join('');
+    }
+
+    function escapeHtml(str) {
+      if (!str) return '';
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#039;');
+    }
+
+    // Automatically refresh and check for new items every time someone visits the page
+    window.addEventListener('DOMContentLoaded', () => {
+      refreshStoreData(false);
+    });
+  </script>
+</body>
+</html>

@@ -1,5 +1,5 @@
 Connor Cochran | Digital & Physical Storefront
-> **Looking for the store?** Please disregard the repository code files above and visit the live storefront page directly:
+> **Looking for the store?** Please disregard the repository code files above and visit the live page directly:
 >
 > ### 👉 **[https://connorcochran21.github.io](https://connorcochran21.github.io)**
 Repository Structure

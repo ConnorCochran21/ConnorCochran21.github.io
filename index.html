@@ -491,6 +491,36 @@
       transform: scale(1.06);
     }
 
+    /* SOLD Overlay Across Front of Thumbnail */
+    .item-card.is-sold .thumb-wrap img {
+      filter: brightness(0.58) saturate(0.75);
+    }
+
+    .sold-overlay {
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(0, 4, 12, 0.36);
+      pointer-events: none;
+    }
+
+    .sold-stamp {
+      background: rgba(185, 28, 28, 0.94);
+      color: #ffffff;
+      border: 2px solid rgba(254, 202, 202, 0.85);
+      padding: 6px 20px;
+      border-radius: 10px;
+      font-size: 1.15rem;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      transform: rotate(-8deg);
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.75);
+    }
+
     .card-top-bar {
       display: flex;
       align-items: center;
@@ -499,6 +529,8 @@
     }
 
     .source-tag {
+      position: relative;
+      z-index: 3;
       padding: 4px 11px;
       border-radius: 999px;
       font-size: 0.74rem;
@@ -970,22 +1002,25 @@
     // =========================================================================
     // ADD OR EDIT YOUR ITEMS RIGHT HERE
     // Copy one { ... } block, paste it inside STORE_ITEMS, and save index.html.
+    // Set sold: true to put SOLD across the front of the thumbnail.
     // Leave thumbnail as "" for a clean text card, or put an image URL inside "".
     // =========================================================================
     const STORE_ITEMS = [
       {
         title: "Editorial Corporate Website Template – About Us & Job Application HTML",
-        price: "$15",
+        price: "$15.00",
         category: "Project starter",
         source: "Kurodyne",
+        sold: false,
         url: "https://kurodyne.com/products/818730cc/editorial-corporate-website-template-about-us-job",
         thumbnail: "https://kurodyne.com/image-transforms/preview-detail-contain-w828/previews/39f6b9f6-6eb7-440b-ad74-f38551746672/818730cc-2125-481f-83af-8d76f7387208/ebdb0710-f604-43c1-b735-a6a7505dc0b8/5b7bfc4c-4330-4eda-8cfa-ad52cfa8ae1b.png"
       },
       {
         title: "Aether Launch — Minimalist HTML Product Landing Page Template",
-        price: "$15",
+        price: "$15.00",
         category: "Project starter",
         source: "Kurodyne",
+        sold: false,
         url: "https://kurodyne.com/products/30574e2e/aether-launch-minimalist-html-product-landing-page-template",
         thumbnail: "https://kurodyne.com/image-transforms/preview-detail-contain-w828/previews/39f6b9f6-6eb7-440b-ad74-f38551746672/30574e2e-e6ef-419f-894b-67be9a969882/fe120ec3-21fa-4ca7-abe5-4b9f7f5d89d6/62d966d5-aff4-43ad-8e4f-a5910b081fca.png"
       },
@@ -994,6 +1029,7 @@
         price: "$39.99",
         category: "eBay Listing • Mens Apparel",
         source: "eBay",
+        sold: false,
         url: "https://ebay.io/m/HH6Eeq",
         thumbnail: "https://i.ebayimg.com/images/g/vDwAAeSw54Zq6i5~/s-l300.webp"
       },
@@ -1002,6 +1038,7 @@
         price: "$19.99",
         category: "eBay Listing • Mens Apparel",
         source: "eBay",
+        sold: false,
         url: "https://ebay.io/m/tNGBLJ",
         thumbnail: "https://i.ebayimg.com/images/g/g0kAAeSwEJ9q6jHd/s-l300.webp"
       },
@@ -1010,8 +1047,126 @@
         price: "$48.60",
         category: "eBay Listing • Mens Apparel",
         source: "eBay",
+        sold: false,
         url: "https://ebay.io/m/k32t7G",
         thumbnail: "https://i.ebayimg.com/images/g/UG0AAeSwQuhq6jQU/s-l300.webp"
+      },
+      {
+        title: "Call of Duty: Modern Warfare Xbox One Microsoft Game Disc Tested Working",
+        price: "$4.00",
+        category: "XBOX ONE • Sold",
+        source: "eBay",
+        sold: true,
+        url: "https://www.ebay.com/",
+        thumbnail: "https://i.ebayimg.com/images/g/opIAAeSwYDhqKGSW/s-l1600.jpg"
+      },
+      {
+        title: "Microsoft Xbox Series x 1 TB Set (Please Read Description And Look At Photos)",
+        price: "$489.00",
+        category: "XBOX SERIES X • Sold",
+        source: "eBay",
+        sold: true,
+        url: "https://www.ebay.com/",
+        thumbnail: "https://i.ebayimg.com/images/g/lV4AAeSwINxqXprW/s-l1600.jpg"
+      },
+      {
+        title: "Assassin's Creed Origins for Xbox One Complete, Tested, and Working",
+        price: "$5.00",
+        category: "XBOX ONE • Sold",
+        source: "eBay",
+        sold: true,
+        url: "https://www.ebay.com/",
+        thumbnail: "https://i.ebayimg.com/images/g/tIQAAeSwQ0dqKGNW/s-l1600.jpg"
+      },
+      {
+        title: "GENUINE Ray-Ban Meta Glasses Charging Case BROWN - No Glasses or Charging Cable",
+        price: "$32.00",
+        category: "META RAY-BAN • Sold",
+        source: "eBay",
+        sold: true,
+        url: "https://www.ebay.com/",
+        thumbnail: "https://i.ebayimg.com/images/g/beUAAeSw7V9qOY0m/s-l1600.jpg"
+      },
+      {
+        title: "(Broken) Sony PlayStation 4 Home Console - Black (Pls Read Description)",
+        price: "$15.00",
+        category: "Sony • Sold",
+        source: "eBay",
+        sold: true,
+        url: "https://www.ebay.com/",
+        thumbnail: "https://i.ebayimg.com/images/g/7dUAAeSwI5lqPA10/s-l1600.jpg"
+      },
+      {
+        title: "adidas Men's Gray Fleece Pullover Hoodie Size 2XL",
+        price: "$7.00",
+        category: "Adidas • Sold",
+        source: "eBay",
+        sold: true,
+        url: "https://www.ebay.com/",
+        thumbnail: "https://i.ebayimg.com/images/g/DkQAAeSwo9pqJx8v/s-l1600.jpg"
+      },
+      {
+        title: "adidas Men's Fleece Pullover Hoodie Size XL",
+        price: "$7.64",
+        category: "Adidas • Sold",
+        source: "eBay",
+        sold: true,
+        url: "https://www.ebay.com/",
+        thumbnail: "https://i.ebayimg.com/images/g/r8UAAeSwmLpqJyFR/s-l1600.jpg"
+      },
+      {
+        title: "Valve Steam Deck LCD 1TB With Case, No Charger!",
+        price: "$400.00",
+        category: "Valve • Sold",
+        source: "eBay",
+        sold: true,
+        url: "https://www.ebay.com/",
+        thumbnail: "https://i.ebayimg.com/images/g/oT0AAeSw2RNqLD42/s-l1600.jpg"
+      },
+      {
+        title: "3 of Apmex Sliver.999 1 Troy Oz.999 Fine Bar",
+        price: "$204.02",
+        category: "Apmex • Sold",
+        source: "eBay",
+        sold: true,
+        url: "https://www.ebay.com/",
+        thumbnail: "https://i.ebayimg.com/images/g/DqAAAeSwEBNqJ4K5/s-l1600.jpg"
+      },
+      {
+        title: "One Samsung SO-DIMM 8GB Laptop RAM (Untested) (Sold as is)",
+        price: "$8.00",
+        category: "Samsung • Sold",
+        source: "eBay",
+        sold: true,
+        url: "https://www.ebay.com/",
+        thumbnail: "https://i.ebayimg.com/images/g/DHcAAeSw7cJqHd~t/s-l1600.jpg"
+      },
+      {
+        title: "Cyberpunk 2077 Microsoft Xbox One Tested Working But Dirty!",
+        price: "$5.00",
+        category: "Xbox One • Sold",
+        source: "eBay",
+        sold: true,
+        url: "https://www.ebay.com/",
+        thumbnail: "https://i.ebayimg.com/images/g/LkYAAeSw5WVqKGT1/s-l1600.jpg"
+      },
+      {
+        title: "Melvin's Macabre Book MeatCanyon, 1st Issue, 4 Full Length Horror Stories",
+        price: "$25.00",
+        category: "MeatCanyon • Sold",
+        source: "eBay",
+        sold: true,
+        url: "https://www.ebay.com/",
+        thumbnail: "https://i.ebayimg.com/images/g/jaQAAeSw6f9qKG27/s-l1600.jpg"
+      },
+      {
+        title: "Resident Evil 3 Remake - Microsoft Xbox One",
+        price: "$15.00",
+        category: "Xbox One • Sold",
+        source: "eBay",
+        sold: true,
+        url: "https://www.ebay.com/",
+        thumbnail: "https://i.ebayimg.com/images/g/Qm0AAeSw1M5qHgii/s-l1600.jpg"
       }
     ];
 
@@ -1111,7 +1266,8 @@
           !query ||
           (item.title && item.title.toLowerCase().includes(query)) ||
           (item.category && item.category.toLowerCase().includes(query)) ||
-          (item.price && item.price.toLowerCase().includes(query));
+          (item.price && item.price.toLowerCase().includes(query)) ||
+          (item.sold && 'sold'.includes(query));
         return matchesSource && matchesQuery;
       });
 
@@ -1131,11 +1287,16 @@
           const isKuro = item.source === 'Kurodyne';
           const badgeClass = isKuro ? 'tag-kurodyne' : 'tag-ebay';
           const hasThumb = item.thumbnail && item.thumbnail.trim().length > 0;
+          const isSold = Boolean(item.sold);
+          const soldOverlay = isSold
+            ? `<div class="sold-overlay" aria-label="Sold"><span class="sold-stamp">SOLD</span></div>`
+            : '';
 
           const mediaSection = hasThumb
             ? `
               <div class="thumb-wrap">
                 <span class="source-tag ${badgeClass}">${escapeHtml(item.source)}</span>
+                ${soldOverlay}
                 <img
                   src="${escapeHtml(item.thumbnail)}"
                   alt="${escapeHtml(item.title)}"
@@ -1151,7 +1312,7 @@
             `;
 
           return `
-            <article class="item-card">
+            <article class="item-card${isSold ? ' is-sold' : ''}">
               ${mediaSection}
               <div class="item-body">
                 <div>

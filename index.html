@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <link rel="icon" type="image/png" href="/logo.png">
+  <link rel="icon" type="image/png" href="logo2.png">
   <title>Connor Cochran | Storefront, About Me, Contacts &amp; Payments</title>
   <style>
     :root {
@@ -245,6 +245,22 @@
       border: 3px solid #020813;
       border-radius: 50%;
       box-shadow: 0 0 10px var(--success);
+    }
+
+    .site-top-header {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 6px 0 18px;
+    }
+
+    .site-top-logo {
+      height: 84px;
+      width: auto;
+      max-width: 320px;
+      object-fit: contain;
+      display: block;
+      filter: drop-shadow(0 0 16px rgba(39, 158, 255, 0.45));
     }
 
     .name-contact-row {
@@ -897,6 +913,11 @@
   </div>
 
   <div class="container">
+    <!-- Top Site Logo -->
+    <div class="site-top-header" title="INVADER Logo">
+      <img src="logo2.png" alt="INVADER Logo" class="site-top-logo" />
+    </div>
+
     <!-- Profile Header -->
     <header class="profile-header">
       <div class="profile-left">

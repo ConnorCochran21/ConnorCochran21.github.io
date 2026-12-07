@@ -557,6 +557,45 @@
       border: 1px solid rgba(147, 197, 253, 0.36);
     }
 
+    .item-meta-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-top: 8px;
+      flex-wrap: wrap;
+    }
+
+    .item-sub {
+      font-size: 0.83rem;
+      color: var(--text-muted);
+    }
+
+    .stock-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      background: rgba(6, 36, 76, 0.85);
+      border: 1px solid rgba(78, 168, 255, 0.3);
+      color: #b8dcff;
+    }
+
+    .stock-pill.stock-zero {
+      background: rgba(90, 18, 24, 0.78);
+      border-color: rgba(248, 113, 113, 0.4);
+      color: #fecaca;
+    }
+
+    .stock-pill.stock-inf {
+      background: rgba(46, 20, 96, 0.78);
+      border-color: rgba(192, 132, 252, 0.42);
+      color: #e9d5ff;
+    }
+
     .item-body {
       padding: 18px;
       display: flex;
@@ -570,12 +609,6 @@
       font-size: 1.08rem;
       font-weight: 600;
       color: #eef6ff;
-    }
-
-    .item-sub {
-      font-size: 0.83rem;
-      color: var(--text-muted);
-      margin-top: 5px;
     }
 
     .item-footer {
@@ -1003,6 +1036,7 @@
     // ADD OR EDIT YOUR ITEMS RIGHT HERE
     // Copy one { ... } block, paste it inside STORE_ITEMS, and save index.html.
     // Set sold: true to put SOLD across the front of the thumbnail.
+    // Stock defaults to: 0 if sold, ∞ for Kurodyne, 1 for unsold eBay (or set stock: "..." to override).
     // Leave thumbnail as "" for a clean text card, or put an image URL inside "".
     // =========================================================================
     const STORE_ITEMS = [
@@ -1012,6 +1046,7 @@
         category: "Project starter",
         source: "Kurodyne",
         sold: false,
+        stock: "∞",
         url: "https://kurodyne.com/products/818730cc/editorial-corporate-website-template-about-us-job",
         thumbnail: "https://kurodyne.com/image-transforms/preview-detail-contain-w1080/previews/39f6b9f6-6eb7-440b-ad74-f38551746672/818730cc-2125-481f-83af-8d76f7387208/5c1a930e-fde0-4a72-8be6-1998746db9d9/2330ed5b-096d-419d-9389-f3dd9bce1a9c.png"
       },
@@ -1021,6 +1056,7 @@
         category: "Project starter",
         source: "Kurodyne",
         sold: false,
+        stock: "∞",
         url: "https://kurodyne.com/products/30574e2e/aether-launch-minimalist-html-product-landing-page-template",
         thumbnail: "https://kurodyne.com/image-transforms/preview-detail-contain-w1080/previews/39f6b9f6-6eb7-440b-ad74-f38551746672/30574e2e-e6ef-419f-894b-67be9a969882/5e2152d5-6099-44d8-96a5-837985e01675/0c9d1d80-a6a5-452e-8fc1-98a407dd385a.png"
       },
@@ -1030,6 +1066,7 @@
         category: "eBay Listing • Mens Apparel",
         source: "eBay",
         sold: false,
+        stock: "1",
         url: "https://ebay.io/m/HH6Eeq",
         thumbnail: "https://i.ebayimg.com/images/g/vDwAAeSw54Zq6i5~/s-l300.webp"
       },
@@ -1039,6 +1076,7 @@
         category: "eBay Listing • Mens Apparel",
         source: "eBay",
         sold: false,
+        stock: "1",
         url: "https://ebay.io/m/tNGBLJ",
         thumbnail: "https://i.ebayimg.com/images/g/g0kAAeSwEJ9q6jHd/s-l300.webp"
       },
@@ -1048,6 +1086,7 @@
         category: "eBay Listing • Mens Apparel",
         source: "eBay",
         sold: false,
+        stock: "1",
         url: "https://ebay.io/m/k32t7G",
         thumbnail: "https://i.ebayimg.com/images/g/UG0AAeSwQuhq6jQU/s-l300.webp"
       },
@@ -1057,6 +1096,7 @@
         category: "XBOX ONE • Sold",
         source: "eBay",
         sold: true,
+        stock: "0",
         url: "https://www.ebay.com/",
         thumbnail: "https://i.ebayimg.com/images/g/opIAAeSwYDhqKGSW/s-l1600.jpg"
       },
@@ -1066,6 +1106,7 @@
         category: "XBOX SERIES X • Sold",
         source: "eBay",
         sold: true,
+        stock: "0",
         url: "https://www.ebay.com/",
         thumbnail: "https://i.ebayimg.com/images/g/lV4AAeSwINxqXprW/s-l1600.jpg"
       },
@@ -1075,6 +1116,7 @@
         category: "XBOX ONE • Sold",
         source: "eBay",
         sold: true,
+        stock: "0",
         url: "https://www.ebay.com/",
         thumbnail: "https://i.ebayimg.com/images/g/tIQAAeSwQ0dqKGNW/s-l1600.jpg"
       },
@@ -1084,6 +1126,7 @@
         category: "META RAY-BAN • Sold",
         source: "eBay",
         sold: true,
+        stock: "0",
         url: "https://www.ebay.com/",
         thumbnail: "https://i.ebayimg.com/images/g/beUAAeSw7V9qOY0m/s-l1600.jpg"
       },
@@ -1093,6 +1136,7 @@
         category: "Sony • Sold",
         source: "eBay",
         sold: true,
+        stock: "0",
         url: "https://www.ebay.com/",
         thumbnail: "https://i.ebayimg.com/images/g/7dUAAeSwI5lqPA10/s-l1600.jpg"
       },
@@ -1102,6 +1146,7 @@
         category: "Adidas • Sold",
         source: "eBay",
         sold: true,
+        stock: "0",
         url: "https://www.ebay.com/",
         thumbnail: "https://i.ebayimg.com/images/g/DkQAAeSwo9pqJx8v/s-l1600.jpg"
       },
@@ -1111,6 +1156,7 @@
         category: "Adidas • Sold",
         source: "eBay",
         sold: true,
+        stock: "0",
         url: "https://www.ebay.com/",
         thumbnail: "https://i.ebayimg.com/images/g/r8UAAeSwmLpqJyFR/s-l1600.jpg"
       },
@@ -1120,6 +1166,7 @@
         category: "Valve • Sold",
         source: "eBay",
         sold: true,
+        stock: "0",
         url: "https://www.ebay.com/",
         thumbnail: "https://i.ebayimg.com/images/g/oT0AAeSw2RNqLD42/s-l1600.jpg"
       },
@@ -1129,6 +1176,7 @@
         category: "Apmex • Sold",
         source: "eBay",
         sold: true,
+        stock: "0",
         url: "https://www.ebay.com/",
         thumbnail: "https://i.ebayimg.com/images/g/DqAAAeSwEBNqJ4K5/s-l1600.jpg"
       },
@@ -1138,6 +1186,7 @@
         category: "Samsung • Sold",
         source: "eBay",
         sold: true,
+        stock: "0",
         url: "https://www.ebay.com/",
         thumbnail: "https://i.ebayimg.com/images/g/DHcAAeSw7cJqHd~t/s-l1600.jpg"
       },
@@ -1147,6 +1196,7 @@
         category: "Xbox One • Sold",
         source: "eBay",
         sold: true,
+        stock: "0",
         url: "https://www.ebay.com/",
         thumbnail: "https://i.ebayimg.com/images/g/LkYAAeSw5WVqKGT1/s-l1600.jpg"
       },
@@ -1156,6 +1206,7 @@
         category: "MeatCanyon • Sold",
         source: "eBay",
         sold: true,
+        stock: "0",
         url: "https://www.ebay.com/",
         thumbnail: "https://i.ebayimg.com/images/g/jaQAAeSw6f9qKG27/s-l1600.jpg"
       },
@@ -1165,6 +1216,7 @@
         category: "Xbox One • Sold",
         source: "eBay",
         sold: true,
+        stock: "0",
         url: "https://www.ebay.com/",
         thumbnail: "https://i.ebayimg.com/images/g/Qm0AAeSw1M5qHgii/s-l1600.jpg"
       }
@@ -1241,6 +1293,15 @@
       }
     ];
 
+    function getItemStock(item) {
+      if (item.stock !== undefined && item.stock !== null && String(item.stock).trim() !== '') {
+        return String(item.stock).trim();
+      }
+      if (item.sold) return '0';
+      if (item.source === 'Kurodyne') return '∞';
+      return '1';
+    }
+
     function switchPageTab(tabId, btnEl) {
       document.querySelectorAll('.tab-panel').forEach(panel => panel.classList.remove('active'));
       document.querySelectorAll('.page-tab-btn').forEach(btn => btn.classList.remove('active'));
@@ -1261,12 +1322,15 @@
       const sourceFilter = document.getElementById('sourceSelect').value;
 
       const filtered = STORE_ITEMS.filter(item => {
+        const stockVal = getItemStock(item).toLowerCase();
         const matchesSource = sourceFilter === 'all' || item.source === sourceFilter;
         const matchesQuery =
           !query ||
           (item.title && item.title.toLowerCase().includes(query)) ||
           (item.category && item.category.toLowerCase().includes(query)) ||
           (item.price && item.price.toLowerCase().includes(query)) ||
+          stockVal.includes(query) ||
+          `stock ${stockVal}`.includes(query) ||
           (item.sold && 'sold'.includes(query));
         return matchesSource && matchesQuery;
       });
@@ -1288,6 +1352,14 @@
           const badgeClass = isKuro ? 'tag-kurodyne' : 'tag-ebay';
           const hasThumb = item.thumbnail && item.thumbnail.trim().length > 0;
           const isSold = Boolean(item.sold);
+          const stockAmount = getItemStock(item);
+          const stockClass =
+            stockAmount === '0'
+              ? 'stock-pill stock-zero'
+              : stockAmount === '∞'
+              ? 'stock-pill stock-inf'
+              : 'stock-pill';
+
           const soldOverlay = isSold
             ? `<div class="sold-overlay" aria-label="Sold"><span class="sold-stamp">SOLD</span></div>`
             : '';
@@ -1317,7 +1389,10 @@
               <div class="item-body">
                 <div>
                   <h3 class="item-title" title="${escapeHtml(item.title)}">${escapeHtml(item.title)}</h3>
-                  <div class="item-sub">${escapeHtml(item.category || (isKuro ? 'Avatar / Digital Item' : 'eBay Listing'))}</div>
+                  <div class="item-meta-row">
+                    <span class="item-sub">${escapeHtml(item.category || (isKuro ? 'Avatar / Digital Item' : 'eBay Listing'))}</span>
+                    <span class="${stockClass}">Stock: ${escapeHtml(stockAmount)}</span>
+                  </div>
                 </div>
                 <div class="item-footer">
                   <span class="price">${escapeHtml(item.price || 'View Price')}</span>

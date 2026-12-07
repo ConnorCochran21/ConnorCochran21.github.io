@@ -491,12 +491,13 @@
       transform: scale(1.06);
     }
 
-    /* SOLD Overlay Across Front of Thumbnail */
-    .item-card.is-sold .thumb-wrap img {
+    /* SOLD & COMING SOON Overlays Across Front of Thumbnail */
+    .item-card.is-sold .thumb-wrap img,
+    .item-card.is-coming-soon .thumb-wrap img {
       filter: brightness(0.58) saturate(0.75);
     }
 
-    .sold-overlay {
+    .status-overlay {
       position: absolute;
       inset: 0;
       z-index: 2;
@@ -519,6 +520,38 @@
       text-transform: uppercase;
       transform: rotate(-8deg);
       box-shadow: 0 10px 26px rgba(0, 0, 0, 0.75);
+    }
+
+    .coming-soon-stamp {
+      background: rgba(180, 83, 9, 0.94);
+      color: #ffffff;
+      border: 2px solid rgba(253, 230, 138, 0.88);
+      padding: 7px 18px;
+      border-radius: 10px;
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      transform: rotate(-8deg);
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.75);
+      text-align: center;
+    }
+
+    .coming-soon-main {
+      font-size: 1.05rem;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      line-height: 1.15;
+    }
+
+    .coming-soon-sub {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #fef3c7;
+      line-height: 1.2;
     }
 
     .card-top-bar {
@@ -1036,19 +1069,30 @@
     // ADD OR EDIT YOUR ITEMS RIGHT HERE
     // Copy one { ... } block, paste it inside STORE_ITEMS, and save index.html.
     // Set sold: true to put SOLD across the front of the thumbnail.
-    // Stock defaults to: 0 if sold, ∞ for Kurodyne, 1 for unsold eBay (or set stock: "..." to override).
+    // Set comingSoon: true to put COMING SOON + Waiting for Approval across the front of the thumbnail.
+    // Stock defaults to: 0 if sold, ∞ if comingSoon or Kurodyne, 1 for unsold eBay.
     // Leave thumbnail as "" for a clean text card, or put an image URL inside "".
     // =========================================================================
     const STORE_ITEMS = [
+      {
+        title: "MARKOV BABBLER — AI SCRAPER TARPIT & ANTI-BOT PROTECTOR (HTML5 / CSS3 / JS)",
+        price: "$8.00",
+        category: "Coming Soon • Waiting for Approval",
+        source: "Kurodyne",
+        sold: false,
+        comingSoon: true,
+        stock: "∞",
+        url: "https://kurodyne.com/store/Invader",
+        thumbnail: "https://kurodyne.com/image-transforms/preview-detail-contain-w828/previews/39f6b9f6-6eb7-440b-ad74-f38551746672/78437165-f1ae-4e81-8f15-030ea63f8af1/abbbf8b2-3f56-4406-8869-45b1e159e24a/4454789a-6799-44c7-b4a9-6ab39939da54.png"
+      },
       {
         title: "Editorial Corporate Website Template – About Us & Job Application HTML (HTML5 / CSS3 / JS)",
         price: "$8.00",
         category: "Project starter",
         source: "Kurodyne",
         sold: false,
-        stock: "∞",
         url: "https://kurodyne.com/products/818730cc/editorial-corporate-website-template-about-us-job",
-        thumbnail: "https://kurodyne.com/image-transforms/preview-detail-contain-w1080/previews/39f6b9f6-6eb7-440b-ad74-f38551746672/818730cc-2125-481f-83af-8d76f7387208/5c1a930e-fde0-4a72-8be6-1998746db9d9/2330ed5b-096d-419d-9389-f3dd9bce1a9c.png"
+        thumbnail: "https://kurodyne.com/image-transforms/preview-detail-contain-w828/previews/39f6b9f6-6eb7-440b-ad74-f38551746672/78437165-f1ae-4e81-8f15-030ea63f8af1/abbbf8b2-3f56-4406-8869-45b1e159e24a/4454789a-6799-44c7-b4a9-6ab39939da54.png"
       },
       {
         title: "Aether Launch — Minimalist HTML Product Landing Page Template (HTML5 / CSS3 / JS)",
@@ -1056,7 +1100,6 @@
         category: "Project starter",
         source: "Kurodyne",
         sold: false,
-        stock: "∞",
         url: "https://kurodyne.com/products/30574e2e/aether-launch-minimalist-html-product-landing-page-template",
         thumbnail: "https://kurodyne.com/image-transforms/preview-detail-contain-w1080/previews/39f6b9f6-6eb7-440b-ad74-f38551746672/30574e2e-e6ef-419f-894b-67be9a969882/5e2152d5-6099-44d8-96a5-837985e01675/0c9d1d80-a6a5-452e-8fc1-98a407dd385a.png"
       },
@@ -1066,7 +1109,6 @@
         category: "Project starter",
         source: "Kurodyne",
         sold: false,
-        stock: "∞",
         url: "https://kurodyne.com/products/d92bbfef/creator-streamer-link-in-bio-qr-tip-jar-hub-html-template",
         thumbnail: "https://kurodyne.com/image-transforms/preview-detail-contain-w1080/previews/39f6b9f6-6eb7-440b-ad74-f38551746672/d92bbfef-07cf-401d-8c81-9533e7cc35f8/ada19140-7e5f-473d-8d5b-dfb27ae907ad/bbe9d5d3-0b5e-4502-a106-ef398facc44b.png"
       },
@@ -1308,7 +1350,7 @@
         return String(item.stock).trim();
       }
       if (item.sold) return '0';
-      if (item.source === 'Kurodyne') return '∞';
+      if (item.comingSoon || item.source === 'Kurodyne') return '∞';
       return '1';
     }
 
@@ -1341,7 +1383,8 @@
           (item.price && item.price.toLowerCase().includes(query)) ||
           stockVal.includes(query) ||
           `stock ${stockVal}`.includes(query) ||
-          (item.sold && 'sold'.includes(query));
+          (item.sold && 'sold'.includes(query)) ||
+          (item.comingSoon && ('coming soon'.includes(query) || 'waiting for approval'.includes(query)));
         return matchesSource && matchesQuery;
       });
 
@@ -1362,6 +1405,7 @@
           const badgeClass = isKuro ? 'tag-kurodyne' : 'tag-ebay';
           const hasThumb = item.thumbnail && item.thumbnail.trim().length > 0;
           const isSold = Boolean(item.sold);
+          const isComingSoon = !isSold && Boolean(item.comingSoon);
           const stockAmount = getItemStock(item);
           const stockClass =
             stockAmount === '0'
@@ -1370,15 +1414,26 @@
               ? 'stock-pill stock-inf'
               : 'stock-pill';
 
-          const soldOverlay = isSold
-            ? `<div class="sold-overlay" aria-label="Sold"><span class="sold-stamp">SOLD</span></div>`
+          const statusOverlay = isSold
+            ? `<div class="status-overlay" aria-label="Sold"><span class="sold-stamp">SOLD</span></div>`
+            : isComingSoon
+            ? `
+              <div class="status-overlay" aria-label="Coming Soon - Waiting for Approval">
+                <span class="coming-soon-stamp">
+                  <span class="coming-soon-main">COMING SOON</span>
+                  <span class="coming-soon-sub">Waiting for Approval</span>
+                </span>
+              </div>
+            `
             : '';
+
+          const cardStateClass = isSold ? ' is-sold' : isComingSoon ? ' is-coming-soon' : '';
 
           const mediaSection = hasThumb
             ? `
               <div class="thumb-wrap">
                 <span class="source-tag ${badgeClass}">${escapeHtml(item.source)}</span>
-                ${soldOverlay}
+                ${statusOverlay}
                 <img
                   src="${escapeHtml(item.thumbnail)}"
                   alt="${escapeHtml(item.title)}"
@@ -1394,13 +1449,13 @@
             `;
 
           return `
-            <article class="item-card${isSold ? ' is-sold' : ''}">
+            <article class="item-card${cardStateClass}">
               ${mediaSection}
               <div class="item-body">
                 <div>
                   <h3 class="item-title" title="${escapeHtml(item.title)}">${escapeHtml(item.title)}</h3>
                   <div class="item-meta-row">
-                    <span class="item-sub">${escapeHtml(item.category || (isKuro ? 'Avatar / Digital Item' : 'eBay Listing'))}</span>
+                    <span class="item-sub">${escapeHtml(item.category || (isComingSoon ? 'Coming Soon • Waiting for Approval' : isKuro ? 'Avatar / Digital Item' : 'eBay Listing'))}</span>
                     <span class="${stockClass}">Stock: ${escapeHtml(stockAmount)}</span>
                   </div>
                 </div>

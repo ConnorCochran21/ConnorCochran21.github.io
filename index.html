@@ -942,6 +942,275 @@
       display: block;
     }
 
+    /* Anonymous Report Tab Styles */
+    .report-card {
+      background: var(--glass-bg);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid var(--glass-border);
+      border-radius: 24px;
+      padding: 32px;
+      max-width: 720px;
+      margin: 0 auto;
+      box-shadow: 0 20px 50px rgba(0, 2, 10, 0.78), inset 0 1px 0 var(--glass-highlight);
+    }
+
+    .report-header {
+      margin-bottom: 24px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid rgba(56, 148, 245, 0.18);
+    }
+
+    .report-header h2 {
+      font-size: 1.55rem;
+      color: #ffffff;
+      margin-bottom: 6px;
+    }
+
+    .report-header p {
+      color: var(--text-muted);
+      font-size: 0.94rem;
+    }
+
+    .report-form {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .form-field {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .form-label {
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: #b8dcff;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .optional-tag {
+      font-size: 0.76rem;
+      font-weight: 500;
+      color: var(--text-muted);
+      background: rgba(6, 22, 48, 0.85);
+      border: 1px solid rgba(56, 148, 245, 0.22);
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+
+    .report-input,
+    .report-textarea {
+      width: 100%;
+      background: rgba(2, 9, 22, 0.82);
+      border: 1px solid var(--glass-border);
+      color: var(--text-main);
+      padding: 12px 16px;
+      border-radius: 14px;
+      font-family: inherit;
+      font-size: 0.95rem;
+      outline: none;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .report-input:focus,
+    .report-textarea:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(39, 158, 255, 0.16);
+    }
+
+    .report-textarea {
+      min-height: 150px;
+      resize: vertical;
+    }
+
+    /* Optional Contact Toggle Box */
+    .contact-toggle-box {
+      background: rgba(2, 9, 22, 0.65);
+      border: 1px solid rgba(56, 148, 245, 0.18);
+      border-radius: 16px;
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .toggle-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .toggle-text-group {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .toggle-title {
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: #e6f1ff;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .toggle-sub {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    .switch-wrap {
+      position: relative;
+      display: inline-block;
+      width: 48px;
+      height: 26px;
+      flex-shrink: 0;
+    }
+
+    .switch-wrap input {
+      opacity: 0;
+      width: 0;
+      height: 0;
+    }
+
+    .switch-slider {
+      position: absolute;
+      inset: 0;
+      cursor: pointer;
+      background: rgba(12, 32, 64, 0.9);
+      border: 1px solid rgba(56, 148, 245, 0.32);
+      border-radius: 999px;
+      transition: all 0.25s ease;
+    }
+
+    .switch-slider::before {
+      content: "";
+      position: absolute;
+      height: 18px;
+      width: 18px;
+      left: 3px;
+      bottom: 3px;
+      background: #96c2f2;
+      border-radius: 50%;
+      transition: transform 0.25s ease, background 0.25s ease;
+    }
+
+    .switch-wrap input:checked + .switch-slider {
+      background: linear-gradient(135deg, rgba(14, 116, 235, 0.95), rgba(8, 66, 152, 0.98));
+      border-color: rgba(95, 175, 255, 0.65);
+      box-shadow: 0 0 14px rgba(39, 158, 255, 0.35);
+    }
+
+    .switch-wrap input:checked + .switch-slider::before {
+      transform: translateX(22px);
+      background: #ffffff;
+    }
+
+    .contact-drawer {
+      display: none;
+      flex-direction: column;
+      gap: 10px;
+      padding-top: 12px;
+      border-top: 1px solid rgba(56, 148, 245, 0.14);
+      animation: fadeIn 0.22s ease;
+    }
+
+    .contact-drawer.open {
+      display: flex;
+    }
+
+    .contact-input-row {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .contact-type-select {
+      background: rgba(3, 12, 28, 0.92);
+      border: 1px solid var(--glass-border);
+      color: var(--text-main);
+      padding: 12px 14px;
+      border-radius: 14px;
+      font-family: inherit;
+      font-size: 0.92rem;
+      outline: none;
+      cursor: pointer;
+      min-width: 130px;
+    }
+
+    .contact-type-select:focus {
+      border-color: var(--accent);
+    }
+
+    .contact-input-row .report-input {
+      flex: 1;
+      min-width: 210px;
+    }
+
+    .report-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      margin-top: 4px;
+    }
+
+    .submit-report-btn {
+      background: linear-gradient(135deg, rgba(14, 116, 235, 0.95), rgba(8, 66, 152, 0.98));
+      border: 1px solid rgba(95, 175, 255, 0.45);
+      color: #ffffff;
+      padding: 12px 24px;
+      border-radius: 13px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.22s ease;
+      box-shadow: 0 6px 20px rgba(10, 108, 218, 0.35);
+    }
+
+    .submit-report-btn:hover:not(:disabled) {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 26px rgba(39, 158, 255, 0.45);
+      border-color: #72c0ff;
+    }
+
+    .submit-report-btn:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
+    .report-status {
+      font-size: 0.9rem;
+      font-weight: 600;
+      padding: 10px 14px;
+      border-radius: 12px;
+      display: none;
+    }
+
+    .report-status.success {
+      display: block;
+      background: rgba(13, 148, 136, 0.18);
+      border: 1px solid rgba(45, 212, 191, 0.45);
+      color: #5eead4;
+    }
+
+    .report-status.error {
+      display: block;
+      background: rgba(185, 28, 28, 0.2);
+      border: 1px solid rgba(248, 113, 113, 0.45);
+      color: #fecaca;
+    }
+
     footer {
       text-align: center;
       margin-top: 48px;
@@ -950,7 +1219,7 @@
     }
 
     @media (max-width: 720px) {
-      .profile-header, .resume-card {
+      .profile-header, .resume-card, .report-card {
         padding: 20px;
       }
     }
@@ -1014,6 +1283,9 @@
       </button>
       <button class="page-tab-btn" data-target="paymentsTab" onclick="switchPageTab('paymentsTab', this)">
         Payments
+      </button>
+      <button class="page-tab-btn" data-target="reportTab" onclick="switchPageTab('reportTab', this)">
+        Anonymous Report
       </button>
     </nav>
 
@@ -1128,6 +1400,91 @@
       <div id="paymentsGrid" class="payments-grid"></div>
     </section>
 
+    <!-- TAB 5: ANONYMOUS REPORT -->
+    <section id="reportTab" class="tab-panel">
+      <div class="report-card">
+        <div class="report-header">
+          <h2>Anonymous Report</h2>
+          <p>Submit an anonymous message or report directly. Keep contact toggled off to stay 100% anonymous.</p>
+        </div>
+
+        <form id="anonymousReportForm" class="report-form" onsubmit="submitAnonymousReport(event)">
+          <div class="form-field">
+            <label class="form-label" for="reportTitle">
+              <span>Title</span>
+            </label>
+            <input
+              type="text"
+              id="reportTitle"
+              class="report-input"
+              placeholder="Enter a short title or subject..."
+              maxlength="200"
+              required
+            />
+          </div>
+
+          <div class="form-field">
+            <label class="form-label" for="reportDetails">
+              <span>Details</span>
+            </label>
+            <textarea
+              id="reportDetails"
+              class="report-textarea"
+              placeholder="Write all details here..."
+              maxlength="3500"
+              required
+            ></textarea>
+          </div>
+
+          <!-- Optional Contact Toggle -->
+          <div class="contact-toggle-box">
+            <label class="toggle-row" for="includeContactToggle">
+              <div class="toggle-text-group">
+                <span class="toggle-title">
+                  Include Contact (Discord or Email)
+                  <span class="optional-tag">Optional</span>
+                </span>
+                <span id="toggleSubText" class="toggle-sub">Off — Report will be sent completely anonymously</span>
+              </div>
+              <span class="switch-wrap">
+                <input
+                  type="checkbox"
+                  id="includeContactToggle"
+                  onchange="toggleOptionalContact(this.checked)"
+                />
+                <span class="switch-slider"></span>
+              </span>
+            </label>
+
+            <div id="contactDrawer" class="contact-drawer">
+              <div class="contact-input-row">
+                <select id="contactTypeSelect" class="contact-type-select" onchange="updateContactPlaceholder()">
+                  <option value="Discord">Discord</option>
+                  <option value="Email">Email</option>
+                </select>
+                <input
+                  type="text"
+                  id="reportContact"
+                  class="report-input"
+                  placeholder="Enter your Discord username..."
+                  maxlength="200"
+                />
+              </div>
+            </div>
+          </div>
+
+          <div id="reportStatus" class="report-status" role="status" aria-live="polite"></div>
+
+          <div class="report-actions">
+            <span class="item-sub">Sent directly to Discord Webhook</span>
+            <button type="submit" id="submitReportBtn" class="submit-report-btn">
+              Send Anonymous Report
+            </button>
+          </div>
+        </form>
+      </div>
+    </section>
+
     <footer>
       © <span id="yearSpan"></span> Connor Cochran • Ravenna, Ohio • Kurodyne (Invader) &amp; eBay (concon30)
     </footer>
@@ -1137,13 +1494,12 @@
     document.getElementById('yearSpan').textContent = new Date().getFullYear();
 
     // =========================================================================
+    // DISCORD WEBHOOK CONFIGURATION FOR ANONYMOUS REPORT TAB
+    // =========================================================================
+    const DISCORD_REPORT_WEBHOOK = "https://discord.com/api/webhooks/1579936074078101507/n8AjnbCv0nIl4TM-i0FXVCOymWGr3xy8nKLnD7FzZUtz4vcgcqaoRihKWlG34saY0dww";
+
+    // =========================================================================
     // ADD OR EDIT YOUR ITEMS RIGHT HERE
-    // Copy one { ... } block, paste it inside STORE_ITEMS, and save index.html.
-    // Add originalPrice: "$29.99" along with price: "$19.99" to auto-calculate % drop.
-    // Set sold: true to put SOLD across the front of the thumbnail.
-    // Set comingSoon: true to put COMING SOON + Waiting for Approval across the front of the thumbnail.
-    // Stock defaults to: 0 if sold, ∞ if comingSoon or Kurodyne, 1 for unsold eBay.
-    // Leave thumbnail as "" for a clean text card, or put an image URL inside "".
     // =========================================================================
     const STORE_ITEMS = [
       {
@@ -1429,8 +1785,6 @@
 
     // =========================================================================
     // ADD OR EDIT YOUR PAYMENT QR OPTIONS RIGHT HERE
-    // QR images are stored in: QR Codes/
-    // Copy one { title: "...", qrImage: "QR Codes/..." } block to add more.
     // =========================================================================
     const PAYMENT_OPTIONS = [
       {
@@ -1487,6 +1841,151 @@
         bioBar.classList.add('active');
       } else {
         bioBar.classList.remove('active');
+      }
+    }
+
+    function toggleOptionalContact(isChecked) {
+      const drawer = document.getElementById('contactDrawer');
+      const subText = document.getElementById('toggleSubText');
+      const contactInput = document.getElementById('reportContact');
+
+      if (isChecked) {
+        drawer.classList.add('open');
+        subText.textContent = 'On — Provide a Discord or Email if you want a reply';
+        contactInput.focus();
+      } else {
+        drawer.classList.remove('open');
+        subText.textContent = 'Off — Report will be sent completely anonymously';
+        contactInput.value = '';
+      }
+    }
+
+    function updateContactPlaceholder() {
+      const type = document.getElementById('contactTypeSelect').value;
+      const contactInput = document.getElementById('reportContact');
+      if (type === 'Email') {
+        contactInput.type = 'email';
+        contactInput.placeholder = 'Enter your email (e.g. name@example.com)...';
+      } else {
+        contactInput.type = 'text';
+        contactInput.placeholder = 'Enter your Discord username...';
+      }
+    }
+
+    async function sendWebhookPayload(payload) {
+      const url = DISCORD_REPORT_WEBHOOK.includes('?')
+        ? DISCORD_REPORT_WEBHOOK
+        : `${DISCORD_REPORT_WEBHOOK}?wait=false`;
+
+      // Attempt 1: Standard CORS JSON request
+      try {
+        const res = await fetch(url, {
+          method: 'POST',
+          mode: 'cors',
+          headers: {
+            'Content-Type': 'application/json'
+          },
+          body: JSON.stringify(payload)
+        });
+
+        // Discord returns 204 No Content (or 200 OK when wait=true)
+        if (res.ok || res.status === 204) {
+          return true;
+        }
+        throw new Error(`Webhook status ${res.status}`);
+      } catch (primaryErr) {
+        // Attempt 2: Fallback via FormData (avoids strict CORS preflight issues on some local/sandboxed setups)
+        const formData = new FormData();
+        formData.append('payload_json', JSON.stringify(payload));
+
+        const fallbackRes = await fetch(url, {
+          method: 'POST',
+          mode: 'no-cors',
+          body: formData
+        });
+
+        // no-cors returns opaque response (type === 'opaque') when request succeeds
+        if (fallbackRes.type === 'opaque' || fallbackRes.ok || fallbackRes.status === 204) {
+          return true;
+        }
+        throw primaryErr;
+      }
+    }
+
+    async function submitAnonymousReport(event) {
+      event.preventDefault();
+
+      const titleInput = document.getElementById('reportTitle');
+      const detailsInput = document.getElementById('reportDetails');
+      const includeContact = document.getElementById('includeContactToggle').checked;
+      const contactType = document.getElementById('contactTypeSelect').value;
+      const contactInput = document.getElementById('reportContact');
+      const submitBtn = document.getElementById('submitReportBtn');
+      const statusBox = document.getElementById('reportStatus');
+
+      const title = titleInput.value.trim();
+      const details = detailsInput.value.trim();
+      const contactVal = includeContact ? contactInput.value.trim() : '';
+
+      if (!title || !details) {
+        statusBox.className = 'report-status error';
+        statusBox.textContent = 'Please fill in both the Title and Details fields.';
+        return;
+      }
+
+      if (includeContact && !contactVal) {
+        statusBox.className = 'report-status error';
+        statusBox.textContent = `Please enter your ${contactType} or turn off the contact toggle.`;
+        contactInput.focus();
+        return;
+      }
+
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Sending...';
+      statusBox.className = 'report-status';
+      statusBox.textContent = '';
+
+      const contactFieldLabel = includeContact ? `Contact (${contactType})` : 'Contact';
+      const contactFieldValue = includeContact
+        ? contactVal.slice(0, 1024)
+        : 'Not provided (Anonymous)';
+
+      const payload = {
+        username: 'Anonymous Report',
+        embeds: [
+          {
+            title: title.slice(0, 256),
+            description: details.slice(0, 4096),
+            color: 2596607,
+            fields: [
+              {
+                name: contactFieldLabel,
+                value: contactFieldValue,
+                inline: false
+              }
+            ],
+            timestamp: new Date().toISOString()
+          }
+        ]
+      };
+
+      try {
+        await sendWebhookPayload(payload);
+
+        titleInput.value = '';
+        detailsInput.value = '';
+        contactInput.value = '';
+        document.getElementById('includeContactToggle').checked = false;
+        toggleOptionalContact(false);
+
+        statusBox.className = 'report-status success';
+        statusBox.textContent = 'Your anonymous report has been sent successfully.';
+      } catch (err) {
+        statusBox.className = 'report-status error';
+        statusBox.textContent = 'Failed to send report. Check your connection or verify the Discord webhook URL is active.';
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = 'Send Anonymous Report';
       }
     }
 

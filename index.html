@@ -369,7 +369,7 @@
       background: rgba(255, 255, 255, 0.04);
     }
 
-    /* Bio Strip Directly Below Tabs (Payments Tab Only) */
+    /* Bio Strip Directly Below Tabs (Payments & Anonymous Contact Tabs) */
     .tabs-bio-bar {
       display: none;
       background: var(--glass-bg);
@@ -839,6 +839,48 @@
     }
 
     /* Contacts & Social Tab Styles */
+    .contact-alert-banner {
+      background: var(--glass-bg);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(78, 168, 255, 0.36);
+      border-radius: 18px;
+      padding: 14px 18px;
+      margin-bottom: 22px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      box-shadow: 0 12px 32px rgba(0, 2, 10, 0.68), inset 0 1px 0 var(--glass-highlight);
+    }
+
+    .contact-alert-text {
+      color: #d6eaff;
+      font-size: 0.94rem;
+      font-weight: 500;
+    }
+
+    .go-there-btn {
+      background: linear-gradient(135deg, rgba(14, 116, 235, 0.95), rgba(8, 66, 152, 0.98));
+      border: 1px solid rgba(95, 175, 255, 0.5);
+      color: #ffffff;
+      padding: 8px 16px;
+      border-radius: 11px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.2s ease;
+      box-shadow: 0 4px 16px rgba(10, 108, 218, 0.32);
+    }
+
+    .go-there-btn:hover {
+      transform: translateY(-1px);
+      border-color: #72c0ff;
+      box-shadow: 0 8px 22px rgba(39, 158, 255, 0.42);
+    }
+
     .contacts-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
@@ -942,7 +984,7 @@
       display: block;
     }
 
-    /* Anonymous Report Tab Styles */
+    /* Anonymous Contact Tab Styles */
     .report-card {
       background: var(--glass-bg);
       backdrop-filter: blur(18px);
@@ -970,6 +1012,41 @@
     .report-header p {
       color: var(--text-muted);
       font-size: 0.94rem;
+    }
+
+    .cooldown-banner {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      background: rgba(6, 28, 60, 0.85);
+      border: 1px solid rgba(78, 168, 255, 0.36);
+      border-radius: 16px;
+      padding: 12px 16px;
+      margin-bottom: 18px;
+    }
+
+    .cooldown-banner.active {
+      display: flex;
+    }
+
+    .cooldown-label {
+      font-size: 0.88rem;
+      color: #b8dcff;
+      font-weight: 600;
+    }
+
+    .cooldown-clock {
+      font-family: 'Consolas', 'Courier New', monospace;
+      font-size: 1rem;
+      font-weight: 700;
+      color: #ffffff;
+      background: rgba(14, 116, 235, 0.28);
+      border: 1px solid rgba(95, 175, 255, 0.45);
+      padding: 4px 12px;
+      border-radius: 999px;
+      letter-spacing: 0.06em;
     }
 
     .report-form {
@@ -1204,6 +1281,13 @@
       color: #5eead4;
     }
 
+    .report-status.cooldown {
+      display: block;
+      background: rgba(14, 116, 235, 0.16);
+      border: 1px solid rgba(95, 175, 255, 0.42);
+      color: #9ed2ff;
+    }
+
     .report-status.error {
       display: block;
       background: rgba(185, 28, 28, 0.2);
@@ -1285,14 +1369,12 @@
         Payments
       </button>
       <button class="page-tab-btn" data-target="reportTab" onclick="switchPageTab('reportTab', this)">
-        Anonymous Report
+        Anonymous Contact
       </button>
     </nav>
 
-    <!-- Bio Strip Directly Below Tabs (Only Shown on Payments Tab) -->
-    <div id="tabsBioBar" class="tabs-bio-bar">
-      Ready to send a payment? Please send to one of the payment options.
-    </div>
+    <!-- Bio Strip Directly Below Tabs -->
+    <div id="tabsBioBar" class="tabs-bio-bar"></div>
 
     <!-- TAB 1: STORE -->
     <section id="storeTab" class="tab-panel active">
@@ -1378,6 +1460,15 @@
 
     <!-- TAB 3: CONTACTS & SOCIAL -->
     <section id="contactsTab" class="tab-panel">
+      <div class="contact-alert-banner" role="region" aria-label="Anonymous contact notice">
+        <span class="contact-alert-text">
+          Want to reach out without using direct socials? You can use Anonymous Contact if needed.
+        </span>
+        <button type="button" class="go-there-btn" onclick="openAnonymousContactTab()">
+          Go There
+        </button>
+      </div>
+
       <div class="controls-bar">
         <div class="section-heading">
           Contacts &amp; Social Links
@@ -1400,12 +1491,17 @@
       <div id="paymentsGrid" class="payments-grid"></div>
     </section>
 
-    <!-- TAB 5: ANONYMOUS REPORT -->
+    <!-- TAB 5: ANONYMOUS CONTACT -->
     <section id="reportTab" class="tab-panel">
       <div class="report-card">
         <div class="report-header">
-          <h2>Anonymous Report</h2>
-          <p>Submit an anonymous message or report directly. Keep contact toggled off to stay 100% anonymous.</p>
+          <h2>Anonymous Contact</h2>
+          <p>Drop a quick note, flag a bug, share feedback, or reach out under the radar. Leave contact off to stay completely anonymous.</p>
+        </div>
+
+        <div id="cooldownTimerBanner" class="cooldown-banner" aria-live="polite">
+          <span class="cooldown-label">Cooldown Timer</span>
+          <span id="cooldownTimerClock" class="cooldown-clock">10:00</span>
         </div>
 
         <form id="anonymousReportForm" class="report-form" onsubmit="submitAnonymousReport(event)">
@@ -1444,7 +1540,7 @@
                   Include Contact (Discord or Email)
                   <span class="optional-tag">Optional</span>
                 </span>
-                <span id="toggleSubText" class="toggle-sub">Off — Report will be sent completely anonymously</span>
+                <span id="toggleSubText" class="toggle-sub">Off — Message will be sent completely anonymously</span>
               </div>
               <span class="switch-wrap">
                 <input
@@ -1476,9 +1572,9 @@
           <div id="reportStatus" class="report-status" role="status" aria-live="polite"></div>
 
           <div class="report-actions">
-            <span class="item-sub">Sent directly to Discord Webhook</span>
+            <span class="item-sub">10-minute cooldown saved in cookies • Sent to Discord Webhook</span>
             <button type="submit" id="submitReportBtn" class="submit-report-btn">
-              Send Anonymous Report
+              Send Anonymous Contact
             </button>
           </div>
         </form>
@@ -1494,9 +1590,18 @@
     document.getElementById('yearSpan').textContent = new Date().getFullYear();
 
     // =========================================================================
-    // DISCORD WEBHOOK CONFIGURATION FOR ANONYMOUS REPORT TAB
+    // DISCORD WEBHOOK & COOLDOWN CONFIGURATION FOR ANONYMOUS CONTACT TAB
     // =========================================================================
     const DISCORD_REPORT_WEBHOOK = "https://discord.com/api/webhooks/1579936074078101507/n8AjnbCv0nIl4TM-i0FXVCOymWGr3xy8nKLnD7FzZUtz4vcgcqaoRihKWlG34saY0dww";
+    const REPORT_COOLDOWN_MS = 10 * 60 * 1000; // 10 minutes
+    const REPORT_COOLDOWN_COOKIE = "bin_anon_report_cooldown";
+    let reportCooldownInterval = null;
+    let justSentReport = false;
+
+    const TAB_BIOS = {
+      paymentsTab: "Ready to send a payment? Please send to one of the payment options.",
+      reportTab: "Anonymous contact line for quick messages, bug tips, random thoughts, or whatever you need to send without putting your name on it."
+    };
 
     // =========================================================================
     // ADD OR EDIT YOUR ITEMS RIGHT HERE
@@ -1801,6 +1906,112 @@
       }
     ];
 
+    // =========================================================================
+    // COOKIE & 10-MINUTE COOLDOWN HELPERS
+    // =========================================================================
+    function getCookie(name) {
+      const prefix = `${name}=`;
+      const parts = document.cookie ? document.cookie.split(';') : [];
+      for (let i = 0; i < parts.length; i++) {
+        const part = parts[i].trim();
+        if (part.indexOf(prefix) === 0) {
+          return decodeURIComponent(part.substring(prefix.length));
+        }
+      }
+      return null;
+    }
+
+    function setCooldownCookie(expiresAtMs) {
+      const maxAgeSec = Math.max(1, Math.ceil((expiresAtMs - Date.now()) / 1000));
+      const expiresDate = new Date(expiresAtMs).toUTCString();
+      const secureFlag = window.location.protocol === 'https:' ? '; Secure' : '';
+      document.cookie = `${REPORT_COOLDOWN_COOKIE}=${encodeURIComponent(String(expiresAtMs))}; max-age=${maxAgeSec}; expires=${expiresDate}; path=/; SameSite=Lax${secureFlag}`;
+    }
+
+    function clearCooldownCookie() {
+      const secureFlag = window.location.protocol === 'https:' ? '; Secure' : '';
+      document.cookie = `${REPORT_COOLDOWN_COOKIE}=; max-age=0; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/; SameSite=Lax${secureFlag}`;
+    }
+
+    function getCooldownRemainingMs() {
+      const raw = getCookie(REPORT_COOLDOWN_COOKIE);
+      if (!raw) return 0;
+      const expiresAt = Number(raw);
+      if (!Number.isFinite(expiresAt) || expiresAt <= Date.now()) {
+        clearCooldownCookie();
+        return 0;
+      }
+      return expiresAt - Date.now();
+    }
+
+    function formatRemainingTime(ms) {
+      const totalSeconds = Math.max(0, Math.ceil(ms / 1000));
+      const minutes = Math.floor(totalSeconds / 60);
+      const seconds = totalSeconds % 60;
+      return `${String(minutes).padStart(2, '0')}:${String(seconds).padStart(2, '0')}`;
+    }
+
+    function syncReportCooldownUI() {
+      const submitBtn = document.getElementById('submitReportBtn');
+      const statusBox = document.getElementById('reportStatus');
+      const timerBanner = document.getElementById('cooldownTimerBanner');
+      const timerClock = document.getElementById('cooldownTimerClock');
+      if (!submitBtn || !statusBox) return;
+
+      const remainingMs = getCooldownRemainingMs();
+      if (remainingMs > 0) {
+        const formatted = formatRemainingTime(remainingMs);
+        submitBtn.disabled = true;
+        submitBtn.textContent = `Cooldown (${formatted})`;
+
+        if (timerBanner && timerClock) {
+          timerBanner.classList.add('active');
+          timerClock.textContent = formatted;
+        }
+
+        if (statusBox.classList.contains('cooldown') || !statusBox.classList.contains('success')) {
+          statusBox.className = 'report-status cooldown';
+          statusBox.textContent = `Cooldown active. You can send another message in ${formatted}.`;
+        }
+        return true;
+      }
+
+      if (reportCooldownInterval) {
+        clearInterval(reportCooldownInterval);
+        reportCooldownInterval = null;
+      }
+
+      if (timerBanner) {
+        timerBanner.classList.remove('active');
+      }
+
+      if (submitBtn.textContent !== 'Sending...') {
+        submitBtn.disabled = false;
+        submitBtn.textContent = 'Send Anonymous Contact';
+      }
+
+      if (statusBox.classList.contains('cooldown')) {
+        statusBox.className = 'report-status';
+        statusBox.textContent = '';
+      } else if (justSentReport) {
+        justSentReport = false;
+      }
+
+      return false;
+    }
+
+    function startReportCooldown() {
+      const expiresAt = Date.now() + REPORT_COOLDOWN_MS;
+      setCooldownCookie(expiresAt);
+      justSentReport = true;
+      syncReportCooldownUI();
+
+      if (reportCooldownInterval) {
+        clearInterval(reportCooldownInterval);
+      }
+      reportCooldownInterval = setInterval(syncReportCooldownUI, 500);
+    }
+
     function parsePriceNumber(val) {
       if (val === undefined || val === null) return NaN;
       const cleaned = String(val).replace(/[^0-9.]/g, '');
@@ -1834,14 +2045,29 @@
       document.querySelectorAll('.tab-panel').forEach(panel => panel.classList.remove('active'));
       document.querySelectorAll('.page-tab-btn').forEach(btn => btn.classList.remove('active'));
       document.getElementById(tabId).classList.add('active');
-      btnEl.classList.add('active');
+      const targetBtn = btnEl || document.querySelector(`.page-tab-btn[data-target="${tabId}"]`);
+      if (targetBtn) {
+        targetBtn.classList.add('active');
+      }
 
       const bioBar = document.getElementById('tabsBioBar');
-      if (tabId === 'paymentsTab') {
+      if (TAB_BIOS[tabId]) {
+        bioBar.textContent = TAB_BIOS[tabId];
         bioBar.classList.add('active');
       } else {
+        bioBar.textContent = '';
         bioBar.classList.remove('active');
       }
+
+      if (tabId === 'reportTab') {
+        syncReportCooldownUI();
+      }
+    }
+
+    function openAnonymousContactTab() {
+      const reportBtn = document.querySelector('.page-tab-btn[data-target="reportTab"]');
+      switchPageTab('reportTab', reportBtn);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
     function toggleOptionalContact(isChecked) {
@@ -1855,7 +2081,7 @@
         contactInput.focus();
       } else {
         drawer.classList.remove('open');
-        subText.textContent = 'Off — Report will be sent completely anonymously';
+        subText.textContent = 'Off — Message will be sent completely anonymously';
         contactInput.value = '';
       }
     }
@@ -1915,13 +2141,21 @@
     async function submitAnonymousReport(event) {
       event.preventDefault();
 
+      const remainingMs = getCooldownRemainingMs();
+      const statusBox = document.getElementById('reportStatus');
+      if (remainingMs > 0) {
+        syncReportCooldownUI();
+        statusBox.className = 'report-status cooldown';
+        statusBox.textContent = `Please wait ${formatRemainingTime(remainingMs)} before sending another message.`;
+        return;
+      }
+
       const titleInput = document.getElementById('reportTitle');
       const detailsInput = document.getElementById('reportDetails');
       const includeContact = document.getElementById('includeContactToggle').checked;
       const contactType = document.getElementById('contactTypeSelect').value;
       const contactInput = document.getElementById('reportContact');
       const submitBtn = document.getElementById('submitReportBtn');
-      const statusBox = document.getElementById('reportStatus');
 
       const title = titleInput.value.trim();
       const details = detailsInput.value.trim();
@@ -1951,7 +2185,7 @@
         : 'Not provided (Anonymous)';
 
       const payload = {
-        username: 'Anonymous Report',
+        username: 'Anonymous Contact',
         embeds: [
           {
             title: title.slice(0, 256),
@@ -1978,14 +2212,18 @@
         document.getElementById('includeContactToggle').checked = false;
         toggleOptionalContact(false);
 
+        startReportCooldown();
         statusBox.className = 'report-status success';
-        statusBox.textContent = 'Your anonymous report has been sent successfully.';
+        statusBox.textContent = 'Your message has been sent successfully. A 10-minute cooldown has been saved to your cookies.';
       } catch (err) {
         statusBox.className = 'report-status error';
-        statusBox.textContent = 'Failed to send report. Check your connection or verify the Discord webhook URL is active.';
+        statusBox.textContent = 'Failed to send message. Check your connection or verify the Discord webhook URL is active.';
+        syncReportCooldownUI();
       } finally {
-        submitBtn.disabled = false;
-        submitBtn.textContent = 'Send Anonymous Report';
+        if (getCooldownRemainingMs() <= 0) {
+          submitBtn.disabled = false;
+          submitBtn.textContent = 'Send Anonymous Contact';
+        }
       }
     }
 
@@ -2176,6 +2414,10 @@
       renderItems();
       renderContacts();
       renderPayments();
+      if (getCooldownRemainingMs() > 0) {
+        syncReportCooldownUI();
+        reportCooldownInterval = setInterval(syncReportCooldownUI, 500);
+      }
     });
   </script>
 </body>

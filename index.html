@@ -1068,6 +1068,7 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 8px;
     }
 
     .optional-tag {
@@ -1103,6 +1104,186 @@
     .report-textarea {
       min-height: 150px;
       resize: vertical;
+    }
+
+    /* Multiple Photo or Video Attachment Dropzone & Preview Grid */
+    .media-upload-box {
+      background: rgba(2, 9, 22, 0.65);
+      border: 1px dashed rgba(78, 168, 255, 0.36);
+      border-radius: 16px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      transition: border-color 0.2s ease, background 0.2s ease;
+    }
+
+    .media-upload-box.drag-over {
+      border-color: var(--accent);
+      background: rgba(10, 40, 86, 0.42);
+    }
+
+    .media-upload-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .media-upload-info {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .media-upload-title {
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: #e6f1ff;
+    }
+
+    .media-upload-hint {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .media-btn-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .media-pick-btn {
+      background: rgba(14, 116, 235, 0.22);
+      border: 1px solid rgba(95, 175, 255, 0.45);
+      color: #dcefff;
+      padding: 8px 14px;
+      border-radius: 11px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .media-pick-btn:hover {
+      background: rgba(39, 158, 255, 0.35);
+      border-color: #72c0ff;
+      color: #ffffff;
+    }
+
+    .media-clear-btn {
+      background: rgba(185, 28, 28, 0.16);
+      border: 1px solid rgba(248, 113, 113, 0.38);
+      color: #fecaca;
+      padding: 8px 12px;
+      border-radius: 11px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .media-clear-btn:hover {
+      background: rgba(185, 28, 28, 0.32);
+    }
+
+    .media-preview-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(145px, 1fr));
+      gap: 12px;
+    }
+
+    .media-preview-grid:empty {
+      display: none;
+    }
+
+    .media-tile {
+      position: relative;
+      background: rgba(1, 6, 16, 0.9);
+      border: 1px solid rgba(56, 148, 245, 0.24);
+      border-radius: 12px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .media-tile-stage {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      background: #00040c;
+      overflow: hidden;
+    }
+
+    .media-tile-stage img,
+    .media-tile-stage video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .media-kind-badge {
+      position: absolute;
+      top: 6px;
+      left: 6px;
+      background: rgba(2, 12, 28, 0.88);
+      border: 1px solid rgba(95, 175, 255, 0.38);
+      color: #c8e4ff;
+      font-size: 0.68rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 2px 7px;
+      border-radius: 999px;
+      pointer-events: none;
+    }
+
+    .media-remove-btn {
+      position: absolute;
+      top: 6px;
+      right: 6px;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      border: 1px solid rgba(254, 202, 202, 0.65);
+      background: rgba(153, 27, 27, 0.92);
+      color: #ffffff;
+      font-size: 0.85rem;
+      font-weight: 700;
+      line-height: 1;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.15s ease, background 0.15s ease;
+    }
+
+    .media-remove-btn:hover {
+      transform: scale(1.08);
+      background: rgba(220, 38, 38, 0.98);
+    }
+
+    .media-tile-meta {
+      padding: 7px 9px;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .media-tile-name {
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: #e6f1ff;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .media-tile-size {
+      font-size: 0.7rem;
+      color: var(--text-muted);
     }
 
     /* Optional Contact Toggle Box */
@@ -1532,6 +1713,61 @@
             ></textarea>
           </div>
 
+          <!-- Multiple Photo or Video Only Attachments -->
+          <div class="form-field">
+            <label class="form-label" for="mediaFileInput">
+              <span>
+                Photos or Videos
+                <span id="mediaCountBadge" class="badge-count" style="margin-left:6px;">0 / 8</span>
+              </span>
+              <span class="optional-tag">Photos &amp; Videos Only</span>
+            </label>
+
+            <div
+              id="mediaUploadBox"
+              class="media-upload-box"
+              ondragover="handleMediaDragOver(event)"
+              ondragleave="handleMediaDragLeave(event)"
+              ondrop="handleMediaDrop(event)"
+            >
+              <div class="media-upload-top">
+                <div class="media-upload-info">
+                  <span class="media-upload-title">Attach multiple photos or videos</span>
+                  <span class="media-upload-hint">Images &amp; videos only • Up to 8 files • Max 8 MB each</span>
+                </div>
+                <div class="media-btn-group">
+                  <button
+                    type="button"
+                    class="media-pick-btn"
+                    onclick="document.getElementById('mediaFileInput').click()"
+                  >
+                    + Add Photos / Videos
+                  </button>
+                  <button
+                    type="button"
+                    id="clearAllMediaBtn"
+                    class="media-clear-btn"
+                    style="display:none;"
+                    onclick="clearAllAttachedMedia()"
+                  >
+                    Clear All
+                  </button>
+                </div>
+              </div>
+
+              <input
+                type="file"
+                id="mediaFileInput"
+                accept="image/*,video/*"
+                multiple
+                style="display:none;"
+                onchange="handleMediaFileSelect(event)"
+              />
+
+              <div id="mediaPreviewGrid" class="media-preview-grid"></div>
+            </div>
+          </div>
+
           <!-- Optional Contact Toggle -->
           <div class="contact-toggle-box">
             <label class="toggle-row" for="includeContactToggle">
@@ -1595,6 +1831,12 @@
     const DISCORD_REPORT_WEBHOOK = "https://discord.com/api/webhooks/1579936074078101507/n8AjnbCv0nIl4TM-i0FXVCOymWGr3xy8nKLnD7FzZUtz4vcgcqaoRihKWlG34saY0dww";
     const REPORT_COOLDOWN_MS = 10 * 60 * 1000; // 10 minutes
     const REPORT_COOLDOWN_COOKIE = "bin_anon_report_cooldown";
+    const MAX_MEDIA_FILES = 8;
+    const MAX_MEDIA_BYTES = 8 * 1024 * 1024; // 8 MB per file
+    const ALLOWED_VIDEO_EXTS = ['mp4', 'mov', 'webm', 'm4v', 'ogg', 'avi', 'mkv'];
+    const ALLOWED_IMAGE_EXTS = ['png', 'jpg', 'jpeg', 'gif', 'webp', 'bmp', 'avif'];
+
+    let attachedMediaItems = []; // { id, file, previewUrl, kind: 'Photo' | 'Video' }
     let reportCooldownInterval = null;
     let justSentReport = false;
 
@@ -1907,6 +2149,167 @@
     ];
 
     // =========================================================================
+    // PHOTO & VIDEO ONLY ATTACHMENT HELPERS
+    // =========================================================================
+    function classifyPhotoOrVideo(file) {
+      if (!file) return null;
+      const mime = (file.type || '').toLowerCase();
+      const parts = (file.name || '').toLowerCase().split('.');
+      const ext = parts.length > 1 ? parts.pop() : '';
+
+      // Explicitly block SVG/XML/HTML/scripts even if disguised
+      if (mime.includes('svg') || mime.includes('xml') || mime.includes('html') || ext === 'svg') {
+        return null;
+      }
+
+      if (mime.startsWith('image/') || ALLOWED_IMAGE_EXTS.includes(ext)) {
+        return 'Photo';
+      }
+      if (mime.startsWith('video/') || ALLOWED_VIDEO_EXTS.includes(ext)) {
+        return 'Video';
+      }
+      return null;
+    }
+
+    function formatFileSize(bytes) {
+      if (bytes < 1024) return `${bytes} B`;
+      if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(1)} KB`;
+      return `${(bytes / (1024 * 1024)).toFixed(1)} MB`;
+    }
+
+    function handleMediaFileSelect(event) {
+      const files = event.target.files;
+      if (files && files.length > 0) {
+        addMediaFiles(Array.from(files));
+      }
+      event.target.value = '';
+    }
+
+    function handleMediaDragOver(event) {
+      event.preventDefault();
+      event.stopPropagation();
+      document.getElementById('mediaUploadBox').classList.add('drag-over');
+    }
+
+    function handleMediaDragLeave(event) {
+      event.preventDefault();
+      event.stopPropagation();
+      const box = document.getElementById('mediaUploadBox');
+      if (!box.contains(event.relatedTarget)) {
+        box.classList.remove('drag-over');
+      }
+    }
+
+    function handleMediaDrop(event) {
+      event.preventDefault();
+      event.stopPropagation();
+      document.getElementById('mediaUploadBox').classList.remove('drag-over');
+      const files = event.dataTransfer && event.dataTransfer.files;
+      if (files && files.length > 0) {
+        addMediaFiles(Array.from(files));
+      }
+    }
+
+    function addMediaFiles(fileList) {
+      const statusBox = document.getElementById('reportStatus');
+      const rejected = [];
+
+      for (const file of fileList) {
+        if (attachedMediaItems.length >= MAX_MEDIA_FILES) {
+          rejected.push(`"${file.name}" (max ${MAX_MEDIA_FILES} files allowed)`);
+          continue;
+        }
+
+        const kind = classifyPhotoOrVideo(file);
+        if (!kind) {
+          rejected.push(`"${file.name}" (only photos or videos are allowed)`);
+          continue;
+        }
+
+        if (file.size > MAX_MEDIA_BYTES) {
+          rejected.push(`"${file.name}" (exceeds ${formatFileSize(MAX_MEDIA_BYTES)} limit)`);
+          continue;
+        }
+
+        const isDuplicate = attachedMediaItems.some(
+          item => item.file.name === file.name && item.file.size === file.size && item.file.lastModified === file.lastModified
+        );
+        if (isDuplicate) continue;
+
+        attachedMediaItems.push({
+          id: `${Date.now()}-${Math.random().toString(36).slice(2, 9)}`,
+          file,
+          previewUrl: URL.createObjectURL(file),
+          kind
+        });
+      }
+
+      renderMediaPreviews();
+
+      if (rejected.length > 0) {
+        statusBox.className = 'report-status error';
+        statusBox.textContent = `Skipped: ${rejected.join('; ')}.`;
+      } else if (statusBox.classList.contains('error')) {
+        statusBox.className = 'report-status';
+        statusBox.textContent = '';
+      }
+    }
+
+    function removeMediaItem(id) {
+      const idx = attachedMediaItems.findIndex(item => item.id === id);
+      if (idx !== -1) {
+        URL.revokeObjectURL(attachedMediaItems[idx].previewUrl);
+        attachedMediaItems.splice(idx, 1);
+        renderMediaPreviews();
+      }
+    }
+
+    function clearAllAttachedMedia() {
+      attachedMediaItems.forEach(item => URL.revokeObjectURL(item.previewUrl));
+      attachedMediaItems = [];
+      renderMediaPreviews();
+    }
+
+    function renderMediaPreviews() {
+      const grid = document.getElementById('mediaPreviewGrid');
+      const badge = document.getElementById('mediaCountBadge');
+      const clearBtn = document.getElementById('clearAllMediaBtn');
+
+      badge.textContent = `${attachedMediaItems.length} / ${MAX_MEDIA_FILES}`;
+      clearBtn.style.display = attachedMediaItems.length > 0 ? 'inline-block' : 'none';
+
+      if (attachedMediaItems.length === 0) {
+        grid.innerHTML = '';
+        return;
+      }
+
+      grid.innerHTML = attachedMediaItems.map(item => {
+        const mediaEl = item.kind === 'Video'
+          ? `<video src="${item.previewUrl}" muted playsinline preload="metadata"></video>`
+          : `<img src="${item.previewUrl}" alt="${escapeHtml(item.file.name)}" />`;
+
+        return `
+          <div class="media-tile">
+            <div class="media-tile-stage">
+              ${mediaEl}
+              <span class="media-kind-badge">${item.kind}</span>
+              <button
+                type="button"
+                class="media-remove-btn"
+                title="Remove ${escapeHtml(item.file.name)}"
+                onclick="removeMediaItem('${item.id}')"
+              >×</button>
+            </div>
+            <div class="media-tile-meta">
+              <span class="media-tile-name" title="${escapeHtml(item.file.name)}">${escapeHtml(item.file.name)}</span>
+              <span class="media-tile-size">${formatFileSize(item.file.size)}</span>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // =========================================================================
     // COOKIE & 10-MINUTE COOLDOWN HELPERS
     // =========================================================================
     function getCookie(name) {
@@ -2098,10 +2501,42 @@
       }
     }
 
-    async function sendWebhookPayload(payload) {
+    async function sendWebhookPayload(payload, mediaItems) {
       const url = DISCORD_REPORT_WEBHOOK.includes('?')
         ? DISCORD_REPORT_WEBHOOK
         : `${DISCORD_REPORT_WEBHOOK}?wait=false`;
+
+      const hasFiles = Array.isArray(mediaItems) && mediaItems.length > 0;
+
+      if (hasFiles) {
+        const formData = new FormData();
+        formData.append('payload_json', JSON.stringify(payload));
+        mediaItems.forEach((item, idx) => {
+          formData.append(`files[${idx}]`, item.file, item.file.name);
+        });
+
+        try {
+          const res = await fetch(url, {
+            method: 'POST',
+            mode: 'cors',
+            body: formData
+          });
+          if (res.ok || res.status === 204) {
+            return true;
+          }
+          throw new Error(`Webhook status ${res.status}`);
+        } catch (err) {
+          const fallbackRes = await fetch(url, {
+            method: 'POST',
+            mode: 'no-cors',
+            body: formData
+          });
+          if (fallbackRes.type === 'opaque' || fallbackRes.ok || fallbackRes.status === 204) {
+            return true;
+          }
+          throw err;
+        }
+      }
 
       // Attempt 1: Standard CORS JSON request
       try {
@@ -2114,13 +2549,12 @@
           body: JSON.stringify(payload)
         });
 
-        // Discord returns 204 No Content (or 200 OK when wait=true)
         if (res.ok || res.status === 204) {
           return true;
         }
         throw new Error(`Webhook status ${res.status}`);
       } catch (primaryErr) {
-        // Attempt 2: Fallback via FormData (avoids strict CORS preflight issues on some local/sandboxed setups)
+        // Attempt 2: Fallback via FormData
         const formData = new FormData();
         formData.append('payload_json', JSON.stringify(payload));
 
@@ -2130,7 +2564,6 @@
           body: formData
         });
 
-        // no-cors returns opaque response (type === 'opaque') when request succeeds
         if (fallbackRes.type === 'opaque' || fallbackRes.ok || fallbackRes.status === 204) {
           return true;
         }
@@ -2147,6 +2580,14 @@
         syncReportCooldownUI();
         statusBox.className = 'report-status cooldown';
         statusBox.textContent = `Please wait ${formatRemainingTime(remainingMs)} before sending another message.`;
+        return;
+      }
+
+      // Double check all attached items are photos or videos only
+      const invalidItem = attachedMediaItems.find(item => !classifyPhotoOrVideo(item.file));
+      if (invalidItem) {
+        statusBox.className = 'report-status error';
+        statusBox.textContent = `Only photo or video files are allowed. Please remove "${invalidItem.file.name}".`;
         return;
       }
 
@@ -2184,6 +2625,25 @@
         ? contactVal.slice(0, 1024)
         : 'Not provided (Anonymous)';
 
+      const fields = [
+        {
+          name: contactFieldLabel,
+          value: contactFieldValue,
+          inline: false
+        }
+      ];
+
+      if (attachedMediaItems.length > 0) {
+        const mediaSummary = attachedMediaItems
+          .map(m => `${m.kind}: ${m.file.name} (${formatFileSize(m.file.size)})`)
+          .join('\n');
+        fields.push({
+          name: `Attachments (${attachedMediaItems.length})`,
+          value: mediaSummary.slice(0, 1024),
+          inline: false
+        });
+      }
+
       const payload = {
         username: 'Anonymous Contact',
         embeds: [
@@ -2191,24 +2651,19 @@
             title: title.slice(0, 256),
             description: details.slice(0, 4096),
             color: 2596607,
-            fields: [
-              {
-                name: contactFieldLabel,
-                value: contactFieldValue,
-                inline: false
-              }
-            ],
+            fields,
             timestamp: new Date().toISOString()
           }
         ]
       };
 
       try {
-        await sendWebhookPayload(payload);
+        await sendWebhookPayload(payload, attachedMediaItems);
 
         titleInput.value = '';
         detailsInput.value = '';
         contactInput.value = '';
+        clearAllAttachedMedia();
         document.getElementById('includeContactToggle').checked = false;
         toggleOptionalContact(false);
 
@@ -2217,7 +2672,7 @@
         statusBox.textContent = 'Your message has been sent successfully. A 10-minute cooldown has been saved to your cookies.';
       } catch (err) {
         statusBox.className = 'report-status error';
-        statusBox.textContent = 'Failed to send message. Check your connection or verify the Discord webhook URL is active.';
+        statusBox.textContent = 'Failed to send message. Check your connection, total upload size, or Discord webhook URL.';
         syncReportCooldownUI();
       } finally {
         if (getCooldownRemainingMs() <= 0) {

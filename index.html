@@ -665,14 +665,38 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 10px;
       padding-top: 12px;
       border-top: 1px solid rgba(56, 148, 245, 0.14);
+    }
+
+    .price-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
     }
 
     .price {
       font-size: 1.25rem;
       font-weight: 700;
       color: #62bcff;
+    }
+
+    .original-price {
+      font-size: 0.92rem;
+      color: var(--text-muted);
+      text-decoration: line-through;
+    }
+
+    .discount-badge {
+      background: rgba(45, 212, 191, 0.16);
+      border: 1px solid rgba(45, 212, 191, 0.45);
+      color: #5eead4;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 700;
     }
 
     .buy-btn {
@@ -684,6 +708,7 @@
       font-size: 0.86rem;
       font-weight: 600;
       text-decoration: none;
+      white-space: nowrap;
       transition: all 0.2s ease;
     }
 
@@ -1085,6 +1110,7 @@
     // =========================================================================
     // ADD OR EDIT YOUR ITEMS RIGHT HERE
     // Copy one { ... } block, paste it inside STORE_ITEMS, and save index.html.
+    // Add originalPrice: "$29.99" along with price: "$19.99" to auto-calculate % drop.
     // Set sold: true to put SOLD across the front of the thumbnail.
     // Set comingSoon: true to put COMING SOON + Waiting for Approval across the front of the thumbnail.
     // Stock defaults to: 0 if sold, ∞ if comingSoon or Kurodyne, 1 for unsold eBay.
@@ -1093,6 +1119,7 @@
     const STORE_ITEMS = [
       {
         title: "ABYSSCRYPT — HASH, CIPHER & ENCODING TOOLKIT HTML (HTML5 / CSS3 / JS)",
+        originalPrice: "$15.00",
         price: "$8.00",
         category: "Project starter",
         source: "Kurodyne",
@@ -1104,6 +1131,7 @@
       },
       {
         title: "MARKOV BABBLER — AI SCRAPER TARPIT & ANTI-BOT PROTECTOR (HTML5 / CSS3 / JS)",
+        originalPrice: "$15.00",
         price: "$8.00",
         category: "Plugin or extension",
         source: "Kurodyne",
@@ -1115,6 +1143,7 @@
       },
       {
         title: "Editorial Corporate Website Template – About Us & Job Application HTML (HTML5 / CSS3 / JS)",
+        originalPrice: "$15.00",
         price: "$8.00",
         category: "Project starter",
         source: "Kurodyne",
@@ -1124,6 +1153,7 @@
       },
       {
         title: "Aether Launch — Minimalist HTML Product Landing Page Template (HTML5 / CSS3 / JS)",
+        originalPrice: "$15.00",
         price: "$8.00",
         category: "Project starter",
         source: "Kurodyne",
@@ -1133,6 +1163,7 @@
       },
       {
         title: "CREATOR & STREAMER LINK-IN-BIO + QR TIP-JAR HUB HTML Template (HTML5 / CSS3 / JS)",
+        originalPrice: "$15.00",
         price: "$8.00",
         category: "Project starter",
         source: "Kurodyne",
@@ -1142,7 +1173,8 @@
       },
       {
         title: "2XL Michael Kors Men's Black Suit Vest",
-        price: "$29.99",
+        originalPrice: "$30.99",
+        price: "$19.99",
         category: "eBay Listing • Mens Apparel",
         source: "eBay",
         sold: false,
@@ -1152,6 +1184,7 @@
       },
       {
         title: "2xl Alfani Black Men's Dress Shirt",
+        originalPrice: "$19.99",
         price: "$15.00",
         category: "eBay Listing • Mens Apparel",
         source: "eBay",
@@ -1162,6 +1195,7 @@
       },
       {
         title: "48W x 32L Michael Kora Black Classic Fit Suit Pants New",
+        originalPrice: "$48.60",
         price: "$40.00",
         category: "eBay Listing • Mens Apparel",
         source: "eBay",
@@ -1377,6 +1411,26 @@
       }
     ];
 
+    function parsePriceNumber(val) {
+      if (val === undefined || val === null) return NaN;
+      const cleaned = String(val).replace(/[^0-9.]/g, '');
+      return parseFloat(cleaned);
+    }
+
+    function getPriceDropInfo(item) {
+      const ogNum = parsePriceNumber(item.originalPrice);
+      const newNum = parsePriceNumber(item.price);
+      if (!Number.isFinite(ogNum) || !Number.isFinite(newNum) || ogNum <= 0 || newNum >= ogNum) {
+        return null;
+      }
+      const pct = ((ogNum - newNum) / ogNum) * 100;
+      return {
+        originalFormatted: String(item.originalPrice).trim(),
+        newFormatted: String(item.price).trim(),
+        dropPercent: pct.toFixed(1).replace(/\.0$/, '')
+      };
+    }
+
     function getItemStock(item) {
       if (item.stock !== undefined && item.stock !== null && String(item.stock).trim() !== '') {
         return String(item.stock).trim();
@@ -1407,12 +1461,15 @@
 
       const filtered = STORE_ITEMS.filter(item => {
         const stockVal = getItemStock(item).toLowerCase();
+        const dropInfo = getPriceDropInfo(item);
         const matchesSource = sourceFilter === 'all' || item.source === sourceFilter;
         const matchesQuery =
           !query ||
           (item.title && item.title.toLowerCase().includes(query)) ||
           (item.category && item.category.toLowerCase().includes(query)) ||
           (item.price && item.price.toLowerCase().includes(query)) ||
+          (item.originalPrice && item.originalPrice.toLowerCase().includes(query)) ||
+          (dropInfo && `${dropInfo.dropPercent}%`.includes(query)) ||
           stockVal.includes(query) ||
           `stock ${stockVal}`.includes(query) ||
           (item.sold && 'sold'.includes(query)) ||
@@ -1445,6 +1502,17 @@
               : stockAmount === '∞'
               ? 'stock-pill stock-inf'
               : 'stock-pill';
+
+          const dropInfo = getPriceDropInfo(item);
+          const priceHtml = dropInfo
+            ? `
+              <div class="price-group">
+                <span class="price">${escapeHtml(dropInfo.newFormatted)}</span>
+                <span class="original-price">${escapeHtml(dropInfo.originalFormatted)}</span>
+                <span class="discount-badge">-${escapeHtml(dropInfo.dropPercent)}%</span>
+              </div>
+            `
+            : `<span class="price">${escapeHtml(item.price || 'View Price')}</span>`;
 
           const statusOverlay = isSold
             ? `<div class="status-overlay" aria-label="Sold"><span class="sold-stamp">SOLD</span></div>`
@@ -1492,7 +1560,7 @@
                   </div>
                 </div>
                 <div class="item-footer">
-                  <span class="price">${escapeHtml(item.price || 'View Price')}</span>
+                  ${priceHtml}
                   <a class="buy-btn" href="${escapeHtml(item.url)}" target="_blank" rel="noopener noreferrer">
                     View Item ↗
                   </a>

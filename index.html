@@ -497,20 +497,20 @@
       overflow: hidden;
     }
 
-    .thumb-wrap img {
+    .thumb-wrap > img {
       width: 100%;
       height: 100%;
       object-fit: cover;
       transition: transform 0.4s ease;
     }
 
-    .item-card:hover .thumb-wrap img {
+    .item-card:hover .thumb-wrap > img {
       transform: scale(1.06);
     }
 
     /* SOLD & COMING SOON Overlays Across Front of Thumbnail */
-    .item-card.is-sold .thumb-wrap img,
-    .item-card.is-coming-soon .thumb-wrap img {
+    .item-card.is-sold .thumb-wrap > img,
+    .item-card.is-coming-soon .thumb-wrap > img {
       filter: brightness(0.58) saturate(0.75);
     }
 
@@ -578,9 +578,24 @@
       padding: 16px 18px 0;
     }
 
-    .source-tag {
+    /* Source Label + Separate Icon Bubble */
+    .source-badge-group {
       position: relative;
       z-index: 3;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .thumb-wrap .source-badge-group {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+    }
+
+    .source-tag {
+      display: inline-flex;
+      align-items: center;
       padding: 4px 11px;
       border-radius: 999px;
       font-size: 0.74rem;
@@ -591,10 +606,24 @@
       box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
     }
 
-    .thumb-wrap .source-tag {
-      position: absolute;
-      top: 12px;
-      left: 12px;
+    .source-icon-bubble {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(3, 12, 28, 0.92);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+      flex-shrink: 0;
+      overflow: hidden;
+    }
+
+    .source-icon-bubble img {
+      width: 14px;
+      height: 14px;
+      object-fit: contain;
+      display: block;
     }
 
     .tag-kurodyne {
@@ -1492,6 +1521,9 @@
         .map(item => {
           const isKuro = item.source === 'Kurodyne';
           const badgeClass = isKuro ? 'tag-kurodyne' : 'tag-ebay';
+          const faviconUrl = isKuro
+            ? 'https://kurodyne.com/favicon.ico'
+            : 'https://cdn.worldvectorlogo.com/logos/ebay-logo.svg';
           const hasThumb = item.thumbnail && item.thumbnail.trim().length > 0;
           const isSold = Boolean(item.sold);
           const isComingSoon = !isSold && Boolean(item.comingSoon);
@@ -1502,6 +1534,15 @@
               : stockAmount === '∞'
               ? 'stock-pill stock-inf'
               : 'stock-pill';
+
+          const sourceGroupHtml = `
+            <div class="source-badge-group">
+              <span class="source-tag ${badgeClass}">${escapeHtml(item.source)}</span>
+              <span class="source-icon-bubble ${badgeClass}">
+                <img src="${faviconUrl}" alt="${escapeHtml(item.source)} icon" />
+              </span>
+            </div>
+          `;
 
           const dropInfo = getPriceDropInfo(item);
           const priceHtml = dropInfo
@@ -1532,7 +1573,7 @@
           const mediaSection = hasThumb
             ? `
               <div class="thumb-wrap">
-                <span class="source-tag ${badgeClass}">${escapeHtml(item.source)}</span>
+                ${sourceGroupHtml}
                 ${statusOverlay}
                 <img
                   src="${escapeHtml(item.thumbnail)}"
@@ -1544,7 +1585,7 @@
             `
             : `
               <div class="card-top-bar">
-                <span class="source-tag ${badgeClass}">${escapeHtml(item.source)}</span>
+                ${sourceGroupHtml}
               </div>
             `;
 

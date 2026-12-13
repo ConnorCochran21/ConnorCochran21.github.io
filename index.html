@@ -329,6 +329,12 @@
       transform: translateY(-1px);
     }
 
+    .pill-gumroad:hover {
+      border-color: #ff90e8;
+      background: rgba(76, 18, 66, 0.9);
+      color: #ffd6f6;
+    }
+
     /* Main Page Tabs */
     .main-tabs {
       display: inline-flex;
@@ -476,9 +482,10 @@
       -webkit-backdrop-filter: blur(16px);
       border: 1px solid var(--glass-border);
       border-radius: 22px;
-      overflow: hidden;
+      overflow: visible;
       display: flex;
       flex-direction: column;
+      position: relative;
       transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
       box-shadow: 0 14px 36px rgba(0, 2, 10, 0.72);
     }
@@ -487,6 +494,12 @@
       transform: translateY(-6px);
       border-color: rgba(39, 158, 255, 0.55);
       box-shadow: 0 18px 42px rgba(2, 82, 175, 0.28);
+      z-index: 15;
+    }
+
+    .item-card.menu-open {
+      z-index: 30;
+      border-color: rgba(95, 175, 255, 0.65);
     }
 
     .thumb-wrap {
@@ -495,6 +508,7 @@
       aspect-ratio: 16 / 10;
       background: #010610;
       overflow: hidden;
+      border-radius: 21px 21px 0 0;
     }
 
     .thumb-wrap > img {
@@ -578,27 +592,35 @@
       padding: 16px 18px 0;
     }
 
-    /* Source Label + Separate Icon Bubble */
-    .source-badge-group {
+    /* Source Badges Container */
+    .source-badges-wrap {
       position: relative;
       z-index: 3;
-      display: inline-flex;
+      display: flex;
+      flex-wrap: wrap;
       align-items: center;
       gap: 6px;
     }
 
-    .thumb-wrap .source-badge-group {
+    .thumb-wrap .source-badges-wrap {
       position: absolute;
       top: 12px;
       left: 12px;
+      right: 12px;
+    }
+
+    .source-badge-group {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
     }
 
     .source-tag {
       display: inline-flex;
       align-items: center;
-      padding: 4px 11px;
+      padding: 4px 10px;
       border-radius: 999px;
-      font-size: 0.74rem;
+      font-size: 0.72rem;
       font-weight: 700;
       letter-spacing: 0.04em;
       text-transform: uppercase;
@@ -607,8 +629,8 @@
     }
 
     .source-icon-bubble {
-      width: 24px;
-      height: 24px;
+      width: 23px;
+      height: 23px;
       border-radius: 50%;
       display: inline-flex;
       align-items: center;
@@ -626,9 +648,22 @@
       display: block;
     }
 
+    .gumroad-g-mark {
+      font-weight: 900;
+      font-size: 0.75rem;
+      color: #ffffff;
+      line-height: 1;
+      font-family: 'Segoe UI', Arial, sans-serif;
+    }
+
     .tag-kurodyne {
       background: rgba(98, 34, 200, 0.92);
       border: 1px solid rgba(196, 181, 253, 0.36);
+    }
+
+    .tag-gumroad {
+      background: rgba(190, 24, 130, 0.92);
+      border: 1px solid rgba(255, 168, 232, 0.42);
     }
 
     .tag-ebay {
@@ -738,12 +773,144 @@
       font-weight: 600;
       text-decoration: none;
       white-space: nowrap;
+      cursor: pointer;
+      font-family: inherit;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
       transition: all 0.2s ease;
     }
 
     .buy-btn:hover {
       background: var(--accent);
       color: #010712;
+    }
+
+    /* Multi-Store Chooser Dropdown on Item Cards */
+    .store-chooser-wrap {
+      position: relative;
+      display: inline-block;
+    }
+
+    .buy-btn-multi {
+      background: linear-gradient(135deg, rgba(12, 96, 196, 0.42), rgba(88, 28, 135, 0.42));
+      border: 1px solid rgba(95, 175, 255, 0.52);
+      color: #ffffff;
+    }
+
+    .buy-btn-multi:hover,
+    .store-chooser-wrap.open .buy-btn-multi {
+      background: linear-gradient(135deg, #279eff, #a855f7);
+      color: #010712;
+      border-color: #ffffff;
+    }
+
+    .chooser-caret {
+      font-size: 0.72rem;
+      transition: transform 0.2s ease;
+    }
+
+    .store-chooser-wrap.open .chooser-caret {
+      transform: rotate(180deg);
+    }
+
+    .store-chooser-menu {
+      position: absolute;
+      right: 0;
+      bottom: calc(100% + 8px);
+      min-width: 225px;
+      background: rgba(3, 12, 28, 0.97);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(95, 175, 255, 0.48);
+      border-radius: 15px;
+      padding: 6px;
+      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.9), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+      display: none;
+      flex-direction: column;
+      gap: 4px;
+      z-index: 60;
+      animation: fadeIn 0.16s ease;
+    }
+
+    .store-chooser-wrap.open .store-chooser-menu {
+      display: flex;
+    }
+
+    .store-chooser-header {
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
+      padding: 4px 10px 2px;
+      font-weight: 700;
+    }
+
+    .store-option-link {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 9px 11px;
+      border-radius: 10px;
+      text-decoration: none;
+      color: #eef6ff;
+      font-size: 0.86rem;
+      font-weight: 600;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid transparent;
+      transition: all 0.18s ease;
+    }
+
+    .store-option-link:hover {
+      background: rgba(39, 158, 255, 0.2);
+      border-color: rgba(95, 175, 255, 0.45);
+      color: #ffffff;
+      transform: translateX(2px);
+    }
+
+    .store-option-link.opt-gumroad:hover {
+      background: rgba(219, 39, 150, 0.24);
+      border-color: rgba(255, 168, 232, 0.55);
+    }
+
+    .store-option-link.opt-kurodyne:hover {
+      background: rgba(124, 58, 237, 0.24);
+      border-color: rgba(196, 181, 253, 0.55);
+    }
+
+    .store-option-left {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .store-option-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .dot-kurodyne {
+      background: #a855f7;
+      box-shadow: 0 0 8px #a855f7;
+    }
+
+    .dot-gumroad {
+      background: #ff90e8;
+      box-shadow: 0 0 8px #ff90e8;
+    }
+
+    .dot-ebay {
+      background: #3b82f6;
+      box-shadow: 0 0 8px #3b82f6;
+    }
+
+    .store-option-sub {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      font-weight: 500;
     }
 
     /* About Me / Resume Tab Styles */
@@ -1527,6 +1694,9 @@
             <a class="pill" href="https://kurodyne.com/store/Invader" target="_blank" rel="noopener noreferrer">
               Kurodyne Store
             </a>
+            <a class="pill pill-gumroad" href="https://cochranite6.gumroad.com/" target="_blank" rel="noopener noreferrer">
+              Gumroad Store
+            </a>
             <a class="pill" href="https://www.ebay.com/usr/concon30" target="_blank" rel="noopener noreferrer">
               eBay Store
             </a>
@@ -1570,12 +1740,13 @@
             type="text"
             id="searchInput"
             class="search-input"
-            placeholder="Search avatars, items, prices..."
+            placeholder="Search templates, items, stores, prices..."
             oninput="renderItems()"
           />
           <select id="sourceSelect" class="source-filter" onchange="renderItems()">
             <option value="all">All Stores</option>
             <option value="Kurodyne">Kurodyne (Invader)</option>
+            <option value="Gumroad">Gumroad (cochranite6)</option>
             <option value="eBay">eBay (concon30)</option>
           </select>
         </div>
@@ -1818,7 +1989,7 @@
     </section>
 
     <footer>
-      © <span id="yearSpan"></span> Connor Cochran • Ravenna, Ohio • Kurodyne (Invader) &amp; eBay (concon30)
+      © <span id="yearSpan"></span> Connor Cochran • Ravenna, Ohio • Kurodyne (Invader), Gumroad (cochranite6) &amp; eBay (concon30)
     </footer>
   </div>
 
@@ -1848,6 +2019,7 @@
 
     // =========================================================================
     // ADD OR EDIT YOUR ITEMS RIGHT HERE
+    // Each item supports `stores: [{ name, url }]` so visitors can pick a store!
     // =========================================================================
     const STORE_ITEMS = [
       {
@@ -1855,49 +2027,109 @@
         price: "$8.00",
         category: "Project starter",
         source: "Kurodyne",
+        stores: [
+          {
+            name: "Kurodyne",
+            subtitle: "kurodyne.com",
+            url: "https://kurodyne.com/products/f100f3f2/abysscrypt-hash-cipher-encoding-toolkit-html-html5-css3-js"
+          },
+          {
+            name: "Gumroad",
+            subtitle: "cochranite6.gumroad.com",
+            url: "https://cochranite6.gumroad.com/l/AbyssCrypt"
+          }
+        ],
         sold: false,
         comingSoon: false,
         stock: "∞",
         url: "https://kurodyne.com/products/f100f3f2/abysscrypt-hash-cipher-encoding-toolkit-html-html5-css3-js",
-        thumbnail: "https://kurodyne.com/image-transforms/preview-detail-contain-w1080/previews/39f6b9f6-6eb7-440b-ad74-f38551746672/f100f3f2-dac0-4a35-9598-9ba3b3a8c601/1459b514-49c5-4272-916a-d28a6e6740fb/d714ab4d-ac82-412b-8cc5-7f84e566cc11.png"
+        thumbnail: "https://public-files.gumroad.com/lvlll2we3betj6abxzbjvolknrhf"
       },
       {
         title: "MARKOV BABBLER — AI SCRAPER TARPIT & ANTI-BOT PROTECTOR (HTML5 / CSS3 / JS)",
         price: "$8.00",
         category: "Plugin or extension",
         source: "Kurodyne",
+        stores: [
+          {
+            name: "Kurodyne",
+            subtitle: "kurodyne.com",
+            url: "https://kurodyne.com/products/78437165/markov-babbler-ai-scraper-tarpit-anti-bot-protector-html5"
+          },
+          {
+            name: "Gumroad",
+            subtitle: "cochranite6.gumroad.com",
+            url: "https://cochranite6.gumroad.com/l/Markov"
+          }
+        ],
         sold: false,
         comingSoon: false,
         stock: "∞",
         url: "https://kurodyne.com/products/78437165/markov-babbler-ai-scraper-tarpit-anti-bot-protector-html5",
-        thumbnail: "https://kurodyne.com/image-transforms/preview-detail-contain-w828/previews/39f6b9f6-6eb7-440b-ad74-f38551746672/78437165-f1ae-4e81-8f15-030ea63f8af1/abbbf8b2-3f56-4406-8869-45b1e159e24a/4454789a-6799-44c7-b4a9-6ab39939da54.png"
+        thumbnail: "https://public-files.gumroad.com/by4kefkw02pibq3mn8wz1ol304mt"
       },
       {
         title: "Editorial Corporate Website Template – About Us & Job Application HTML (HTML5 / CSS3 / JS)",
         price: "$8.00",
         category: "Project starter",
         source: "Kurodyne",
+        stores: [
+          {
+            name: "Kurodyne",
+            subtitle: "kurodyne.com",
+            url: "https://kurodyne.com/products/818730cc/editorial-corporate-website-template-about-us-job"
+          },
+          {
+            name: "Gumroad",
+            subtitle: "cochranite6.gumroad.com",
+            url: "https://cochranite6.gumroad.com/l/Corporate"
+          }
+        ],
         sold: false,
         url: "https://kurodyne.com/products/818730cc/editorial-corporate-website-template-about-us-job",
-        thumbnail: "https://kurodyne.com/image-transforms/preview-detail-contain-w1080/previews/39f6b9f6-6eb7-440b-ad74-f38551746672/818730cc-2125-481f-83af-8d76f7387208/5c1a930e-fde0-4a72-8be6-1998746db9d9/2330ed5b-096d-419d-9389-f3dd9bce1a9c.png"
+        thumbnail: "https://public-files.gumroad.com/jafjmsoi3oim9vp03yos3nz07k2a"
       },
       {
         title: "Aether Launch — Minimalist HTML Product Landing Page Template (HTML5 / CSS3 / JS)",
         price: "$8.00",
         category: "Project starter",
         source: "Kurodyne",
+        stores: [
+          {
+            name: "Kurodyne",
+            subtitle: "kurodyne.com",
+            url: "https://kurodyne.com/products/30574e2e/aether-launch-minimalist-html-product-landing-page-template"
+          },
+          {
+            name: "Gumroad",
+            subtitle: "cochranite6.gumroad.com",
+            url: "https://cochranite6.gumroad.com/l/Aether"
+          }
+        ],
         sold: false,
         url: "https://kurodyne.com/products/30574e2e/aether-launch-minimalist-html-product-landing-page-template",
-        thumbnail: "https://kurodyne.com/image-transforms/preview-detail-contain-w1080/previews/39f6b9f6-6eb7-440b-ad74-f38551746672/30574e2e-e6ef-419f-894b-67be9a969882/5e2152d5-6099-44d8-96a5-837985e01675/0c9d1d80-a6a5-452e-8fc1-98a407dd385a.png"
+        thumbnail: "https://public-files.gumroad.com/ob37tdk984wv06rr0j51a3dng5yv"
       },
       {
         title: "CREATOR & STREAMER LINK-IN-BIO + QR TIP-JAR HUB HTML Template (HTML5 / CSS3 / JS)",
         price: "$8.00",
         category: "Project starter",
         source: "Kurodyne",
+        stores: [
+          {
+            name: "Kurodyne",
+            subtitle: "kurodyne.com",
+            url: "https://kurodyne.com/products/d92bbfef/creator-streamer-link-in-bio-qr-tip-jar-hub-html-template"
+          },
+          {
+            name: "Gumroad",
+            subtitle: "cochranite6.gumroad.com",
+            url: "https://cochranite6.gumroad.com/l/Creator"
+          }
+        ],
         sold: false,
         url: "https://kurodyne.com/products/d92bbfef/creator-streamer-link-in-bio-qr-tip-jar-hub-html-template",
-        thumbnail: "https://kurodyne.com/image-transforms/preview-detail-contain-w1080/previews/39f6b9f6-6eb7-440b-ad74-f38551746672/d92bbfef-07cf-401d-8c81-9533e7cc35f8/ada19140-7e5f-473d-8d5b-dfb27ae907ad/bbe9d5d3-0b5e-4502-a106-ef398facc44b.png"
+        thumbnail: "https://public-files.gumroad.com/h7ev4znni43hgp446sjy1ha60sax"
       },
       {
         title: "2xl Alfani Black Men's Dress Shirt",
@@ -2119,6 +2351,13 @@
       },
       {
         label: "Marketplace",
+        title: "Gumroad Store (cochranite6)",
+        value: "cochranite6.gumroad.com",
+        url: "https://cochranite6.gumroad.com/",
+        buttonText: "Open Store ↗"
+      },
+      {
+        label: "Marketplace",
         title: "eBay Profile (concon30)",
         value: "ebay.com/usr/concon30",
         url: "https://www.ebay.com/usr/concon30",
@@ -2143,6 +2382,47 @@
         qrImage: "QR Codes/PayPal.jpeg"
       }
     ];
+
+    // =========================================================================
+    // STORE CHOOSER DROPDOWN HELPERS
+    // =========================================================================
+    function toggleStoreChooser(event, triggerBtn) {
+      event.preventDefault();
+      event.stopPropagation();
+
+      const wrap = triggerBtn.closest('.store-chooser-wrap');
+      const card = triggerBtn.closest('.item-card');
+      const wasOpen = wrap.classList.contains('open');
+
+      closeAllStoreChoosers();
+
+      if (!wasOpen) {
+        wrap.classList.add('open');
+        if (card) card.classList.add('menu-open');
+        triggerBtn.setAttribute('aria-expanded', 'true');
+      }
+    }
+
+    function closeAllStoreChoosers() {
+      document.querySelectorAll('.store-chooser-wrap.open').forEach(el => {
+        el.classList.remove('open');
+        const btn = el.querySelector('button');
+        if (btn) btn.setAttribute('aria-expanded', 'false');
+      });
+      document.querySelectorAll('.item-card.menu-open').forEach(card => {
+        card.classList.remove('menu-open');
+      });
+    }
+
+    document.addEventListener('click', () => {
+      closeAllStoreChoosers();
+    });
+
+    document.addEventListener('keydown', event => {
+      if (event.key === 'Escape') {
+        closeAllStoreChoosers();
+      }
+    });
 
     // =========================================================================
     // PHOTO & VIDEO ONLY ATTACHMENT HELPERS
@@ -2436,8 +2716,15 @@
         return String(item.stock).trim();
       }
       if (item.sold) return '0';
-      if (item.comingSoon || item.source === 'Kurodyne') return '∞';
+      if (item.comingSoon || item.source === 'Kurodyne' || item.source === 'Gumroad') return '∞';
       return '1';
+    }
+
+    function getItemStores(item) {
+      if (Array.isArray(item.stores) && item.stores.length > 0) {
+        return item.stores;
+      }
+      return [{ name: item.source, url: item.url }];
     }
 
     function switchPageTab(tabId, btnEl) {
@@ -2678,6 +2965,38 @@
       }
     }
 
+    function buildSourceBadgeHtml(storeName) {
+      const lower = String(storeName).toLowerCase();
+      if (lower === 'kurodyne') {
+        return `
+          <div class="source-badge-group">
+            <span class="source-tag tag-kurodyne">Kurodyne</span>
+            <span class="source-icon-bubble tag-kurodyne">
+              <img src="https://kurodyne.com/favicon.ico" alt="Kurodyne icon" />
+            </span>
+          </div>
+        `;
+      }
+      if (lower === 'gumroad') {
+        return `
+          <div class="source-badge-group">
+            <span class="source-tag tag-gumroad">Gumroad</span>
+            <span class="source-icon-bubble tag-gumroad" title="Gumroad">
+              <span class="gumroad-g-mark">G</span>
+            </span>
+          </div>
+        `;
+      }
+      return `
+        <div class="source-badge-group">
+          <span class="source-tag tag-ebay">${escapeHtml(storeName)}</span>
+          <span class="source-icon-bubble tag-ebay">
+            <img src="https://cdn.worldvectorlogo.com/logos/ebay-logo.svg" alt="${escapeHtml(storeName)} icon" />
+          </span>
+        </div>
+      `;
+    }
+
     function renderItems() {
       const grid = document.getElementById('itemsGrid');
       const query = document.getElementById('searchInput').value.toLowerCase().trim();
@@ -2686,13 +3005,21 @@
       const filtered = STORE_ITEMS.filter(item => {
         const stockVal = getItemStock(item).toLowerCase();
         const dropInfo = getPriceDropInfo(item);
-        const matchesSource = sourceFilter === 'all' || item.source === sourceFilter;
+        const itemStores = getItemStores(item);
+        const storeNamesLower = itemStores.map(s => s.name.toLowerCase());
+
+        const matchesSource =
+          sourceFilter === 'all' ||
+          item.source === sourceFilter ||
+          storeNamesLower.includes(sourceFilter.toLowerCase());
+
         const matchesQuery =
           !query ||
           (item.title && item.title.toLowerCase().includes(query)) ||
           (item.category && item.category.toLowerCase().includes(query)) ||
           (item.price && item.price.toLowerCase().includes(query)) ||
           (item.originalPrice && item.originalPrice.toLowerCase().includes(query)) ||
+          storeNamesLower.some(n => n.includes(query)) ||
           (dropInfo && `${dropInfo.dropPercent}%`.includes(query)) ||
           stockVal.includes(query) ||
           `stock ${stockVal}`.includes(query) ||
@@ -2714,11 +3041,8 @@
 
       grid.innerHTML = filtered
         .map(item => {
-          const isKuro = item.source === 'Kurodyne';
-          const badgeClass = isKuro ? 'tag-kurodyne' : 'tag-ebay';
-          const faviconUrl = isKuro
-            ? 'https://kurodyne.com/favicon.ico'
-            : 'https://cdn.worldvectorlogo.com/logos/ebay-logo.svg';
+          const itemStores = getItemStores(item);
+          const hasMultipleStores = itemStores.length > 1;
           const hasThumb = item.thumbnail && item.thumbnail.trim().length > 0;
           const isSold = Boolean(item.sold);
           const isComingSoon = !isSold && Boolean(item.comingSoon);
@@ -2731,11 +3055,8 @@
               : 'stock-pill';
 
           const sourceGroupHtml = `
-            <div class="source-badge-group">
-              <span class="source-tag ${badgeClass}">${escapeHtml(item.source)}</span>
-              <span class="source-icon-bubble ${badgeClass}">
-                <img src="${faviconUrl}" alt="${escapeHtml(item.source)} icon" />
-              </span>
+            <div class="source-badges-wrap">
+              ${itemStores.map(s => buildSourceBadgeHtml(s.name)).join('')}
             </div>
           `;
 
@@ -2784,6 +3105,56 @@
               </div>
             `;
 
+          const actionControlHtml = hasMultipleStores
+            ? `
+              <div class="store-chooser-wrap">
+                <button
+                  type="button"
+                  class="buy-btn buy-btn-multi"
+                  aria-haspopup="true"
+                  aria-expanded="false"
+                  onclick="toggleStoreChooser(event, this)"
+                >
+                  Choose Store <span class="chooser-caret">▾</span>
+                </button>
+                <div class="store-chooser-menu" role="menu">
+                  <div class="store-chooser-header">Select Website to Buy</div>
+                  ${itemStores
+                    .map(store => {
+                      const lower = store.name.toLowerCase();
+                      const optClass = lower === 'gumroad' ? 'opt-gumroad' : lower === 'kurodyne' ? 'opt-kurodyne' : '';
+                      const dotClass = lower === 'gumroad' ? 'dot-gumroad' : lower === 'kurodyne' ? 'dot-kurodyne' : 'dot-ebay';
+                      const subLabel = store.subtitle || (lower === 'gumroad' ? 'cochranite6.gumroad.com' : lower === 'kurodyne' ? 'kurodyne.com' : '');
+                      return `
+                        <a
+                          class="store-option-link ${optClass}"
+                          href="${escapeHtml(store.url)}"
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          role="menuitem"
+                          onclick="event.stopPropagation(); closeAllStoreChoosers();"
+                        >
+                          <span class="store-option-left">
+                            <span class="store-option-dot ${dotClass}"></span>
+                            <span>
+                              <div>${escapeHtml(store.name)}</div>
+                              ${subLabel ? `<div class="store-option-sub">${escapeHtml(subLabel)}</div>` : ''}
+                            </span>
+                          </span>
+                          <span>↗</span>
+                        </a>
+                      `;
+                    })
+                    .join('')}
+                </div>
+              </div>
+            `
+            : `
+              <a class="buy-btn" href="${escapeHtml(itemStores[0].url)}" target="_blank" rel="noopener noreferrer">
+                View Item ↗
+              </a>
+            `;
+
           return `
             <article class="item-card${cardStateClass}">
               ${mediaSection}
@@ -2797,9 +3168,7 @@
                 </div>
                 <div class="item-footer">
                   ${priceHtml}
-                  <a class="buy-btn" href="${escapeHtml(item.url)}" target="_blank" rel="noopener noreferrer">
-                    View Item ↗
-                  </a>
+                  ${actionControlHtml}
                 </div>
               </div>
             </article>

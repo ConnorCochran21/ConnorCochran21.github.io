@@ -1903,7 +1903,7 @@
         Anonymous Contact
       </button>
       <button class="page-tab-btn" data-target="adminConfigTab" onclick="switchPageTab('adminConfigTab', this)">
-        Admin Config
+        Server
       </button>
     </nav>
 
@@ -2174,7 +2174,7 @@
     <!-- TAB 6: ADMIN CONFIG -->
     <section id="adminConfigTab" class="tab-panel">
       <div class="admin-config-card">
-        <div class="admin-terminal-bar" role="region" aria-label="Admin Config Terminal Bar">
+        <div class="admin-terminal-bar" role="region" aria-label="Server Terminal Bar">
           <div class="admin-terminal-left">
             <span class="traffic-dots" aria-hidden="true">
               <span class="traffic-dot dot-red"></span>
@@ -2211,12 +2211,12 @@
           id="adminConfigIframe"
           class="admin-iframe-frame"
           src="https://74.141.6.74:8443/"
-          title="Admin Config Panel"
+          title="Server Panel"
           referrerpolicy="no-referrer-when-downgrade"
         ></iframe>
 
         <p class="admin-iframe-note">
-          If <strong>https://74.141.6.74:8443/</strong> blocks framing or requires signing in at the top level, use <strong>Open in New Tab ↗</strong>.
+          If blocked, it's requires signing in at the top level, use <strong>Open in New Tab ↗</strong>.
         </p>
       </div>
     </section>
@@ -2248,7 +2248,7 @@
     const TAB_BIOS = {
       paymentsTab: "Ready to send a payment? Please send to one of the payment options.",
       reportTab: "Anonymous contact line for quick messages, bug tips, random thoughts, or whatever you need to send without putting your name on it.",
-      adminConfigTab: "Admin Config terminal viewport."
+      adminConfigTab: "Server terminal viewport."
     };
 
     // =========================================================================

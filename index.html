@@ -247,22 +247,6 @@
       box-shadow: 0 0 10px var(--success);
     }
 
-    .site-top-header {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 6px 0 18px;
-    }
-
-    .site-top-logo {
-      height: 84px;
-      width: auto;
-      max-width: 320px;
-      object-fit: contain;
-      display: block;
-      filter: drop-shadow(0 0 16px rgba(39, 158, 255, 0.45));
-    }
-
     .name-contact-row {
       display: flex;
       flex-wrap: wrap;
@@ -1643,6 +1627,162 @@
       color: #fecaca;
     }
 
+    /* Admin Config Tab Styles (Terminal Top Bar + Stable Frame) */
+    .admin-config-card {
+      background: var(--glass-bg);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid var(--glass-border);
+      border-radius: 24px;
+      padding: 20px;
+      box-shadow: 0 20px 50px rgba(0, 2, 10, 0.78), inset 0 1px 0 var(--glass-highlight);
+    }
+
+    .admin-terminal-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: rgba(2, 9, 21, 0.94);
+      border: 1px solid rgba(56, 148, 245, 0.24);
+      border-radius: 16px;
+      padding: 10px 14px;
+      margin-bottom: 16px;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05);
+    }
+
+    .admin-terminal-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex: 1 1 320px;
+      min-width: 0;
+    }
+
+    .traffic-dots {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .traffic-dot {
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      display: inline-block;
+    }
+
+    .dot-red {
+      background: #ff5f56;
+      box-shadow: 0 0 8px rgba(255, 95, 86, 0.45);
+    }
+
+    .dot-yellow {
+      background: #ffbd2e;
+      box-shadow: 0 0 8px rgba(255, 189, 46, 0.4);
+    }
+
+    .dot-green {
+      background: #27c93f;
+      box-shadow: 0 0 8px rgba(39, 201, 63, 0.4);
+    }
+
+    .target-pill-bar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex: 1;
+      min-width: 0;
+      background: rgba(4, 15, 34, 0.95);
+      border: 1px solid rgba(45, 212, 191, 0.28);
+      border-radius: 11px;
+      padding: 7px 12px;
+      font-family: 'Consolas', 'Fira Code', 'Courier New', monospace;
+      font-size: 0.84rem;
+    }
+
+    .target-prefix {
+      color: #2dd4bf;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      flex-shrink: 0;
+    }
+
+    .target-url-input {
+      width: 100%;
+      min-width: 0;
+      background: transparent;
+      border: none;
+      color: #67e8f9;
+      font-family: inherit;
+      font-size: 0.84rem;
+      outline: none;
+    }
+
+    .target-url-input:focus {
+      color: #ffffff;
+    }
+
+    .admin-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .terminal-action-btn {
+      background: rgba(5, 20, 44, 0.92);
+      border: 1px solid rgba(78, 168, 255, 0.32);
+      color: #d6eaff;
+      padding: 8px 13px;
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 0.83rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      white-space: nowrap;
+      transition: all 0.18s ease;
+    }
+
+    .terminal-action-btn:hover {
+      border-color: var(--accent);
+      background: rgba(12, 46, 98, 0.96);
+      color: #ffffff;
+    }
+
+    .terminal-action-btn.primary {
+      background: rgba(14, 116, 235, 0.26);
+      border-color: rgba(95, 175, 255, 0.5);
+      color: #e6f4ff;
+    }
+
+    .terminal-action-btn.primary:hover {
+      background: var(--accent);
+      color: #010712;
+    }
+
+    .admin-iframe-frame {
+      width: 100%;
+      height: 75vh;
+      min-height: 540px;
+      border: 1px solid rgba(56, 148, 245, 0.26);
+      border-radius: 18px;
+      background: #010610;
+      display: block;
+    }
+
+    .admin-iframe-note {
+      margin-top: 12px;
+      font-size: 0.83rem;
+      color: var(--text-muted);
+    }
+
     footer {
       text-align: center;
       margin-top: 48px;
@@ -1651,8 +1791,13 @@
     }
 
     @media (max-width: 720px) {
-      .profile-header, .resume-card, .report-card {
+      .profile-header, .resume-card, .report-card, .admin-config-card {
         padding: 20px;
+      }
+
+      .admin-iframe-frame {
+        height: 65vh;
+        min-height: 420px;
       }
     }
   </style>
@@ -1721,6 +1866,9 @@
       </button>
       <button class="page-tab-btn" data-target="reportTab" onclick="switchPageTab('reportTab', this)">
         Anonymous Contact
+      </button>
+      <button class="page-tab-btn" data-target="adminConfigTab" onclick="switchPageTab('adminConfigTab', this)">
+        Admin Config
       </button>
     </nav>
 
@@ -1988,6 +2136,61 @@
       </div>
     </section>
 
+    <!-- TAB 6: ADMIN CONFIG -->
+    <section id="adminConfigTab" class="tab-panel">
+      <div class="admin-config-card">
+        <div class="admin-terminal-bar" role="region" aria-label="Admin Config Terminal Bar">
+          <div class="admin-terminal-left">
+            <span class="traffic-dots" aria-hidden="true">
+              <span class="traffic-dot dot-red"></span>
+              <span class="traffic-dot dot-yellow"></span>
+              <span class="traffic-dot dot-green"></span>
+            </span>
+            <label class="target-pill-bar" for="adminTargetUrlInput">
+              <span class="target-prefix">TARGET://</span>
+              <input
+                type="text"
+                id="adminTargetUrlInput"
+                class="target-url-input"
+                value="AdminConfig"
+                aria-label="Target label"
+                onkeydown="handleAdminTargetKeydown(event)"
+              />
+            </label>
+          </div>
+
+          <div class="admin-actions">
+            <button type="button" class="terminal-action-btn" onclick="reloadAdminIframe()">
+              Reload Frame
+            </button>
+            <button type="button" class="terminal-action-btn" onclick="resetAdminIframe()">
+              Reset
+            </button>
+            <a
+              id="adminOpenNewTabLink"
+              class="terminal-action-btn primary"
+              href="https://74.141.6.74:8443/"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Open in New Tab ↗
+            </a>
+          </div>
+        </div>
+
+        <iframe
+          id="adminConfigIframe"
+          class="admin-iframe-frame"
+          title="Admin Config Panel"
+          referrerpolicy="no-referrer-when-downgrade"
+        ></iframe>
+
+        <p class="admin-iframe-note">
+          No auto-reload or sandbox restrictions are applied to the frame so sessions, cookies, and login forms can operate normally. If <strong>https://74.141.6.74:8443/</strong> blocks framing, requires a self-signed certificate exception, or refreshes its own login view inside the frame, click <a href="https://74.141.6.74:8443/" target="_blank" rel="noopener noreferrer" class="resume-link" style="display:inline;margin:0;">Open in New Tab ↗</a> to sign in directly.
+        </p>
+      </div>
+    </section>
+
     <footer>
       © <span id="yearSpan"></span> Connor Cochran • Ravenna, Ohio • Kurodyne (Invader), Gumroad (cochranite6) &amp; eBay (concon30)
     </footer>
@@ -1997,7 +2200,7 @@
     document.getElementById('yearSpan').textContent = new Date().getFullYear();
 
     // =========================================================================
-    // DISCORD WEBHOOK & COOLDOWN CONFIGURATION FOR ANONYMOUS CONTACT TAB
+    // SHARED CONFIG, CONSTANTS & TAB BIO STRIPS
     // =========================================================================
     // Don't spam my webhook pls lmao, if you do... YOUR GAY
     const DISCORD_REPORT_WEBHOOK = "https://discord.com/api/webhooks/1579936074078101507/n8AjnbCv0nIl4TM-i0FXVCOymWGr3xy8nKLnD7FzZUtz4vcgcqaoRihKWlG34saY0dww";
@@ -2014,12 +2217,85 @@
 
     const TAB_BIOS = {
       paymentsTab: "Ready to send a payment? Please send to one of the payment options.",
-      reportTab: "Anonymous contact line for quick messages, bug tips, random thoughts, or whatever you need to send without putting your name on it."
+      reportTab: "Anonymous contact line for quick messages, bug tips, random thoughts, or whatever you need to send without putting your name on it.",
+      adminConfigTab: "Admin Config terminal viewport for https://74.141.6.74:8443/."
     };
 
     // =========================================================================
-    // ADD OR EDIT YOUR ITEMS RIGHT HERE
-    // Each item supports `stores: [{ name, url }]` so visitors can pick a store!
+    // ADMIN CONFIG IFRAME SETTINGS (LOADED ONCE TO PREVENT RELOAD LOOPS)
+    // =========================================================================
+    const DEFAULT_ADMIN_CONFIG_URL = "https://74.141.6.74:8443/";
+    const DEFAULT_ADMIN_TARGET_LABEL = "AdminConfig";
+    let adminIframeInitialized = false;
+
+    function getSanitizedAdminUrl(rawUrl) {
+      const trimmed = (rawUrl || '').trim();
+      if (!trimmed || trimmed.toLowerCase() === 'adminconfig') {
+        return DEFAULT_ADMIN_CONFIG_URL;
+      }
+      if (/^https?:\/\//i.test(trimmed)) return trimmed;
+      return `https://${trimmed}`;
+    }
+
+    function initAdminIframeOnce() {
+      if (adminIframeInitialized) return;
+      const iframe = document.getElementById('adminConfigIframe');
+      const input = document.getElementById('adminTargetUrlInput');
+      const openLink = document.getElementById('adminOpenNewTabLink');
+      if (!iframe) return;
+
+      const rawVal = input ? input.value.trim() : '';
+      const targetUrl = getSanitizedAdminUrl(rawVal);
+      if (input && !rawVal) input.value = DEFAULT_ADMIN_TARGET_LABEL;
+      if (openLink) openLink.href = targetUrl;
+
+      adminIframeInitialized = true;
+      iframe.setAttribute('src', targetUrl);
+    }
+
+    function reloadAdminIframe() {
+      const iframe = document.getElementById('adminConfigIframe');
+      const input = document.getElementById('adminTargetUrlInput');
+      const openLink = document.getElementById('adminOpenNewTabLink');
+      if (!iframe) return;
+
+      const rawVal = input ? input.value.trim() : '';
+      const targetUrl = getSanitizedAdminUrl(rawVal);
+      if (input && !rawVal) input.value = DEFAULT_ADMIN_TARGET_LABEL;
+      if (openLink) openLink.href = targetUrl;
+
+      adminIframeInitialized = true;
+      iframe.setAttribute('src', targetUrl);
+    }
+
+    function resetAdminIframe() {
+      const iframe = document.getElementById('adminConfigIframe');
+      const input = document.getElementById('adminTargetUrlInput');
+      const openLink = document.getElementById('adminOpenNewTabLink');
+
+      if (input) input.value = DEFAULT_ADMIN_TARGET_LABEL;
+      if (openLink) openLink.href = DEFAULT_ADMIN_CONFIG_URL;
+
+      if (iframe) {
+        adminIframeInitialized = true;
+        iframe.setAttribute('src', DEFAULT_ADMIN_CONFIG_URL);
+      }
+    }
+
+    function handleAdminTargetKeydown(event) {
+      if (event.key === 'Enter') {
+        event.preventDefault();
+        event.stopPropagation();
+        reloadAdminIframe();
+      }
+    }
+
+    document.addEventListener('submit', event => {
+      event.preventDefault();
+    }, true);
+
+    // =========================================================================
+    // STOREFRONT ITEMS, CONTACTS & PAYMENT OPTIONS DATA
     // =========================================================================
     const STORE_ITEMS = [
       {
@@ -2303,9 +2579,6 @@
       }
     ];
 
-    // =========================================================================
-    // ADD OR EDIT YOUR CONTACTS & SOCIAL LINKS RIGHT HERE
-    // =========================================================================
     const CONTACTS_AND_SOCIALS = [
       {
         label: "Phone",
@@ -2365,9 +2638,6 @@
       }
     ];
 
-    // =========================================================================
-    // ADD OR EDIT YOUR PAYMENT QR OPTIONS RIGHT HERE
-    // =========================================================================
     const PAYMENT_OPTIONS = [
       {
         title: "Cash App",
@@ -2747,6 +3017,8 @@
 
       if (tabId === 'reportTab') {
         syncReportCooldownUI();
+      } else if (tabId === 'adminConfigTab') {
+        initAdminIframeOnce();
       }
     }
 
@@ -3046,6 +3318,7 @@
           const hasThumb = item.thumbnail && item.thumbnail.trim().length > 0;
           const isSold = Boolean(item.sold);
           const isComingSoon = !isSold && Boolean(item.comingSoon);
+          const isKuro = item.source === 'Kurodyne';
           const stockAmount = getItemStock(item);
           const stockClass =
             stockAmount === '0'
@@ -3234,6 +3507,7 @@
       renderItems();
       renderContacts();
       renderPayments();
+      initAdminIframeOnce();
       if (getCooldownRemainingMs() > 0) {
         syncReportCooldownUI();
         reportCooldownInterval = setInterval(syncReportCooldownUI, 500);

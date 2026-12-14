@@ -1783,6 +1783,41 @@
       color: var(--text-muted);
     }
 
+    /* Login Loop & Session Notice inside Admin Config */
+    .admin-login-notice {
+      margin-top: 14px;
+      background: rgba(3, 14, 32, 0.88);
+      border: 1px solid rgba(78, 168, 255, 0.34);
+      border-radius: 16px;
+      padding: 14px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      font-size: 0.84rem;
+      color: #b8dcff;
+    }
+
+    .admin-login-notice-text {
+      flex: 1 1 380px;
+      line-height: 1.5;
+    }
+
+    .admin-login-notice-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .admin-login-status {
+      margin-top: 10px;
+      font-size: 0.82rem;
+      color: #7ee8dc;
+      min-height: 1.1em;
+    }
+
     footer {
       text-align: center;
       margin-top: 48px;
@@ -2160,12 +2195,6 @@
           </div>
 
           <div class="admin-actions">
-            <button type="button" class="terminal-action-btn" onclick="reloadAdminIframe()">
-              Reload Frame
-            </button>
-            <button type="button" class="terminal-action-btn" onclick="resetAdminIframe()">
-              Reset
-            </button>
             <a
               id="adminOpenNewTabLink"
               class="terminal-action-btn primary"
@@ -2181,12 +2210,13 @@
         <iframe
           id="adminConfigIframe"
           class="admin-iframe-frame"
+          src="https://74.141.6.74:8443/"
           title="Admin Config Panel"
           referrerpolicy="no-referrer-when-downgrade"
         ></iframe>
 
         <p class="admin-iframe-note">
-          No auto-reload or sandbox restrictions are applied to the frame so sessions, cookies, and login forms can operate normally. If <strong>https://74.141.6.74:8443/</strong> blocks framing, requires a self-signed certificate exception, or refreshes its own login view inside the frame, click <a href="https://74.141.6.74:8443/" target="_blank" rel="noopener noreferrer" class="resume-link" style="display:inline;margin:0;">Open in New Tab ↗</a> to sign in directly.
+          If <strong>https://74.141.6.74:8443/</strong> blocks framing or requires signing in at the top level, use <strong>Open in New Tab ↗</strong>.
         </p>
       </div>
     </section>
@@ -2222,71 +2252,14 @@
     };
 
     // =========================================================================
-    // ADMIN CONFIG IFRAME SETTINGS (LOADED ONCE TO PREVENT RELOAD LOOPS)
+    // ADMIN CONFIG IFRAME SETTINGS (NO REFRESH OR RELOAD LOGIC)
     // =========================================================================
     const DEFAULT_ADMIN_CONFIG_URL = "https://74.141.6.74:8443/";
-    const DEFAULT_ADMIN_TARGET_LABEL = "AdminConfig";
-    let adminIframeInitialized = false;
-
-    function getSanitizedAdminUrl(rawUrl) {
-      const trimmed = (rawUrl || '').trim();
-      if (!trimmed || trimmed.toLowerCase() === 'adminconfig') {
-        return DEFAULT_ADMIN_CONFIG_URL;
-      }
-      if (/^https?:\/\//i.test(trimmed)) return trimmed;
-      return `https://${trimmed}`;
-    }
-
-    function initAdminIframeOnce() {
-      if (adminIframeInitialized) return;
-      const iframe = document.getElementById('adminConfigIframe');
-      const input = document.getElementById('adminTargetUrlInput');
-      const openLink = document.getElementById('adminOpenNewTabLink');
-      if (!iframe) return;
-
-      const rawVal = input ? input.value.trim() : '';
-      const targetUrl = getSanitizedAdminUrl(rawVal);
-      if (input && !rawVal) input.value = DEFAULT_ADMIN_TARGET_LABEL;
-      if (openLink) openLink.href = targetUrl;
-
-      adminIframeInitialized = true;
-      iframe.setAttribute('src', targetUrl);
-    }
-
-    function reloadAdminIframe() {
-      const iframe = document.getElementById('adminConfigIframe');
-      const input = document.getElementById('adminTargetUrlInput');
-      const openLink = document.getElementById('adminOpenNewTabLink');
-      if (!iframe) return;
-
-      const rawVal = input ? input.value.trim() : '';
-      const targetUrl = getSanitizedAdminUrl(rawVal);
-      if (input && !rawVal) input.value = DEFAULT_ADMIN_TARGET_LABEL;
-      if (openLink) openLink.href = targetUrl;
-
-      adminIframeInitialized = true;
-      iframe.setAttribute('src', targetUrl);
-    }
-
-    function resetAdminIframe() {
-      const iframe = document.getElementById('adminConfigIframe');
-      const input = document.getElementById('adminTargetUrlInput');
-      const openLink = document.getElementById('adminOpenNewTabLink');
-
-      if (input) input.value = DEFAULT_ADMIN_TARGET_LABEL;
-      if (openLink) openLink.href = DEFAULT_ADMIN_CONFIG_URL;
-
-      if (iframe) {
-        adminIframeInitialized = true;
-        iframe.setAttribute('src', DEFAULT_ADMIN_CONFIG_URL);
-      }
-    }
 
     function handleAdminTargetKeydown(event) {
       if (event.key === 'Enter') {
         event.preventDefault();
         event.stopPropagation();
-        reloadAdminIframe();
       }
     }
 
@@ -3017,8 +2990,6 @@
 
       if (tabId === 'reportTab') {
         syncReportCooldownUI();
-      } else if (tabId === 'adminConfigTab') {
-        initAdminIframeOnce();
       }
     }
 
@@ -3507,7 +3478,6 @@
       renderItems();
       renderContacts();
       renderPayments();
-      initAdminIframeOnce();
       if (getCooldownRemainingMs() > 0) {
         syncReportCooldownUI();
         reportCooldownInterval = setInterval(syncReportCooldownUI, 500);
